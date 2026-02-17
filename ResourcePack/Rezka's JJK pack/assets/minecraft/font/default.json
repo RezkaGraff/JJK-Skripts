@@ -2,13 +2,6 @@
     "providers": [
         {
             "type": "bitmap",
-            "file": "minecraft:custom/shrine.png",
-            "ascent": 11,
-            "height": 16,
-            "chars": ["\uE000"]
-        },
-        {
-            "type": "bitmap",
             "file": "space:font/space_split.png",
             "ascent": -32768,
             "height": -3,
