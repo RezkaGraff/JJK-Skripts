@@ -1,0 +1,20 @@
+function DomainAnimation(p: player, size: number):
+    if {%{_p}%.cursedtechnique} is {cursedtechniques.shrine.name}:
+        force draw red dust particles at fibonacciSphere({%{_p}%.domainexpansion.startingpoint}, {_size}, {_size} * 100)
+        DebugMsg("drawing sphere for animation malevolent shrine")
+
+function DomainSound(ct: text, p: player):
+    if {_ct} is {cursedtechniques.shrine.name}:
+        play sound "minecraft:entity.wither.death" with pitch 0.6 to {_p} 
+
+command /domainexpansion:
+    trigger:
+        if {%player%.cursedtechnique} is set:
+            if {cursedtechniques.%{%player%.cursedtechnique}%.domainexpansion} is set:
+                if {%player%.cursedenergy} >= 50:
+
+                
+            else:
+                send "&cYou need a cursed techniqued that has a domain expansion"
+        else:
+            send "&cYou need a cursed technique"

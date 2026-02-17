@@ -1,0 +1,31 @@
+command /ctsettings:
+    trigger:
+        if {%player%.cursedtechnique} is set:
+            createInventory(player, "%{cursedtechniques.%{%player%.cursedtechnique}%.displayname}% &rSettings")
+                
+            if {%player%.cursedtechnique} is {cursedtechniques.shrine.name}:
+                set slot 10 of player's current inventory to rail named "%{cursedtechniques.%{%player%.cursedtechnique}%.domainexpansion.displayname}% &7| &rSize > %{%player%.domainexpansion.size}%"
+           
+            if {%player%.cursedtechnique} is {cursedtechniques.limitless.name}:
+                set slot 10 of player's current inventory to purple dye named "%{cursedtechniques.%{%player%.cursedtechnique}%.technique3.displayname}% &7| &rOutput > %{%player%.purples.output}%"
+
+on inventory click:
+    if event-inventory's name is "%{cursedtechniques.shrine.displayname}% &rSettings":
+        cancel event
+        if {cursedtechniques.%{%player%.cursedtechnique}%.domainexpansion} is set:
+            if event-slot is 10:
+                if click action is left mouse button:
+                    if {%player%.domainexpansion.size} = {cursedtechniques.shrine.domainexpansion.maxsize}:
+                        set {%player%.domainexpansion.size} to 1
+                    else:
+                        set {%player%.domainexpansion.size} to {%player%.domainexpansion.size} + 1
+                    set slot 10 of player's current inventory to rail named "%{cursedtechniques.%{%player%.cursedtechnique}%.domainexpansion.displayname}% &7| &rSize > %{%player%.domainexpansion.size}%"
+                else if click action is right mouse button:
+                    if {%player%.domainexpansion.size} = 1:
+                        set {%player%.domainexpansion.size} to {cursedtechniques.shrine.domainexpansion.maxsize}
+                    else:
+                        set {%player%.domainexpansion.size} to {%player%.domainexpansion.size} - 1
+                    set slot 10 of player's current inventory to rail named "%{cursedtechniques.%{%player%.cursedtechnique}%.domainexpansion.displayname}% &7| &rSize > %{%player%.domainexpansion.size}%"
+
+    if event-inventory's name is "%{cursedtechniques.limitless.displayname}% &rSettings":
+        cancel event 

@@ -1,0 +1,21 @@
+# ------------------- DEBUG MODE ------------------- #	
+
+command /debugmode <text>:
+	permission: op
+	trigger:
+		if arg-1 is "on":
+			set {debugmode} to true
+		if arg-1 is "off":
+			delete {debugmode}
+
+on tab complete of "/debugmode":
+	set tab completion for position 1 to "on", "off"
+
+function DebugMsg(msg: text, symbol: text = "+"):
+    {debugmode} is set
+    if {_symbol} is "+":
+        broadcast "&a[%{_symbol}%] &r%{_msg}%" 
+    if {_symbol} is "-":
+        broadcast "&c[%{_symbol}%] &r%{_msg}%" 
+    if {_symbol} is "!":
+        broadcast "&4[%{_symbol}%] &r%{_msg}%"   

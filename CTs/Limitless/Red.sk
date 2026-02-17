@@ -1,0 +1,70 @@
+function Red(p: player):
+    if {%{_p}%.cursedtechnique.technique1.active} is not set:
+        delete {_forward}
+        set {%{_p}%.cursedtechnique.technique1.active} to true
+        delete {%{_p}%.limitless.red.move}
+        
+        send title "" to {_p}
+        send subtitle {cursedtechniques.limitless.technique1.displayname} to {_p}
+    else:
+        delete {_forward}
+        delete {%{_p}%.cursedtechnique.technique1.active}
+        delete {%{_p}%.limitless.red.move}
+    DebugMsg("Red")
+
+on left click:
+    if {%player%.cursedtechnique.technique1.active} is set:
+        if {%player%.cursedtechnique} is {cursedtechniques.limitless.name}:
+            if {%player%.limitless.red.move} is not set:
+                if {%player%.cursedenergy} >= 20:
+
+                    set {%player%.limitless.red.move} to true
+                    set {%player%.limitless.red.center} to location 1 meter in front of player's head
+                    set {%player%.limitless.red.direction} to vector from yaw player's yaw and pitch player's pitch
+                    set {%player%.limitless.red.direction} to normalize {%player%.limitless.red.direction}
+                    set vector length of {%player%.limitless.red.direction} to 0.2
+
+every 1 tick:
+    loop all players:
+        if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless.name}:
+            
+            # Idle sphere
+            if {%loop-player%.cursedtechnique.technique1.active} is set:
+                if {%loop-player%.limitless.red.move} is not set:
+                    force draw red dust particles at fibonacciSphere(location 1 meter in front of loop-player's head, 0.2, 0.2 * 100)
+
+                # Moving sphere
+                if {%loop-player%.limitless.red.move} is set:
+                    
+                    set {_center} to {%loop-player%.limitless.red.center}
+
+                    # Move center forward
+                    set {_center} to {_center} ~ {%loop-player%.limitless.red.direction}
+                    set {%loop-player%.limitless.red.center} to {_center}
+
+                    # Draw sphere
+                    force draw red dust particles at fibonacciSphere({_center}, 0.2, 0.2 * 100)
+
+                    loop all entities in radius 3 around {_center}:
+                        # Vector from center to target
+                        set {_push} to vector from {_center} to loop-value-2's location
+                        
+                        set {_distance} to distance between {_center} and loop-value-2
+
+                        # Avoid divide by zero
+                        if {_distance} < 0.1:
+                            set {_distance} to 0.1
+
+                        # Normalize direction
+                        set {_push} to normalize {_push}
+
+                        # Strength scaling (closer = stronger)
+                        # You can tweak 3 to change falloff radius
+                        set {_strength} to (4 - {_distance})
+
+                        if {_strength} < 0:
+                            set {_strength} to 0
+
+                        set {_push} to {_push} * ({_strength} * 5)
+
+                        set velocity of loop-value-2 to {_push}

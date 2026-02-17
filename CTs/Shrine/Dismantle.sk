@@ -1,0 +1,38 @@
+function Dismantle(p: player, maxDistance: number = 10):
+    set {%{_p}%.cursedenergy} to {%{_p}%.cursedenergy} - 30
+    set {_maxDistance} to 20
+
+    # Create circle
+    set {_circle::*} to circle(location 1 meter in front of {_p}'s head, 10, 4, {_p}'s yaw, 90)
+    set {_size} to size of {_circle::*}
+
+    # Pick random point
+    set {_random} to random integer between 1 and {_size}
+    set {_oppositeIndex} to {_random} + ({_size} / 2)
+    if {_oppositeIndex} > {_size}:
+        remove {_size} from {_oppositeIndex}
+
+    # Get edge points
+    set {_point1} to {_circle::%{_random}%}
+    set {_point2} to {_circle::%{_oppositeIndex}%}
+
+    # Forward direction from yaw
+    set {_forward} to vector from yaw {_p}'s yaw and pitch {_p}'s pitch
+    set vector length of {_forward} to 0.5 # movement per tick
+
+    # Distance tracking
+    set {_traveled} to 0
+
+    while {_traveled} < {_maxDistance}:
+        
+        # Move both points forward
+        set {_point1} to {_point1} ~ {_forward}
+        set {_point2} to {_point2} ~ {_forward} 
+
+        # Draw the moving slash
+        force draw red dust particles at line({_point1}, {_point2}, 0.1)
+
+        # Increase distance traveled
+        add 0.5 to {_traveled}
+
+        wait 1 tick

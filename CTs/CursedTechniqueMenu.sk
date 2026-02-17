@@ -1,0 +1,33 @@
+command /cursedtechniques:
+    trigger:
+        createInventory(player, {menu.cursedtechniques.choosing}, 6)
+
+        set slot 10 of player's current inventory to {menu.cursedtechnique.item.shrine}
+        set slot 11 of player's current inventory to {menu.cursedtechnique.item.limitless}
+
+
+on tab complete of "/cursedtechniques":
+    set tab completion for position 1 to "set", "delete"
+    set tab completion for position 3 to {cursedtechniques::*}
+
+on inventory click:
+    if event-inventory's name is {menu.cursedtechniques.choosing}:
+        cancel event
+
+        if {menu.cursedtechnique.items::*} contains event-item:
+            delete {%player%.purples.output}
+
+            if event-slot contains {menu.cursedtechnique.item.shrine}:
+                set {%event-player%.cursedtechnique} to {cursedtechniques.shrine.name}
+                changePlayersDomainSize(player)
+
+            if event-slot contains {menu.cursedtechnique.item.limitless}:
+                set {%event-player%.cursedtechnique} to {cursedtechniques.limitless.name}
+                changePlayersDomainSize(player)
+                set {%player%.purples.output} to 100
+            
+            send "Set your cursed technique to %{cursedtechniques.%{%event-player%.cursedtechnique}%.displayname}%"
+            close player's inventory
+
+            DebugMsg("Set cursedtechnique for %event-player% to %{cursedtechniques.%{%event-player%.cursedtechnique}%.displayname}%")
+        DebugMsg("Clicked in %event-inventory's name%")

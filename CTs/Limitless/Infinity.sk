@@ -1,0 +1,5 @@
+on damage:
+    if {%victim%.cursedtechnique} = {cursedtechniques.limitless.name}:
+        if {%victim%.cursedtechnique.technique4.active} is set:
+            cancel event
+

@@ -1,0 +1,36 @@
+command /technique1:
+    trigger:
+        if {%player%.cursedtechnique.technique1.active} is not set:
+            if {%player%.cursedtechnique} is {cursedtechniques.shrine.name}:
+                Dismantle(player)
+                DebugMsg("using dismantle")
+
+            if {%player%.cursedtechnique} is {cursedtechniques.limitless.name}:
+                Red(player)
+                
+        else if {%player%.cursedtechnique.technique1.active} is set:
+            delete {%player%.cursedtechnique.technique1.active}
+            DebugMsg("deactivating technique1")
+
+command /technique2:
+    trigger:
+        if {%player%.cursedtechnique.technique2.active} is not set:
+            if {cursedtechniques.%{%player%.cursedtechnique}%.numberoftechniques} >= 2:
+                if {%player%.cursedtechnique} is {cursedtechniques.limitless.name}:
+                    Blue(player)
+
+        else if {%player%.cursedtechnique.technique2.active} is set:
+            delete {%player%.cursedtechnique.technique2.active}
+            DebugMsg("deactivating technique4")
+
+command /technique4:
+    trigger:
+        if {%player%.cursedtechnique.technique4.active} is not set:
+            if {cursedtechniques.%{%player%.cursedtechnique}%.numberoftechniques} >= 4:
+                set {%player%.cursedtechnique.technique4.active} to true
+            DebugMsg("technique4")
+                
+        else if {%player%.cursedtechnique.technique4.active} is set:
+            delete {%player%.cursedtechnique.technique4.active}
+            DebugMsg("deactivating technique4")
+

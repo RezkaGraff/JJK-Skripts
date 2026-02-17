@@ -1,0 +1,47 @@
+command /rct:
+    trigger:
+        if {%player%.rct.active} is not set:
+            if health of player < max health of player:
+                set {%player%.rct.active} to true
+            else:
+                send "&aYou have max health you can't use %{reversedcursetechnique.displayname}%"
+        else:
+            delete {%player%.rct.active}
+            send "%{reversedcursetechnique.displayname}% &coff"
+
+command /rctplayer:
+    trigger:
+        if {%player%.rct.active} is not set:
+            set {%player%.rct.active} to true
+            set {%player%.chooseToUseRCTon} to true
+        else:
+            delete {%player%.rct.active}
+            delete {%player%.rct.activeOn}
+            delete {%player%.chooseToUseRCTon}
+
+on damage:
+    if {%attacker%.chooseToUseRCTon} is true:
+        set {%attacker%.rct.activeOn} to victim
+        send "%{reversedcursetechnique.displayname}% &aset to %victim%" to attacker
+        delete {%attacker%.chooseToUseRCTon}
+        cancel event
+        
+
+every 1 second:
+    loop all players:
+        if {%loop-player%.rct.active} is set:
+            if {%loop-player%.chooseToUseRCTon} is not set:
+                if {%loop-player%.rct.activeOn} is set:    
+                    if health of {%loop-player%.rct.activeOn} < max health of {%loop-player%.rct.activeOn}:
+                        set health of {%loop-player%.rct.activeOn} to health of {%loop-player%.rct.activeOn} + 0.5
+
+                    if health of {%loop-player%.rct.activeOn} = max health of {%loop-player%.rct.activeOn}:
+                        delete {%loop-player%.rct.active}
+                        delete {%loop-player%.rct.activeOn}
+                        delete {%loop-player%.chooseToUseRCTon}
+                else if {%loop-player%.rct.activeOn} is not set:
+                    if health of loop-player < max health of loop-player:
+                        set health of loop-player to health of loop-player + 0.5
+
+                    if health of loop-player = max health of loop-player:
+                        delete {%loop-player%.rct.active}
