@@ -20,6 +20,15 @@ function Blue(p: player):
         delete {%{_p}%.cursedtechnique.technique2.active}
     DebugMsg("Blue")
 
+on left click:
+    if {%player%.cursedtechnique.technique2.active} is set:
+        if {%player%.cursedtechnique} is {cursedtechniques.limitless.name}:
+            if {%player%.limitless.blue.move} is not set:
+                if {%player%.cursedenergy} >= 20:
+
+                    set {%player%.limitless.blue.move} to true
+                    set {%player%.limitless.blue.center} to location 3 meter in front of player's head
+
 every 1 tick:
     loop all players:
         if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless.name}:
@@ -28,40 +37,31 @@ every 1 tick:
                 if {%loop-player%.limitless.blue.move} is not set:
                     if {%loop-player%.limitless.blue.animation} is set:
                         force draw blue dust particles at fibonacciSphere(location 3 meter in front of loop-player's head, 2, 2 * 1000)
-
-                # Moving sphere
                 if {%loop-player%.limitless.blue.move} is set:
+                    set {_direction} to vector from yaw loop-player's yaw and pitch loop-player's pitch
+                    set {_direction} to normalize {_direction}
+                    set vector length of {_direction} to 0.2
                     
                     set {_center} to {%loop-player%.limitless.blue.center}
-
-                    # Move center forward
-                    set {_center} to {_center} ~ {%loop-player%.limitless.blue.direction}
+                    set {_center} to {_center} ~ {_direction}
                     set {%loop-player%.limitless.blue.center} to {_center}
 
-                    # Draw sphere
-                    force draw red dust particles at fibonacciSphere({_center}, 0.2, 0.2 * 100)
+                    force draw blue dust particles at fibonacciSphere({_center}, 2, 2 * 1000)
 
-                    loop all entities in radius 3 around {_center}:
-                        # Vector from center to target
-                        set {_push} to vector from {_center} to loop-value-2's location
-                        
+                    loop all entities in radius 10 around {_center}:
+                        loop-entity-2 is not loop-player
+                        set {_push} to vector from {_center} to loop-value-2's location     
                         set {_distance} to distance between {_center} and loop-value-2
-
-                        # Avoid divide by zero
                         if {_distance} < 0.1:
                             set {_distance} to 0.1
 
-                        # Normalize direction
                         set {_push} to normalize {_push}
-
-                        # Strength scaling (closer = stronger)
-                        # You can tweak 3 to change falloff radius
                         set {_strength} to (4 - {_distance})
-
                         if {_strength} < 0:
                             set {_strength} to 0
 
                         set {_push} to {_push} * ({_strength} / 5)
+                        set {_push} to {_push} / -1
 
                         set velocity of loop-value-2 to {_push}
             

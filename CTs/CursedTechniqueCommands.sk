@@ -21,7 +21,18 @@ command /technique2:
 
         else if {%player%.cursedtechnique.technique2.active} is set:
             delete {%player%.cursedtechnique.technique2.active}
-            DebugMsg("deactivating technique4")
+            DebugMsg("deactivating technique2")
+
+command /technique3:
+    trigger:
+        if {%player%.cursedtechnique.technique3.active} is not set:
+            if {cursedtechniques.%{%player%.cursedtechnique}%.numberoftechniques} >= 3:
+                if {%player%.cursedtechnique} is {cursedtechniques.limitless.name}:
+                    Purple(player)
+
+        else if {%player%.cursedtechnique.technique3.active} is set:
+            delete {%player%.cursedtechnique.technique3.active}
+            DebugMsg("deactivating technique3")
 
 command /technique4:
     trigger:

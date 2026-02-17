@@ -1,0 +1,114 @@
+function Purple(p: player):
+    delete {%{_p}%.limitless.purple.animation}
+    delete {%{_p}%.limitless.purple.move}
+    delete {_forward}
+
+    if {%{_p}%.cursedtechnique.technique3.active} is not set:
+        set {%{_p}%.limitless.purple.animation.playing} to true
+
+        send title "" to {_p}
+        send subtitle {cursedtechniques.limitless.technique3.displayname} to {_p}
+
+        set {%{_p}%.limitless.animation.size} to 0
+
+        set {_yaw} to yaw of {_p}
+        set {_blue} to location 3 meters infront and 3 meters left of {_p}'s head
+        set {_red} to location 3 meters infront and 3 meters right of {_p}'s head
+
+        # Left & Right directions
+        set {_leftYaw} to {_yaw} + 90
+        set {_rightYaw} to {_yaw} - 90
+
+        # Convert yaw to vectors
+        set {_leftVector} to vector from yaw {_leftYaw} and pitch 0
+        set {_rightVector} to vector from yaw {_rightYaw} and pitch 0
+
+        # Normalize and multiply for distance
+        set {_leftVector} to normalize {_leftVector}
+        set {_rightVector} to normalize {_rightVector}
+
+        set {_leftVector} to {_leftVector} * 3
+        set {_rightVector} to {_rightVector} * 3
+
+        add {_leftVector} to {_blue}
+
+        add {_rightVector} to {_red}
+
+        # === GROW PHASE ===
+        while {%{_p}%.limitless.animation.size} < 2:
+            add 0.2 to {%{_p}%.limitless.animation.size}
+
+            force draw blue dust particles at fibonacciSphere({_blue}, {%{_p}%.limitless.animation.size}, {%{_p}%.limitless.animation.size} * 1000)
+            force draw red dust particles at fibonacciSphere({_red}, 0.2, 0.2 * 100)
+
+            wait 2 ticks
+
+        # === COLLISION PHASE ===
+        # Move toward each other (reverse vectors)
+        set {_leftVector} to {_leftVector} * -0.2
+        set {_rightVector} to {_rightVector} * -0.2
+
+        loop 5 times:
+            set {_blue} to {_blue} ~ {_rightVector}
+            set {_red} to {_red} ~ {_leftVector}
+
+            force draw blue dust particles at fibonacciSphere({_blue}, {%{_p}%.limitless.animation.size}, {%{_p}%.limitless.animation.size} * 1000)
+            force draw red dust particles at fibonacciSphere({_red}, 0.2, 0.2 * 100)
+
+            wait 1 tick
+
+        # === IMPACT ===
+        set {_purple} to {_blue} # now both overlap roughly
+
+        force draw purple dust particles at fibonacciSphere({_purple}, 2, 2 * 1000)
+        set {%{_p}%.cursedtechnique.technique3.active} to true
+        delete {%{_p}%.limitless.purple.animation.playing}
+
+        wait 1 tick
+
+    else:
+        delete {%{_p}%.cursedtechnique.technique3.active}
+
+    DebugMsg("purple")
+
+on player move:
+    if {%player%.limitless.purple.animation.playing} is set:
+        cancel event
+
+on player rotate:
+    if {%player%.limitless.purple.animation.playing} is set:
+        cancel event
+
+on left click:
+    if {%player%.cursedtechnique.technique3.active} is set:
+        if {%player%.cursedtechnique} is {cursedtechniques.limitless.name}:
+            if {%player%.limitless.purple.move} is not set:
+                if {%player%.cursedenergy} >= 10:
+
+                    set {%player%.limitless.purple.move} to true
+                    set {%player%.limitless.purple.center} to location 3 meter in front of player's head
+                    set {%player%.limitless.purple.direction} to vector from yaw player's yaw and pitch player's pitch
+                    set {%player%.limitless.purple.direction} to normalize {%player%.limitless.purple.direction}
+                    set vector length of {%player%.limitless.purple.direction} to 0.5
+
+every 1 tick:
+    loop all players:
+        if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless.name}:
+            if {%loop-player%.cursedtechnique.technique3.active} is set:
+                if {%loop-player%.limitless.purple.move} is not set:
+                    force draw purple dust particles at fibonacciSphere(location 3 meter in front of loop-player's head, 2, 2 * 1000)
+
+                if {%loop-player%.limitless.purple.move} is set:
+                    set {_center} to {%loop-player%.limitless.purple.center}
+                    set {_center} to {_center} ~ {%loop-player%.limitless.purple.direction}
+                    set {%loop-player%.limitless.purple.center} to {_center}
+
+                    force draw purple dust particles at fibonacciSphere({_center}, 2, 2 * 1000)
+
+                    loop all blocks in radius 2 around {_center}:
+                        loop-block is not bedrock
+                        break loop-block
+
+                    loop all entities in radius 2 around {_center}:
+                        loop-entity-2 is not loop-player
+                        kill loop-entity-2

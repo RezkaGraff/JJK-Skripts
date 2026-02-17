@@ -39,7 +39,7 @@ on load:
     set {cursedtechniques.limitless.technique2.displayname} to "<##005373>&lᴀ<##005B7F>&lᴍ<##00648A>&lᴘ<##006C96>&lʟ<##0074A2>&lɪ<##007DAD>&lꜰ<##0085B9>&lɪ<##008DC5>&lᴇ<##0096D0>&lᴅ <##00A6E8>&lᴛ<##00AFF3>&lᴇ<##00B7FF>&lᴄ<##00AEF2>&lʜ<##00A5E6>&lɴ<##009CD9>&lɪ<##0093CC>&lǫ<##008ABF>&lᴜ<##0080B3>&lᴇ <##006E99>&lʙ<##00658C>&lʟ<##005C80>&lᴜ<##005373>&lᴇ"
 
     set {cursedtechniques.limitless.technique3} to "purple"
-    set {cursedtechniques.limitless.technique3.displayname} to "<##00B8FF>&lʜ<##1099F2>&lᴏ<##1F7BE4>&lʟ<##2F5CD7>&lʟ<##3F3DC9>&lᴏ<##4E1FBC>&lᴡ <##790091>&lᴘ<##940074>&lᴜ<##AF0057>&lʀ<##C9003A>&lᴘ<##E4001D>&lʟ<##FF0000>&lᴇ"
+    set {cursedtechniques.limitless.technique3.displayname} to "<##450077>&lʜ<##4D0084>&lᴏ<##540091>&lʟ<##5C009F>&lʟ<##6400AC>&lᴏ<##6B00B9>&lᴡ <##6B00B9>&lᴘ<##6400AC>&lᴜ<##5C009F>&lʀ<##540091>&lᴘ<##4D0084>&lʟ<##450077>&lᴇ"
 
     set {cursedtechniques.limitlesse.technique4} to "infinity"
     set {cursedtechniques.limitless.technique4.displayname} to "<##FFFFFF>&lɪ<##DADADA>&lɴ<##B5B5B5>&lꜰ<##909090>&lɪ<##6B6B6B>&lɴ<##9C9C9C>&lɪ<##CECECE>&lᴛ<##FFFFFF>&lʏ"
@@ -68,7 +68,7 @@ on load:
     add {menu.cursedtechnique.item.limitless} to {menu.cursedtechnique.items::*}
 
     # --------- CURSED ENERGY SETTINGS --------- #
-    set {cursedenergy.max} to 1500
+    set {cursedenergy.max} to 2000
 
     loop all players:
         set {%loop-player%.cursedenergy} to {cursedenergy.max}
@@ -79,9 +79,13 @@ every 10 ticks:
         if {%loop-player%.rct.active} is not set:
             if {%loop-player%.cursedtechnique} is set:
                 if {%loop-player%.cursedtechnique.technique1.active} is set:
-                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique1.displayname}%" to loop-player
+                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique1.displayname}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}% " to loop-player
+                else if {%loop-player%.cursedtechnique.technique2.active} is set:
+                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique2.displayname}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}% " to loop-player
+                else if {%loop-player%.cursedtechnique.technique3.active} is set:
+                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique3.displayname}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}% " to loop-player
                 else if {%loop-player%.cursedtechnique.technique4.active} is set:
-                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique4.displayname}%" to loop-player
+                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique4.displayname}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}%" to loop-player
                 else:
                     send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}%" to loop-player
             else:
@@ -103,17 +107,38 @@ every 1 second:
         if {%loop-player%.rct.active} is not set:
             if {%loop-player%.domainexpansion.active} is not set:
                 if {%loop-player%.cursedtechnique.technique1.active} is not set:
-                    if {%loop-player%.cursedtechnique.technique4.active} is not set:
-                        if {%loop-player%.cursedenergy} < {cursedenergy.max}:
-                            set {%loop-player%.cursedenergy} to {%loop-player%.cursedenergy} + 10 
+                    if {%loop-player%.cursedtechnique.technique2.active} is not set:
+                        if {%loop-player%.cursedtechnique.technique3.active} is not set:
+                            if {%loop-player%.cursedtechnique.technique4.active} is not set:
+                                if {%loop-player%.cursedenergy} < {cursedenergy.max}:
+                                    set {%loop-player%.cursedenergy} to {%loop-player%.cursedenergy} + 10 
 
         if {%Loop-player%.cursedtechnique.technique1.active} is set:
             if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless.name}:
-                if {%loop-player%.cursedenergy} >= 20:
-                    set {%loop-player%.cursedenergy} to {%loop-player%.cursedenergy} - 20
+                if {%loop-player%.limitless.red.move} is set:
+                    if {%loop-player%.cursedenergy} >= 20:
+                        set {%loop-player%.cursedenergy} to {%loop-player%.cursedenergy} - 20
 
-                else:
-                    delete {%loop-player%.cursedtechnique.technique1.active}
+                    else:
+                        delete {%loop-player%.cursedtechnique.technique1.active}
+
+        if {%Loop-player%.cursedtechnique.technique2.active} is set:
+            if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless.name}:
+                if {%loop-player%.limitless.blue.move} is set:
+                    if {%loop-player%.cursedenergy} >= 20:
+                        set {%loop-player%.cursedenergy} to {%loop-player%.cursedenergy} - 20
+
+                    else:
+                        delete {%loop-player%.cursedtechnique.technique2.active}
+
+        if {%Loop-player%.cursedtechnique.technique3.active} is set:
+            if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless.name}:
+                if {%loop-player%.limitless.purple.move} is set:
+                    if {%loop-player%.cursedenergy} >= 100:
+                        set {%loop-player%.cursedenergy} to {%loop-player%.cursedenergy} - 100
+
+                    else:
+                        delete {%loop-player%.cursedtechnique.technique3.active}
 
         if {%Loop-player%.cursedtechnique.technique4.active} is set:
             if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless.name}:
