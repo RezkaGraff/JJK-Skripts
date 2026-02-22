@@ -1,33 +1,43 @@
-command /cursedtechniques:
+command /cursedtechniques [<text>] [<text>] [<player>]:
     trigger:
-        createInventory(player, {menu.cursedtechniques.choosing}, 6)
+        if arg-1 is not set:
+            createInventory(player, {menu.cursedtechniques}, 6)
 
-        set slot 10 of player's current inventory to {menu.cursedtechnique.item.shrine}
-        set slot 11 of player's current inventory to {menu.cursedtechnique.item.limitless}
+            set slot 10 of player's current inventory to {menu.cursedtechnique.item.shrine}
+            set slot 11 of player's current inventory to {menu.cursedtechnique.item.limitless}
+            set slot 12 of player's current inventory to {menu.cursedtechnique.item.ten_shadows}
+        else:
+            if arg-1 is "set":
+                if {cursedtechniques::*} contains arg-2:
+                    if arg-3 is set:
+                        set {%arg-3%.cursedtechnique} to arg-2
+                    else:
+                        set {%player%.cursedtechnique} to arg-2
 
 
 on tab complete of "/cursedtechniques":
     set tab completion for position 1 to "set", "delete"
-    set tab completion for position 3 to {cursedtechniques::*}
+    set tab completion for position 2 to {cursedtechniques::*}
 
 on inventory click:
-    if event-inventory's name is {menu.cursedtechniques.choosing}:
+    if event-inventory's name is {menu.cursedtechniques}:
         cancel event
+        DebugMsg("Clicked in %event-inventory's name% %event-slot%")
 
         if {menu.cursedtechnique.items::*} contains event-item:
-            delete {%player%.purples.output}
+            setDefaultSettings(player)
 
             if event-slot contains {menu.cursedtechnique.item.shrine}:
-                set {%event-player%.cursedtechnique} to {cursedtechniques.shrine.name}
-                changePlayersDomainSize(player)
+                setShrineSettings(player)
 
             if event-slot contains {menu.cursedtechnique.item.limitless}:
-                set {%event-player%.cursedtechnique} to {cursedtechniques.limitless.name}
-                changePlayersDomainSize(player)
-                set {%player%.purples.output} to 100
+                setLimitlessSettings(player)
+            
+            if event-slot contains {menu.cursedtechnique.item.ten_shadows}:
+                setTenShadowsSettings(player)
             
             send "Set your cursed technique to %{cursedtechniques.%{%event-player%.cursedtechnique}%.displayname}%"
             close player's inventory
 
             DebugMsg("Set cursedtechnique for %event-player% to %{cursedtechniques.%{%event-player%.cursedtechnique}%.displayname}%")
-        DebugMsg("Clicked in %event-inventory's name%")
+        

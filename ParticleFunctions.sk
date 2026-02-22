@@ -87,6 +87,42 @@ function basicSphere(center: location, radius: number, yaw-step-size: number = 1
     # return list of locations
     return {_points::*}
 
+function arrow(start: location, arrowDistfromHead: number, arrowOffset: number, length: number) :: locations:
+    set {_yaw} to yaw of {_start}
+    set {_pitch} to pitch of {_start}
+    
+    # Calculate tip of arrow (forward direction)
+    set {_tip} to location {_length} meters infront {_start}
+    add line({_start}, {_tip}) to {_points::*}
+    
+    # Calculate base of arrow head
+    set {_base} to location ({_length} - {_arrowOffset}) meters infront {_start}
+    
+    # Get vectors for right and up directions based on yaw/pitch
+    set {_forward} to vector from yaw {_yaw} and pitch {_pitch}
+    set {_forward} to normalize {_forward}
+    
+    # Calculate right vector (perpendicular to forward, horizontal)
+    set {_right} to vector from yaw {_yaw} - 90 and pitch 0
+    set {_right} to normalize {_right}
+    
+    # Calculate up vector (cross product of forward and right)
+    set {_up} to {_forward} cross {_right}
+    
+    # Calculate positions for arrow head lines
+    set {_rightPos} to {_base} ~ ({_right} * {_arrowDistfromHead})
+    set {_leftPos} to {_base} ~ ({_right} * ({_arrowDistfromHead} * (-1)))
+    set {_upPos} to {_base} ~ ({_up} * {_arrowDistfromHead})
+    set {_downPos} to {_base} ~ ({_up} * ({_arrowDistfromHead} * (-1)))
+    
+    # Add arrow head lines
+    add line({_rightPos}, {_tip}) to {_points::*}
+    add line({_leftPos}, {_tip}) to {_points::*}
+    add line({_upPos}, {_tip}) to {_points::*}
+    add line({_downPos}, {_tip}) to {_points::*}
+    
+    return {_points::*}
+
 # a fancier sphere made by using the golden ratio to get points
 # more evenly distributed points than basicSphere
 function fibonacciSphere(center: location, radius: number, point-count: number = 100) :: locations:

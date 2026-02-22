@@ -1,0 +1,19 @@
+function setDefaultSettings(p: player):
+    delete {%{_p}%.cursedtechnique.technique1.waiting}
+    delete {%{_p}%.cursedtechnique.technique2.waiting}
+    delete {%{_p}%.cursedtechnique.technique3.waiting}
+    delete {%{_p}%.cursedtechnique.technique4.waiting}
+
+    delete {%{_p}%.adapted::*}
+    delete {%{_p}%.purples.output}
+    delete {%{_p}%.divinefurnace.useOnlyinUlt}
+    delete {%{_p}%.limitless.red.move}
+    delete {%{_p}%.limitless.red.center}
+    delete {%{_p}%.limitless.red.direction}
+    delete {%{_p}%.limitless.blue.center}
+    delete {%{_p}%.limtiless.blue.move}
+    delete {%{_p}%.limitless.purple.move}
+    delete {%{_p}%.limitless.purple.direction}
+    delete {%{_p}%.ultimate.active}
+    delete {%{_p}%.ultimate.animation.playing}
+    delete {%{_p}%.ultimate.center}

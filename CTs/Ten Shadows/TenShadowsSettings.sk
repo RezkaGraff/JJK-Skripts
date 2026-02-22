@@ -1,0 +1,3 @@
+function setTenShadowsSettings(p: player):
+    set {%{_p}%.cursedtechnique} to {cursedtechniques.ten_shadows}
+    delete {%{_p}%.ultimate.adapted::*}

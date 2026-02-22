@@ -1,0 +1,39 @@
+# ----------------- COMMANDS ----------------- #
+command /cursedenergy <text> <player> <integer>:
+    permission: op
+    trigger:
+        if arg-1 is "add":
+            AddCE(arg-2, arg-3)
+        if arg-1 is "remove":
+            RemoveCE(arg-2, arg-3)
+        if arg-1 is "set":
+            SetCE(arg-2, arg-3)
+
+on tab complete of "/cursedenergy":
+    set tab completion for position 1 to "add", "remove", "set"
+
+command /resetcooldown [<player>]:
+    permission: op
+    trigger:
+        if arg-1 is not set:
+            set {_player} to player
+        else:
+            set {_player} to arg-1
+
+        ResetCooldown({_player})
+
+command /ultimatecharge [<text>] [<number>] [<player>]:
+    permission: op
+    trigger:
+        if arg-3 is not set:
+            set {_player} to player
+        else:
+            set {_player} to arg-3
+
+        if arg-1 is "add":
+            add2HitCharge({_player}, arg-2)
+        if arg-1 is "remove":
+            removeFromHitCharge({_player}, arg-2)
+        if arg-1 is "set":
+            setHitCharge({_player}, arg-2)
+            

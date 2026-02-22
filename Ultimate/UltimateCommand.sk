@@ -1,0 +1,205 @@
+
+# ---------- COMMAND ---------- # 
+command /ultimate:
+    trigger:
+        if {%player%.cursedtechnique} is set:
+            if {%player%.ultimate.cooldown} is not set:   
+                if {%player%.ultimate.active} is not set:
+                    if {%player%.ultimate.animation.playing} is not set:
+                        if {%player%.ultimate.hit.charge} = {ultimate.hit.charge.required}:
+                            if {%player%.cursedenergy} >= 200:
+                                setHitCharge(player, 0)
+
+                                set {%player%.ultimate.animation.playing} to true
+
+                                # -- HAND SIGNS --#
+                                if {%player%.cursedtechnique} = {cursedtechniques.limitless}:
+                                    if player is left handed:
+                                        set {original.item.%player%} to player's off hand
+                                        set player's off hand to {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item}
+                                    else:
+                                        set {original.item.%player%} to player's tool
+                                        set player's tool to {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item}
+                                else:
+                                    set {original.item.%player%} to player's tool
+                                    set player's tool to {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item}
+
+                                # ------- ULTS ------- #
+                                # ---- DOMAINS ---- #
+                                if {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.type} = {ultimate.type.domainexpansion}:  
+                                    set {%player%.ultimate.startingpoint} to player's location
+                
+                                    loop all entities in radius {%player%.ultimate.size} around {%player%.ultimate.startingpoint}:
+                                        if loop-entity is not player:
+                                            loop-entity is not dropped item
+                                            set {%loop-entity%.inAnimation} to true
+                                            set {oldloc.%loop-entity%} to location of loop-entity
+                                            teleport loop-entity to location 3 meters infront of player
+                                            apply blindness to loop-entity for 5 seconds
+                                            add loop-entity to {%player%.ultimate.effectby::*}
+
+                                        add loop-entity to {%player%.ultimate.entitiesInside::*}
+                                        
+                                        send title "&l&k-- &r&lᴅᴏᴍᴀɪɴ &l&k--" to loop-entity
+                                        send subtitle "&l&k-- &r&lᴇxᴘᴀɴꜱɪᴏɴ &l&k--" to loop-entity
+                                        wait 1 second
+                                        send subtitle "" to loop-entity
+                                        send title {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.displayname} to loop-entity
+                                        UltSound("%{%player%.cursedtechnique}%", loop-entity)
+
+                                    set {_range} to 0
+                                    loop {%player%.ultimate.size} times:
+                                        DebugMsg("range > %{_range}%")
+                                        set {_range} to {_range} + 1
+
+                                        DomainAnimation(player, {_range})
+                                        wait 1 ticks
+
+                                        if {_range} = {%player%.ultimate.size}:
+                                            delete {%player%.ultimate.animation.playing} 
+                                            set {%player%.ultimate.active} to true
+                                            if {%player%.cursedtechnique} = {cursedtechniques.limitless}:
+                                                if player is left handed:
+                                                    set player's off hand to {original.item.%player%}
+                                                else:
+                                                    set player's tool to {original.item.%player%}
+                                            else:
+                                                set player's tool to {original.item.%player%}
+                                            delete {original.item.%player%}
+
+                                            loop all entities in radius {%player%.ultimate.size} around {%player%.ultimate.startingpoint}:
+                                                if loop-entity is not player:
+                                                    delete {%loop-entity%.inAnimation}
+                                                    teleport loop-entity to {oldloc.%loop-entity%}
+                                                    delete {oldloc.%loop-entity%}
+
+                                if {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.type} is {ultimate.type.technique}:
+                                    if {%player%.cursedtechnique} is {cursedtechniques.ten_shadows}:
+
+                                        loop all entities in radius 10 around player:
+                                            if loop-entity is not player:
+                                                loop-entity is not dropped item
+                                                set {%loop-entity%.inAnimation} to true
+                                                set {oldloc.%loop-entity%} to location of loop-entity
+                                                teleport loop-entity to location 3 meters infront of player
+                                                apply blindness to loop-entity for 5 seconds
+                                    
+                                            send title "&l&k-- &r&lɪ &l&k--" to loop-entity
+                                            send subtitle "&l&k-- &r&lᴜꜱᴇ &l&k--" to loop-entity
+                                            wait 1 second
+                                            send subtitle "" to loop-entity
+                                            send title {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.displayname} to loop-entity
+                                            UltSound("%{%player%.cursedtechnique}%", loop-entity)
+
+                                        delete {%player%.ultimate.animation.playing} 
+                                        set {%player%.ultimate.active} to true
+                                        if {%player%.cursedtechnique} = {cursedtechniques.limitless}:
+                                            if player is left handed:
+                                                set player's off hand to {original.item.%player%}
+                                            else:
+                                                set player's tool to {original.item.%player%}
+                                        else:
+                                            set player's tool to {original.item.%player%}
+                                        delete {original.item.%player%}
+
+                                        loop all entities in radius 10 around player:
+                                            if loop-entity is not player:
+                                                loop-entity is not dropped item
+                                                delete {%loop-entity%.inAnimation}
+                                                teleport loop-entity to {oldloc.%loop-entity%}
+                                                delete {oldloc.%loop-entity%}
+                                
+
+                else:
+                    delete {%player%.ultimate.active}
+                    delete {%player%.ultimate.startingpoint}
+                    delete {%player%.ultimate.adapted::*}
+
+                    if {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.type} = {ultimate.type.domainexpansion}: 
+                        loop all entities:
+                            loop-entity is not dropped item
+                            if {%player%.ultimate.entitiesInside::*} contains entity:
+                                remove blindness from loop-entity
+                                remove slowness from loop-entity
+                                send title "" to loop-entity
+                                send subtitle "" to loop-entity
+                        delete {%player%.ultimate.entitiesInside::*}
+                        delete {%player%.ultimate.effectby::*}
+
+                    if {%player%.cursedtechnique} = {cursedtechniques.limitless}:
+                        if player is left handed:
+                            set player's off hand to {original.item.%player%}
+                        else:
+                            set player's tool to {original.item.%player%}
+                    else:
+                        set player's tool to {original.item.%player%}
+                    delete {original.item.%player%}
+
+                    set {%player%.ultimate.cooldown} to {ultimate.cooldown}
+                
+        else:
+            send "&cYou need a cursed technique"
+
+
+# ---------- PARTICLES, AND FUNCTIONS ---------- # 
+every 1 tick:
+    loop all players:
+        if {%loop-player%.cursedtechnique} is set:
+            if {cursedtechniques.%{%loop-player%.cursedtechnique}%.ultimate.type} = {ultimate.type.domainexpansion}:
+                if {%loop-player%.ultimate.active} is set:
+                    if {%loop-player%.ultimate.animation.playing} is not set:
+                        DomainAnimation(loop-player, {%loop-player%.ultimate.size})
+
+                        closedDomain(loop-player)
+
+                        LimitlessDomain(loop-player)
+                        ShrineDomain(loop-player)
+
+on damage:
+    if {%victim%.ultimate.active} is set:
+        if {%victim%.cursedtechnique} is {cursedtechniques.ten_shadows}:
+            if isAdapted(victim, "%damage cause%") is false:
+                Adapt(victim, "%damage cause%")
+            else:
+                set the damage to (the damage / 2)
+
+# ---------- ANIMATION ---------- # 
+on damage:
+    if {%victim%.ultimate.animation.playing} is set:
+        cancel event
+
+    if {%victim%.inAnimation} is set:
+        cancel event
+
+on entity rotate:
+    if {%entity%.ultimate.animation.playing} is set:
+        cancel event
+
+    if {%entity%.inAnimation} is set:
+        cancel event                             
+
+on entity move:
+    if {%entity%.ultimate.animation.playing} is set:
+        cancel event
+
+    if {%entity%.inAnimation} is set:
+        cancel event
+
+on swap hand item:
+    if player is holding {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item}:
+        cancel event
+
+    if player is holding {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item} in off hand:
+        cancel event
+
+on inventory click:
+    if event-item is {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item}:
+        cancel event
+
+on player's held item change:
+    if player is holding {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item}:
+        cancel event
+
+    if player is holding {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item} in off hand:
+        cancel event
+

@@ -1,0 +1,47 @@
+function add2HitCharge(p: player, num: number):
+    if {%{_p}%.ultimate.hit.charge} + {_num} > {ultimate.hit.charge.required}:
+        set {%{_p}%.ultimate.hit.charge} to {ultimate.hit.charge.required}
+    else:
+        set {%{_p}%.ultimate.hit.charge} to {%{_p}%.ultimate.hit.charge} + {_num}
+
+    DebugMsg("%{%{_p}%.ultimate.hit.charge} + {_num}%")
+    DebugMsg("%{_p}%")
+
+    wait 1 tick
+    if {%{_p}%.ultimate.hit.charge} = {ultimate.hit.charge.required}:
+        send title "" to {_p}
+        send subtitle "<##003B53>&lᴜ<##00576A>&lʟ<##007381>&lᴛ<##008F98>&lɪ<##00ABB0>&lᴍ<##00C7C7>&lᴀ<##00E3DE>&lᴛ<##00FFF5>&lᴇ <##00BEBF>&lʀ<##009DA4>&lᴇ<##007C89>&lᴀ<##005C6E>&lᴅ<##003B53>&lʏ" to {_p}
+
+    set bossbar "ultimate.hit.charge.%{_p}%" value to ({%{_p}%.ultimate.hit.charge} * 2)
+
+function removeFromHitCharge(p: player, num: number):
+    DebugMsg("%{%{_p}%.ultimate.hit.charge} - {_num}%")
+    if {%{_p}%.ultimate.hit.charge} - {_num} < 0:
+        set {%{_p}%.ultimate.hit.charge} to 0
+    else:
+        set {%{_p}%.ultimate.hit.charge} to {%{_p}%.ultimate.hit.charge} - {_num}
+
+    DebugMsg("%{%{_p}%.ultimate.hit.charge} + {_num}%")
+    DebugMsg("%{_p}%")
+
+    wait 1 tick
+    set bossbar "ultimate.hit.charge.%{_p}%" value to ({%{_p}%.ultimate.hit.charge} * 2)
+
+function setHitCharge(p: player, num: number):
+    DebugMsg("%{_num}%")
+    if {_num} > {ultimate.hit.charge.required}:
+        set {%{_p}%.ultimate.hit.charge} to {ultimate.hit.charge.required}
+    else if {_num} < 0:
+        set {%{_p}%.ultimate.hit.charge} to 0
+    else:
+        set {%{_p}%.ultimate.hit.charge} to {_num}
+
+    DebugMsg("%{%{_p}%.ultimate.hit.charge} + {_num}%")
+    DebugMsg("%{_p}%")
+    
+    wait 1 tick
+    if {%{_p}%.ultimate.hit.charge} = {ultimate.hit.charge.required}:
+        send title "" to {_p}
+        send subtitle "<##003B53>&lᴜ<##00576A>&lʟ<##007381>&lᴛ<##008F98>&lɪ<##00ABB0>&lᴍ<##00C7C7>&lᴀ<##00E3DE>&lᴛ<##00FFF5>&lᴇ <##00BEBF>&lʀ<##009DA4>&lᴇ<##007C89>&lᴀ<##005C6E>&lᴅ<##003B53>&lʏ" to {_p}
+
+    set bossbar "ultimate.hit.charge.%{_p}%" value to ({%{_p}%.ultimate.hit.charge} * 2)

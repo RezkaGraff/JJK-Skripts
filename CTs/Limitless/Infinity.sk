@@ -1,5 +1,15 @@
 on damage:
-    if {%victim%.cursedtechnique} = {cursedtechniques.limitless.name}:
+    if {%victim%.cursedtechnique} = {cursedtechniques.limitless}:
         if {%victim%.cursedtechnique.technique4.active} is set:
-            cancel event
+            if {%attacker%.ultimate.active} is true:
+                if {%attacker%.cursedtechnique} is {cursedtechniques.ten_shadows}:
+                    if isAdapted(attacker, "%{cursedtechniques.limitless.technique4}%") is false:
+                        cancel event
+                        Adapt(attacker, "%{cursedtechniques.limitless.technique4}%")
+
+            else if {damaged.by.WCS.%victim%} is not set:
+                cancel event
+
+            
+
 

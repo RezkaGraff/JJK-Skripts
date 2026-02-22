@@ -3,40 +3,40 @@ function Blue(p: player):
     delete {%{_p}%.limitless.blue.move}
     delete {_forward}
     if {%{_p}%.cursedtechnique.technique2.active} is not set:
-        send title "" to {_p}
-        send subtitle {cursedtechniques.limitless.technique2.displayname} to {_p}
         set {%{_p}%.limitless.animation.size} to 0
         while {%{_p}%.limitless.animation.size} < 2:
             set {%{_p}%.limitless.animation.size} to {%{_p}%.limitless.animation.size} + 0.2
-            force draw blue dust particles at fibonacciSphere(location 3 meter in front of {_p}'s head, {%{_p}%.limitless.animation.size}, {%{_p}%.limitless.animation.size} * 100)
+            show blue dust at fibonacciSphere(location 3 meter in front of {_p}'s head, {%{_p}%.limitless.animation.size}, {%{_p}%.limitless.animation.size} * 100)
             if {%{_p}%.limitless.animation.size} = 2:
                 set {%{_p}%.limitless.blue.animation} to true
-                set {%{_p}%.cursedtechnique.technique2.active} to true
+                set {%{_p}%.cursedtechnique.technique2.waiting} to true
             wait 2 ticks
-        
-        
-        
     else:
         delete {%{_p}%.cursedtechnique.technique2.active}
+        delete {%{_p}%.cursedtechnique.technique2.waiting}
     DebugMsg("Blue")
 
 on left click:
-    if {%player%.cursedtechnique.technique2.active} is set:
-        if {%player%.cursedtechnique} is {cursedtechniques.limitless.name}:
+    if {%player%.cursedtechnique.technique2.waiting} is set:
+        if {%player%.cursedtechnique} is {cursedtechniques.limitless}:
             if {%player%.limitless.blue.move} is not set:
                 if {%player%.cursedenergy} >= 20:
 
                     set {%player%.limitless.blue.move} to true
                     set {%player%.limitless.blue.center} to location 3 meter in front of player's head
+                    set {%player%.cursedtechnique.technique2.active} to true
+                    delete {%player%.cursedtechnique.technique2.waiting}
 
 every 1 tick:
     loop all players:
-        if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless.name}:
+        if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless}:
 
-            if {%loop-player%.cursedtechnique.technique2.active} is set:
+            if {%loop-player%.cursedtechnique.technique2.waiting} is set:
                 if {%loop-player%.limitless.blue.move} is not set:
                     if {%loop-player%.limitless.blue.animation} is set:
-                        force draw blue dust particles at fibonacciSphere(location 3 meter in front of loop-player's head, 2, 2 * 1000)
+                        show blue dust at fibonacciSphere(location 3 meter in front of loop-player's head, 2, 2 * 1000)
+
+            if {%loop-player%.cursedtechnique.technique2.active} is set:
                 if {%loop-player%.limitless.blue.move} is set:
                     set {_direction} to vector from yaw loop-player's yaw and pitch loop-player's pitch
                     set {_direction} to normalize {_direction}
@@ -46,7 +46,7 @@ every 1 tick:
                     set {_center} to {_center} ~ {_direction}
                     set {%loop-player%.limitless.blue.center} to {_center}
 
-                    force draw blue dust particles at fibonacciSphere({_center}, 2, 2 * 1000)
+                    show blue dust at fibonacciSphere({_center}, 2, 2 * 1000)
 
                     loop all entities in radius 10 around {_center}:
                         loop-entity-2 is not loop-player

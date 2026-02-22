@@ -1,0 +1,165 @@
+# ----------------- ON LOAD ----------------- #
+on load:
+    delete {cursedtechniques::*}
+    delete {menu.cursedtechnique.item::*}
+    ResetEverything()
+
+    # ---- COOLDOWNS ---- #
+    set {techniques.cooldown} to 60 # seconds
+    set {better.techniques.cooldown} to (2*60) # seconds
+
+    set {ultimate.cooldown} to (5*60) # seconds
+
+    # ---- ULTIMATE SETTINGS ---- #
+    set {ultimate.hit.charge.required} to 50
+
+    set {ultimate.type.domainexpansion} to "domainexpansion"
+    set {utliamte.type.aoe} to "aoe"
+    set {ultimate.type.technique} to "technique"
+
+    # --------- CURSED TECHNIQUES --------- #
+    
+    # ---- REVERSED CURSE TECHNIQUE ---- # 
+    set {reversedcursetechnique.displayname} to "<##0BC600>&lʀ<##00FF3B>&lᴄ<##0BC600>&lᴛ"
+
+    # ---- SHRINE ---- #
+    # Names
+    set {cursedtechniques.shrine} to "shrine"
+    set {cursedtechniques.shrine.displayname} to "<##860000>&lꜱ<##AE0003>&lʜ<##D70007>&lʀ<##FF000A>&lɪ<##C30005>&lɴ<##860000>&lᴇ"
+
+    set {cursedtechniques.shrine.numberoftechniques} to 4
+
+    set {cursedtechniques.shrine.technique1} to "dismantle"
+    set {cursedtechniques.shrine.technique1.displayname} to "<##860000>&lᴅ<##A40003>&lɪ<##C30005>&lꜱ<##E10008>&lᴍ<##FF000A>&lᴀ<##E10008>&lɴ<##C30005>&lᴛ<##A40003>&lʟ<##860000>&lᴇ"
+
+    set {cursedtechniques.shrine.technique2} to "cleave"
+    set {cursedtechniques.shrine.technique2.displayname} to "<##860000>&lᴄ<##AE0003>&lʟ<##D70007>&lᴇ<##FF000A>&lᴀ<##C30005>&lᴠ<##860000>&lᴇ"
+
+    set {cursedtechniques.shrine.technique3} to "divine furnace"
+    set {cursedtechniques.shrine.technique3.displayname} to "<##D70000>&lᴅ<##E42D00>&lɪ<##F25900>&lᴠ<##FF8600>&lɪ<##FFA300>&lɴ<##FFBF00>&lᴇ <##FFF800>&lꜰ<##FFD200>&lᴜ<##FFAC00>&lʀ<##FF8600>&lɴ<##F25900>&lᴀ<##E42D00>&lᴄ<##D70000>&lᴇ"
+
+    set {cursedtechniques.shrine.technique4} to "world cutting slash"
+    set {cursedtechniques.shrine.technique4.displayname} to "<##53002F>&lᴡ<##66002A>&lᴏ<##790025>&lʀ<##8C001F>&lʟ<##9F001A>&lᴅ <##C60010>&lᴄ<##D9000A>&lᴜ<##EC0005>&lᴛ<##FF0000>&lᴛ<##EC0005>&lɪ<##D9000A>&lɴ<##C60010>&lɢ <##9F001A>&lꜱ<##8C001F>&lʟ<##790025>&lᴀ<##66002A>&lꜱ<##53002F>&lʜ"
+
+
+    set {cursedtechniques.shrine.ultimate} to "malevolent shrine"
+    set {cursedtechniques.shrine.ultimate.type} to {ultimate.type.domainexpansion}
+    set {cursedtechniques.shrine.ultimate.displayname} to "<##8D0000>&lᴍ<##9B0000>&lᴀ<##A90000>&lʟ<##B80000>&lᴇ<##C60000>&lᴠ<##D40000>&lᴏ<##E20000>&lʟ<##F10000>&lᴇ<##FF0000>&lɴ<##F10000>&lᴛ <##D40000>&lꜱ<##C60000>&lʜ<##B80000>&lʀ<##A90000>&lɪ<##9B0000>&lɴ<##8D0000>&lᴇ"
+    set {cursedtechniques.shrine.ultimate.handsign.item} to command block named {cursedtechniques.shrine.ultimate.displayname}
+    set item model of {cursedtechniques.shrine.ultimate.handsign.item} to "jjk:shrine_handsign"
+
+    # Settings For Techniques
+    set {cursedtechniques.shrine.ultimate.maxsize} to 40
+    set {cursedtechniques.shrine.technique3.useOnlyinUlt} to false
+
+    # ---- LIMITLESS ---- #
+    set {cursedtechniques.limitless} to "limitless"
+    set {cursedtechniques.limitless.displayname} to "<##838383>&lʟ<##A2A2A2>&lɪ<##C1C1C1>&lᴍ<##E0E0E0>&lɪ<##FFFFFF>&lᴛ<##E0E0E0>&lʟ<##C1C1C1>&lᴇ<##A2A2A2>&lꜱ<##838383>&lꜱ"
+
+    set {cursedtechniques.limitless.numberoftechniques} to 4
+
+    set {cursedtechniques.limitless.technique1} to "red"
+    set {cursedtechniques.limitless.technique1.displayname} to "<##8C0000>&lʀ<##960000>&lᴇ<##A10000>&lᴠ<##AB0000>&lᴇ<##B60000>&lʀ<##C00000>&lꜱ<##CB0000>&lᴇ<##D50000>&lʟ <##EA0000>&lᴛ<##F50000>&lᴇ<##FF0000>&lᴄ<##F40000>&lʜ<##E80000>&lɴ<##DD0000>&lɪ<##D10000>&lǫ<##C60000>&lᴜ<##BA0000>&lᴇ <##A30000>&lʀ<##980000>&lᴇ<##8C0000>&lᴅ"
+
+    set {cursedtechniques.limitless.technique2} to "blue"
+    set {cursedtechniques.limitless.technique2.displayname} to "<##005373>&lᴀ<##005B7F>&lᴍ<##00648A>&lᴘ<##006C96>&lʟ<##0074A2>&lɪ<##007DAD>&lꜰ<##0085B9>&lɪ<##008DC5>&lᴇ<##0096D0>&lᴅ <##00A6E8>&lᴛ<##00AFF3>&lᴇ<##00B7FF>&lᴄ<##00AEF2>&lʜ<##00A5E6>&lɴ<##009CD9>&lɪ<##0093CC>&lǫ<##008ABF>&lᴜ<##0080B3>&lᴇ <##006E99>&lʙ<##00658C>&lʟ<##005C80>&lᴜ<##005373>&lᴇ"
+
+    set {cursedtechniques.limitless.technique3} to "purple"
+    set {cursedtechniques.limitless.technique3.displayname} to "<##450077>&lʜ<##4D0084>&lᴏ<##540091>&lʟ<##5C009F>&lʟ<##6400AC>&lᴏ<##6B00B9>&lᴡ <##6B00B9>&lᴘ<##6400AC>&lᴜ<##5C009F>&lʀ<##540091>&lᴘ<##4D0084>&lʟ<##450077>&lᴇ"
+
+    set {cursedtechniques.limitlesse.technique4} to "infinity"
+    set {cursedtechniques.limitless.technique4.displayname} to "<##FFFFFF>&lɪ<##DADADA>&lɴ<##B5B5B5>&lꜰ<##909090>&lɪ<##6B6B6B>&lɴ<##9C9C9C>&lɪ<##CECECE>&lᴛ<##FFFFFF>&lʏ"
+
+    set {cursedtechniques.limitless.ultimate} to "infnite void"
+    set {cursedtechniques.limitless.ultimate.type} to {ultimate.type.domainexpansion}
+    set {cursedtechniques.limitless.ultimate.displayname} to "<##222222>&lɪ<##474747>&lɴ<##6C6C6C>&lꜰ<##919191>&lɪ<##B5B5B5>&lɴ<##DADADA>&lɪ<##FFFFFF>&lᴛ<##DADADA>&lᴇ <##919191>&lᴠ<##6C6C6C>&lᴏ<##474747>&lɪ<##222222>&lᴅ"
+    set {cursedtechniques.limitless.ultimate.handsign.item} to command block named {cursedtechniques.limitless.ultimate.displayname}
+    set item model of {cursedtechniques.limitless.ultimate.handsign.item} to "jjk:limitless_handsign"
+
+    # Settings For Techniques
+    set {cursedtechniques.limitless.ultimate.maxsize} to 20
+    set {cursedtechniques.limitless.ultimate.closed} to true  
+    set {cursedtechniques.limitless.technique3.maxoutput} to 200
+
+    # ---- TEN SHADOWS ---- #
+    set {cursedtechniques.ten_shadows} to "ten_shadows"
+    set {cursedtechniques.ten_shadows.displayname} to "<##1F1F1F>&lᴛ<##282828>&lᴇ<##313131>&lɴ <##434343>&lꜱ<##4C4C4C>&lʜ<##434343>&lᴀ<##3A3A3A>&lᴅ<##313131>&lᴏ<##282828>&lᴡ<##1F1F1F>&lꜱ"
+
+    set {cursedtechniques.ten_shadows.numberoftechniques} to 0
+
+    set {cursedtechniques.ten_shadows.technique1} to ""
+    set {cursedtechniques.ten_shadows.technique1.displayname} to ""
+
+    set {cursedtechniques.ten_shadows.technique2} to "rabbit escape"
+    set {cursedtechniques.ten_shadows.technique2.displayname} to ""
+
+    set {cursedtechniques.ten_shadows.technique3} to ""
+    set {cursedtechniques.ten_shadows.technique3.displayname} to ""
+
+    set {cursedtechniques.ten_shadows.technique4} to ""
+    set {cursedtechniques.ten_shadows.technique4.displayname} to ""
+
+    set {cursedtechniques.ten_shadows.ultimate} to "mahoraga adaptation"
+    set {cursedtechniques.ten_shadows.ultimate.type} to {ultimate.type.technique}
+    set {cursedtechniques.ten_shadows.ultimate.displayname} to "<##868686>&lᴍ<##939393>&lᴀ<##A1A1A1>&lʜ<##AEAEAE>&lᴏ<##BCBCBC>&lʀ<##C9C9C9>&lᴀ<##D7D7D7>&lɢ<##E4E4E4>&lᴀ <##FFFFFF>&lᴀ<##F2F2F2>&lᴅ<##E4E4E4>&lᴀ<##D7D7D7>&lᴘ<##C9C9C9>&lᴛ<##BCBCBC>&lᴀ<##AEAEAE>&lᴛ<##A1A1A1>&lɪ<##939393>&lᴏ<##868686>&lɴ"
+    set {cursedtechniques.ten_shadows.ultimate.handsign.item} to command block named {cursedtechniques.ten_shadows.ultimate.displayname}
+    set item model of {cursedtechniques.ten_shadows.ultimate.handsign.item} to "jjk:ten_shadows"
+
+    # Settings For Techniques
+
+    # --------- LIST --------- #
+    # List of all techniques
+    add {cursedtechniques.shrine} to {cursedtechniques::*}
+    add {cursedtechniques.limitless} to {cursedtechniques::*}
+    add {cursedtechniques.ten_shadows} to {cursedtechniques::*}
+
+    # --------- MENU --------- #
+    set {menu.cursedtechniques} to "<##4F0070>&l- <##720081>&lᴄ<##840089>&lᴜ<##950092>&lʀ<##A7009A>&lꜱ<##B900A2>&lᴇ<##CA00AB>&lᴅ <##ED00BC>&lᴛ<##FF00C4>&lᴇ<##ED00BC>&lᴄ<##DC00B3>&lʜ<##CA00AB>&lɴ<##B900A2>&lɪ<##A7009A>&lǫ<##950092>&lᴜ<##840089>&lᴇ<##720081>&lꜱ <##4F0070>&l-" 
+
+    # ---- SHRINE ---- #
+    set {shrine.item.lore1} to "&8| %{cursedtechniques.shrine.technique1.displayname}% &7| <##FF000A>Big radius slice"
+    set {shrine.item.lore2} to "&8| %{cursedtechniques.shrine.technique2.displayname}% &7| <##FF000A>Slice that adjusts to the toughness of the target"
+    set {shrine.item.lore3} to "&8| %{cursedtechniques.shrine.technique3.displayname}% &7| <##FF000A>Flaming arrow that causes a huge explosion"
+    set {shrine.item.lore4} to "&8| %{cursedtechniques.shrine.technique4.displayname}% &7| <##FF000A>A slash that cuts the world it self "
+    set {shrine.item.lore5} to "&8| %{cursedtechniques.shrine.ultimate.displayname}% &7| <##FF000A>A barrierless domain that can expand "
+    set {shrine.item.lore6} to "&8|  <##FF000A>to a max %{cursedtechniques.shrine.ultimate.maxsize}%m radius and anyone inside gets sliced to pieces"
+
+    set {menu.cursedtechnique.item.shrine} to command block named {cursedtechniques.shrine.displayname} with lore "&8|" and {shrine.item.lore1} and {shrine.item.lore2} and {shrine.item.lore3} and {shrine.item.lore4} and "&8|" and {shrine.item.lore5} and {shrine.item.lore6}
+    set item model of {menu.cursedtechnique.item.shrine} to "jjk:shrine"
+
+    # ---- LIMITLESS ---- #
+    set {limitless.item.lore1} to "&8| %{cursedtechniques.limitless.technique1.displayname}% &7| <##FFFFFF>A version of infinity that pushes everything away from it"
+    set {limitless.item.lore2} to "&8| %{cursedtechniques.limitless.technique2.displayname}% &7| <##FFFFFF>A version of infinity that sucks everying in inside it"
+    set {limitless.item.lore3} to "&8| %{cursedtechniques.limitless.technique3.displayname}% &7| <##FFFFFF>A combination of the %{cursedtechniques.limitless.technique1.displayname}%&f and" 
+    set {limitless.item.lore4} to "&8|  <##FFFFFF>%{cursedtechniques.limitless.technique2.displayname}%&f to create an imaginary technique"
+    set {limitless.item.lore5} to "&8| %{cursedtechniques.limitless.technique4.displayname}% &7| <##FFFFFF>A version of infinity that u bring to reality to stop anything touching you"
+    set {limitless.item.lore6} to "&8| %{cursedtechniques.limitless.ultimate.displayname}% &7| <##FFFFFF>A closed domain that stops the players in radius"
+    set {limitless.item.lore7} to "&8| <##FFFFFF> of it to see their cursed energy and anything really"
+
+    set {menu.cursedtechnique.item.limitless} to command block named {cursedtechniques.limitless.displayname} with lore "&8|" and {limitless.item.lore1} and {limitless.item.lore2} and {limitless.item.lore3} and {limitless.item.lore4} and {limitless.item.lore5} and "&8|" and {limitless.item.lore6} and {limitless.item.lore7}
+    set item model of {menu.cursedtechnique.item.limitless} to "jjk:limitless"
+
+    # ---- TEN SHADOWS ---- #
+    set {ten_shadows.item.lore1} to "&8| %{cursedtechniques.ten_shadows.technique1.displayname}% &7| <##FF000A>"
+    set {ten_shadows.item.lore2} to "&8| %{cursedtechniques.ten_shadows.technique2.displayname}% &7| <##FF000A>"
+    set {ten_shadows.item.lore3} to "&8| %{cursedtechniques.ten_shadows.technique3.displayname}% &7| <##FF000A>"
+    set {ten_shadows.item.lore4} to "&8| %{cursedtechniques.ten_shadows.technique4.displayname}% &7| <##FF000A>"
+    set {ten_shadows.item.lore5} to "&8| %{cursedtechniques.ten_shadows.ultimate.displayname}% &7| <##FF000A>"
+
+    set {menu.cursedtechnique.item.ten_shadows} to command block named {cursedtechniques.ten_shadows.displayname} with lore "&8|"
+    set item model of {menu.cursedtechnique.item.ten_shadows} to "jjk:ten_shadows"
+
+    # LIST #
+    add {menu.cursedtechnique.item.shrine} to {menu.cursedtechnique.items::*}
+    add {menu.cursedtechnique.item.limitless} to {menu.cursedtechnique.items::*}
+    add {menu.cursedtechnique.item.ten_shadows} to {menu.cursedtechnique.items::*}
+
+    # --------- CURSED ENERGY SETTINGS --------- #
+    set {cursedenergy.max} to 2000
+
+    loop all players:
+        SetCE(loop-player, {cursedenergy.max})
+        set {%loop-player%.ultimate.hit.charge} to 0
+
+        create bossbar titled "<##003B53>&l&k- <##007C89>&lᴜ<##009DA4>&lʟ<##00BEBF>&lᴛ<##00DEDA>&lɪ<##00FFF5>&lᴍ<##00D8D5>&lᴀ<##00B1B4>&lᴛ<##008994>&lᴇ <##003B53>&l&k-" and id "ultimate.hit.charge.%loop-player%" for loop-player with progress ({%loop-player%.ultimate.hit.charge} * 2)
+        edit bossbar "ultimate.hit.charge.%loop-player%" color to blue

@@ -1,0 +1,106 @@
+function DivineFurnaceArrowAnimation(start: location):
+    set {_range} to 0
+    set {_range2} to 0
+    set {_range3} to 0
+    loop 4 times:
+        set {_range} to {_range} + 0.5
+        set {_range2} to {_range2} + 0.225
+        set {_range3} to {_range3} + 0.1
+        wait 3 tick
+
+        show red dust at arrow({_start}, {_range3}, {_range2}, {_range})
+        show flame at arrow({_start}, {_range3}, {_range2}, {_range})
+        show yellow dust at arrow({_start}, {_range3}, {_range2}, {_range})
+        show orange dust at arrow({_start}, {_range3}, {_range2}, {_range})
+
+function DivineFurnaceArrow(start: location):
+    show red dust at arrow({_start}, 0.4, 0.9, 2)
+    show flame at arrow({_start}, 0.4, 0.9, 2)
+    show yellow dust at arrow({_start}, 0.4, 0.9, 2)
+    show orange dust at arrow({_start}, 0.4, 0.9, 2)
+
+function DivineFurnace(p: player):
+    if {%{_p}%.cursedenergy} >= 250:
+        if {%{_p}%.divinefurnace.useOnlyinUlt} is set:
+            if {%{_p}%.ultimate.active} is set:
+                set {_dist} to distance between {_p} and {%{_p}%.ultimate.startingpoint}
+                if {_dist} <= {%{_p}%.ultimate.size}:
+                    if {%{_p}%.cursedtechnique.technique3.waiting} is not set:
+                        set {%{_p}%.shrine.divinefurnace.animation.playing} to true
+                        
+                        delete {%{_p}%.shrine.divinefurnace.move}
+                        set {%{_p}%.cursedtechnique.technique3.waiting} to true
+
+                        send title "" to {_p}
+                        send subtitle {cursedtechniques.%{%{_p}%.cursedtechnique}%.technique3.displayname} to {_p}
+
+                        DivineFurnaceArrowAnimation(location 1 meter infront of {_p}'s head)
+                        wait 12 ticks
+                        delete {%{_p}%.shrine.divinefurnace.animation.playing}
+        else:
+            if {%{_p}%.cursedtechnique.technique3.waiting} is not set:
+                set {%{_p}%.shrine.divinefurnace.animation.playing} to true
+                    
+                delete {%{_p}%.shrine.divinefurnace.move}
+                set {%{_p}%.cursedtechnique.technique3.waiting} to true
+
+                send title "" to {_p}
+                send subtitle {cursedtechniques.%{%{_p}%.cursedtechnique}%.technique3.displayname} to {_p}
+
+                DivineFurnaceArrowAnimation(location 1 meter infront of {_p}'s head)
+                wait 12 ticks
+                delete {%{_p}%.shrine.divinefurnace.animation.playing}
+
+
+on left click:
+    if {%player%.cursedtechnique.technique3.waiting} is set:
+        if {%player%.cursedtechnique} is {cursedtechniques.shrine}:
+            if {%player%.shrine.divinefurnace.move} is not set:
+                if {%player%.shrine.divinefurnace.animation.playing} is not set:
+                    if {%player%.cursedenergy} >= 250:
+
+                        set {%player%.shrine.divinefurnace.move} to true
+                        set {%player%.shrine.divinefurnace.center} to location 1 meter in front of player's head
+                        set {%player%.shrine.divinefurnace.direction} to vector from yaw player's yaw and pitch player's pitch
+                        set {%player%.shrine.divinefurnace.direction} to normalize {%player%.shrine.divinefurnace.direction}
+                        set vector length of {%player%.shrine.divinefurnace.direction} to 0.3
+                        set {%player%.cursedtechnique.technique3.active} to true
+                        delete {%player%.cursedtechnique.technique3.waiting}
+
+every 1 tick:
+    loop all players:
+        if {%loop-player%.cursedtechnique} is {cursedtechniques.shrine}:
+            if {%loop-player%.shrine.divinefurnace.animation.playing} is not set:
+                if {%loop-player%.cursedtechnique.technique3.waiting} is set:
+                    if {%loop-player%.shrine.divinefurnace.move} is not set:
+                        if {%loop-player%.divinefurnace.useOnlyinUlt} is set:
+                            set {_dist} to distance between loop-player and {%loop-player%.ultimate.startingpoint}
+                            if {_dist} <= {%loop-player%.ultimate.size}:
+                                DivineFurnaceArrow(location 1 meter infront of loop-player's head)
+                            else:
+                                delete {%loop-player%.cursedtechnique.technique3.waiting}
+                        else:
+                            DivineFurnaceArrow(location 1 meter infront of loop-player's head)                     
+                        
+                if {%loop-player%.cursedtechnique.technique3.active} is set:
+                    if {%loop-player%.shrine.divinefurnace.move} is set:
+                        
+                        set {_center} to {%loop-player%.shrine.divinefurnace.center}
+                        set {_center} to {_center} ~ {%loop-player%.shrine.divinefurnace.direction}
+                        set {%loop-player%.shrine.divinefurnace.center} to {_center}
+
+                        DivineFurnaceArrow({_center})
+
+                        loop all entities in radius 3 around {_center}:
+                            loop-entity-2 is not loop-player
+                            loop-value-2 is not a dropped item
+                            if {%loop-player%.divinefurnace.useOnlyinUlt} is set:
+                                create an explosion of force 50 at the loop-entity-2
+                            else:
+                                create an explosion of force 10 at the loop-entity-2
+                            delete {%loop-player%.shrine.divinefurnace.move}
+                            delete {%loop-player%.shrine.divinefurnace.center}
+                            delete {%loop-player%.shrine.divinefurnace.direction}
+                            delete {%loop-player%.cursedtechnique.technique3.active}
+                            
+                            set {%loop-player%.technique3.cooldown} to {better.techniques.cooldown}

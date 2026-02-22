@@ -1,7 +1,0 @@
-function changePlayersDomainSize(p: player):
-    if {cursedtechniques.%{%{_p}%.cursedtechnique}%.domainexpansion} is set:
-        set {%{_p}%.domainexpansion.size} to {cursedtechniques.%{%{_p}%.cursedtechnique}%.domainexpansion.maxsize}
-        DebugMsg("Set Domain Size for %{_p}% to %{%{_p}%.domainexpansion.size}%")
-    else:
-        delete {%{_p}%.domainexpansion.size}
-        DebugMsg("Deleted Player's domain size cuz it doesn't need it")

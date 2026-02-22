@@ -1,0 +1,27 @@
+function changePlayersUltimateSize(p: player):
+    if {cursedtechniques.%{%{_p}%.cursedtechnique}%.ultimate} is set:
+        set {%{_p}%.ultimate.size} to {cursedtechniques.%{%{_p}%.cursedtechnique}%.ultimate.maxsize}
+        DebugMsg("Set ultimate Size for %{_p}% to %{%{_p}%.ultimate.size}%")
+    else:
+        delete {%{_p}%.ultimate.size}
+        DebugMsg("Deleted Player's ultimate size cuz it doesn't need it")
+
+function closedDomain(p: player):
+    {cursedtechniques.%{%{_p}%.cursedtechnique}%.ultimate.closed} is set
+    loop all entities in radius ({%{_p}%.ultimate.size} + 1) around {%{_p}%.ultimate.startingpoint}:
+        set {_distance} to distance between loop-value and {%{_p}%.ultimate.startingpoint}
+
+        set {_vector} to vector from {%{_p}%.ultimate.startingpoint} to location of loop-value
+        set {_vector} to normalize {_vector}
+
+        if {_distance} >= {%{_p}%.ultimate.size}:
+            if {%{_p}%.ultimate.entitiesInside::*} contains loop-value:
+                set {_vector} to {_vector} * -1
+                push loop-value upwards with speed 0.2
+                push loop-value {_vector} with speed 0.5
+
+        # If entity is INSIDE trying to go OUTSIDE
+            if {_distance} <= {%{_p}%.ultimate.size}:
+                if {%{_p}%.ultimate.entitiesInside::*} does not contain loop-value:
+                    push loop-value upwards with speed 0.2
+                    push loop-value {_vector} with speed 0.5

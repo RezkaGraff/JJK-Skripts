@@ -1,9 +1,11 @@
 function Dismantle(p: player, maxDistance: number = 10):
+    set {%{_p}%.technique1.cooldown} to {techniques.cooldown}
     set {%{_p}%.cursedenergy} to {%{_p}%.cursedenergy} - 30
     set {_maxDistance} to 20
 
     # Create circle
-    set {_circle::*} to circle(location 1 meter in front of {_p}'s head, 10, 4, {_p}'s yaw, 90)
+    set {_circle::*} to circle(location 1 meter in front of {_p}'s head, 10, 4, {_p}'s yaw - 180, ({_p}'s pitch - 90))
+    #show red dust at {_circle::*}
     set {_size} to size of {_circle::*}
 
     # Pick random point
@@ -30,8 +32,20 @@ function Dismantle(p: player, maxDistance: number = 10):
         set {_point2} to {_point2} ~ {_forward} 
 
         # Draw the moving slash
-        force draw red dust particles at line({_point1}, {_point2}, 0.1)
-
+        show red dust at line({_point1}, {_point2}, 0.1)
+        show yellow dust at line({_point1}, {_point2}, 0.1)
+        
+         # --- DAMAGE SECTION ---
+        set {_linePoints::*} to line({_point1}, {_point2}, 5) # 5 points along the line
+        loop {_linePoints::*}:
+            loop all blocks in radius 1.9 around loop-value:
+                break loop-block
+            loop all entities in radius 1.9 around loop-value:
+                if loop-value-2 is not {_p}:
+                    loop-value-2 is an entity
+                    loop-value-2 is not a dropped item
+                    damage loop-value-2 by 2
+                    show crit at circle(loop-value-2, 0.5, 5, 0, 0)
         # Increase distance traveled
         add 0.5 to {_traveled}
 

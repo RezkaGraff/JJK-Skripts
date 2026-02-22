@@ -1,0 +1,4 @@
+function setShrineSettings(p: player):
+    set {%{_p}%.cursedtechnique} to {cursedtechniques.shrine}
+    changePlayersUltimateSize({_p})
+    set {%{_p}%.divinefurnace.useOnlyinUlt} to true

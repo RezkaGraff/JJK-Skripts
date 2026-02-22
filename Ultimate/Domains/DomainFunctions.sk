@@ -1,0 +1,58 @@
+# --------- DOMAIN FUNCTIONS --------- #
+function DomainAnimation(p: player, size: number):
+    if {%{_p}%.cursedtechnique} is {cursedtechniques.shrine}:
+        show red dust at fibonacciSphere({%{_p}%.ultimate.startingpoint}, {_size}, {_size} * 100)
+        DebugMsg("drawing sphere for animation malevolent shrine")
+
+    if {%{_p}%.cursedtechnique} is {cursedtechniques.limitless}:
+        show black dust at fibonacciSphere({%{_p}%.ultimate.startingpoint}, {_size}, {_size} * 1000)
+
+# ------ SPECIFIC DOMAINS ------ #
+# ---- LIMITLESS ---- #
+function LimitlessDomain(p: player):
+    {%{_p}%.cursedtechnique} is {cursedtechniques.limitless}
+    loop all entities in radius {%{_p}%.ultimate.size} around {%{_p}%.ultimate.startingpoint}:
+        if {%{_p}%.ultimate.entitiesInside::*} contains loop-entity:
+            loop-entity is not {_p}
+            loop-entity is not dropped item
+            apply blindness to loop-entity
+            apply slowness 4 to loop-entity
+            send action bar "&k&likjgfwnbakjdcbnwqajkdwa" to loop-entity
+            send title "&k&likjgfwnbakjdcbnwqajkdwa" to loop-entity
+            send subtitle "&k&likjgfwnbakjdcbnwqajkdwa" to loop-entity
+
+# ---- SHRINE ---- #
+function ShrineDomain(p: player):
+    {%{_p}%.cursedtechnique} is {cursedtechniques.shrine}
+
+    loop all entities in radius {%{_p}%.ultimate.size} around {%{_p}%.ultimate.startingpoint}:
+        loop-value is not {_p}
+        loop-entity is not dropped item
+        damage loop-value by round(1 * (({cursedtechniques.shrine.ultimate.maxsize} / {%{_p}%.ultimate.size}) * 0.7))
+        show crit at loop-value
+                            
+    # Also draw ambient slicing effect (small random lines)
+    loop random integer between 1 and {%{_p}%.ultimate.size} * 3 times:
+        set {_randAngle1} to random integer between 0 and 360
+        set {_randAngle2} to random integer between 0 and 360
+        set {_randY} to random number between ({%{_p}%.ultimate.size} * (-1)) and {%{_p}%.ultimate.size}
+                                
+        # Calculate points but ensure they stay within the barrier
+        set {_ambient1} to {%{_p}%.ultimate.startingpoint} ~ vector({%{_p}%.ultimate.size} * random number between 0.1 and 1 * cos({_randAngle1}), {_randY}, ((-1) * {%{_p}%.ultimate.size}) * random number between 0.1 and 1 * sin({_randAngle1}))
+        set {_ambient2} to {%{_p}%.ultimate.startingpoint} ~ vector(((-1) * {%{_p}%.ultimate.size}) * random number between 0.1 and 1 * cos({_randAngle2}), {_randY}, {%{_p}%.ultimate.size} * random number between 0.1 and 1 * sin({_randAngle2}))
+                                
+        # Clamp points to stay within the barrier radius
+        set {_dist1} to distance between {%{_p}%.ultimate.startingpoint} and {_ambient1}
+        if {_dist1} > {%{_p}%.ultimate.size}:
+            set {_direction1} to vector from {%{_p}%.ultimate.startingpoint} to {_ambient1}
+            set {_ambient1} to {%{_p}%.ultimate.startingpoint} ~ ({%{_p}%.ultimate.size} * ({_direction1} / {_dist1}))
+                                
+        set {_dist2} to distance between {%{_p}%.ultimate.startingpoint} and {_ambient2}
+        if {_dist2} > {%{_p}%.ultimate.size}:
+            set {_direction2} to vector from {%{_p}%.ultimate.startingpoint} to {_ambient2}
+            set {_ambient2} to {%{_p}%.ultimate.startingpoint} ~ ({%{_p}%.ultimate.size} * ({_direction2} / {_dist2}))
+                                
+                                    
+        show red dust at line({_ambient1}, {_ambient2})
+
+#

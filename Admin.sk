@@ -1,0 +1,30 @@
+command /admin <text>:
+    permission: op
+    trigger:
+        if arg-1 is "cooldowns":
+            if {nocooldowns} is not set:
+                set {nocooldowns} to true
+                send "&aNo CDs on" to player
+            else:
+                delete {nocooldowns}
+                send "&cNo CDs off" to player
+        
+        if arg-1 is "infinitece":
+            if {infinitece} is not set:
+                set {infinitece} to true
+                send "&aInfinite CE on" to player
+            else:
+                delete {infinitece}
+                send "&cInfinite CE off" to player
+
+on tab complete of "/admin":
+    set tab completion for position 1 to "cooldowns", "infinitece"
+
+every 1 tick:
+    if {infinitece} is set:
+        loop all players:
+            AddCE(loop-player, {cursedenergy.max})
+    
+    if {nocooldowns} is set:
+        loop all players:
+            ResetCooldown(loop-player)

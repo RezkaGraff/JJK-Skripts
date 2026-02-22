@@ -1,0 +1,27 @@
+# --------- ULT FUNCTIONS --------- #
+function UltSound(ct: text, p: player):
+    if {_ct} is {cursedtechniques.shrine}:
+        play sound "minecraft:entity.wither.death" with pitch 0.6 to {_p} 
+
+    if {_ct} is {cursedtechniques.limitless}:
+        
+
+    if {_ct} is {cursedtechniques.ten_shadows}:
+        play sound "minecraft:entity.wither.spawn" with pitch 0.9 to {_p}
+
+# ------ SPECIFIC ULTS ------ #
+# ---- TEN SHADOWS ---- #
+function TenShadowsUlt(p: player):
+
+function Adapt(p: player, technique: text):
+    add {_technique} to {%{_p}%.ultimate.adapted::*}
+    DebugMsg("adapted to %{_technique}%")
+
+function isAdapted(p: player, technique: text) :: boolean:
+    if {%{_p}%.ultimate.adapted::*} contains {_technique}:
+        return true
+        DebugMsg("%{_p}% is adapted")
+    else:
+        return false
+        DebugMsg("%{_p}% is not adapted")
+ 

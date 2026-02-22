@@ -1,0 +1,50 @@
+function Cleave(p: player, maxDistance: number = 3):
+    set {%{_p}%.technique2.cooldown} to {techniques.cooldown}
+    set {%{_p}%.cursedenergy} to {%{_p}%.cursedenergy} - 60
+
+    # Create circle
+    set {_circle::*} to circle(location 1 meter in front of {_p}'s head, 2, 4, {_p}'s yaw - 180, ({_p}'s pitch - 90))
+    set {_size} to size of {_circle::*}
+
+    # Pick random point
+    set {_random} to random integer between 1 and {_size}
+    set {_oppositeIndex} to {_random} + ({_size} / 2)
+    if {_oppositeIndex} > {_size}:
+        remove {_size} from {_oppositeIndex}
+
+    # Get edge points
+    set {_point1} to {_circle::%{_random}%}
+    set {_point2} to {_circle::%{_oppositeIndex}%}
+
+    # Forward direction from yaw
+    set {_forward} to vector from yaw {_p}'s yaw and pitch {_p}'s pitch
+    set vector length of {_forward} to 0.5 # movement per tick
+
+    # Distance tracking
+    set {_traveled} to 0
+
+    while {_traveled} < {_maxDistance}:
+        
+        # Move both points forward
+        set {_point1} to {_point1} ~ {_forward}
+        set {_point2} to {_point2} ~ {_forward} 
+
+        # Draw the moving slash
+        show red dust at line({_point1}, {_point2})
+        show black dust at line({_point1}, {_point2})
+        
+         # --- DAMAGE SECTION ---
+        set {_linePoints::*} to line({_point1}, {_point2}) # 5 points along the line
+        loop {_linePoints::*}:
+            loop all blocks in radius 1.8 around loop-value:
+                break loop-block
+            loop all entities in radius 1.8 around loop-value:
+                if loop-value-2 is not {_p}:
+                    loop-value-2 is an entity
+                    loop-value-2 is not a dropped item
+                    damage loop-value-2 by (max health of loop-value-2 / 4)
+                    show crit at circle(loop-value-2, 0.5, 5, 0, 0)
+        # Increase distance traveled
+        add 0.5 to {_traveled}
+
+        wait 1 tick

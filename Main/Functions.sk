@@ -1,0 +1,31 @@
+# ----------------- FUNCTIONS ----------------- #
+function AddCE(p: player, add: number):
+    if {%{_p}%.cursedenergy} + {_add} <= {cursedenergy.max}:
+        set {%{_p}%.cursedenergy} to {%{_p}%.cursedenergy} + {_add}
+    else if {%{_p}%.cursedenergy} + {_add} > {cursedenergy.max}:
+        set {%{_p}%.cursedenergy} to {cursedenergy.max}
+
+function RemoveCE(p: player, rem: number):
+    if {%{_p}%.cursedenergy} >= {_rem}:
+        set {%{_p}%.cursedenergy} to {%{_p}%.cursedenergy} - {_rem}
+    else:
+        set {%{_p}%.cursedenergy} to 0
+
+function SetCE(p: player, set: number):
+    if {_set} <= {cursedenergy.max}:
+        set {%{_p}%.cursedenergy} to {_set}
+
+function ResetCooldown(p: player):
+    delete {%{_p}%.ultimate.cooldown}
+    delete {%{_p}%.technique1.cooldown}
+    delete {%{_p}%.technique2.cooldown}
+    delete {%{_p}%.technique3.cooldown}
+    delete {%{_p}%.technique4.cooldown}
+    delete {%{_p}%.technique5.cooldown}
+
+function ResetEverything():
+    loop all players:
+        ResetCooldown(loop-player)
+        delete {%loop-player%.inAnimation}
+        delete {%loop-player%.ultimate.animation.playing}
+        delete {%loop-player%.rct.active}

@@ -1,0 +1,61 @@
+function WorldCuttingSlash(p: player):
+    if {%{_p}%.cursedenergy} >= 500:
+        set {%{_p}%.technique4.cooldown} to {better.techniques.cooldown}
+        RemoveCE({_p}, 500)
+
+        # Create circle
+        set {_circle::*} to circle(location 1 meter in front of {_p}'s head, 5, 4, {_p}'s yaw - 180, ({_p}'s pitch - 90))
+        #show red dust at {_circle::*}
+        set {_size} to size of {_circle::*}
+
+        # Pick random point
+        set {_number} to 20
+        set {_oppositeIndex} to ({_number} + ({_size} / 2))
+        if {_oppositeIndex} > {_size}:
+            remove {_size} from {_oppositeIndex}
+
+        # Get edge points
+        set {_point1} to {_circle::%{_number}%}
+        set {_point2} to {_circle::%{_oppositeIndex}%}
+
+        # Forward direction from yaw
+        set {_forward} to vector from yaw {_p}'s yaw and pitch {_p}'s pitch
+        set vector length of {_forward} to 0.5 # movement per tick
+
+        # Distance tracking
+        set {_traveled} to 0
+
+        while {_traveled} < 5:
+            
+            # Move both points forward
+            set {_point1} to {_point1} ~ {_forward}
+            set {_point2} to {_point2} ~ {_forward} 
+
+            # Draw the moving slash
+            show black dust at line({_point1}, {_point2})
+            show red dust at line({_point1}, {_point2})
+            show orange dust at line({_point1}, {_point2})
+            show yellow dust at line({_point1}, {_point2})
+            
+            # --- DAMAGE SECTION ---
+            set {_linePoints::*} to line({_point1}, {_point2}) # 5 points along the line
+            loop {_linePoints::*}:
+                loop all blocks in radius 2 around loop-value:
+                    break loop-block
+                loop all entities in radius 2 around loop-value:
+                    loop-value-2 is not {_p}
+                    loop-value-2 is an entity
+                    loop-value-2 is not a dropped item
+                    show crit at circle(loop-value-2, 0.5, 5)
+                    if {damaged.by.WCS.%loop-value-2%} is not set:
+                        set {damaged.by.WCS.%loop-value-2%} to true
+                        wait 2 ticks
+                        damage loop-value-2 by (max health of loop-value-2 / 2)   
+                        
+            # Increase distance traveled
+            add 0.5 to {_traveled}
+
+            wait 2 tick
+
+        loop all entities:
+            delete {damaged.by.WCS.%loop-entity%}
