@@ -2,6 +2,9 @@ command /technique1:
     trigger:
         if {%player%.technique1.cooldown} is not set:
             if {%player%.cursedtechnique.technique1.waiting} is not set:
+                {%player%.cursedtechnique.technique2.waiting} is not set
+                {%player%.cursedtechnique.technique3.waiting} is not set
+                {%player%.cursedtechnique.technique4.waiting} is not set
                 if {%player%.cursedtechnique.technique1.active} is not set:   
                     send title "" to player
                     send subtitle {cursedtechniques.%{%player%.cursedtechnique}%.technique1.displayname} to player
@@ -26,6 +29,9 @@ command /technique2:
     trigger:
         if {%player%.technique2.cooldown} is not set:
             if {%player%.cursedtechnique.technique2.waiting} is not set:
+                {%player%.cursedtechnique.technique1.waiting} is not set
+                {%player%.cursedtechnique.technique3.waiting} is not set
+                {%player%.cursedtechnique.technique4.waiting} is not set
                 if {%player%.cursedtechnique.technique2.active} is not set:
                     if {cursedtechniques.%{%player%.cursedtechnique}%.numberoftechniques} >= 2:
                         send title "" to player
@@ -52,6 +58,9 @@ command /technique3:
     trigger:
         if {%player%.technique3.cooldown} is not set:
             if {%player%.cursedtechnique.technique3.waiting} is not set:
+                {%player%.cursedtechnique.technique1.waiting} is not set
+                {%player%.cursedtechnique.technique2.waiting} is not set
+                {%player%.cursedtechnique.technique4.waiting} is not set
                 if {%player%.cursedtechnique.technique3.active} is not set:
                     if {cursedtechniques.%{%player%.cursedtechnique}%.numberoftechniques} >= 3:
 
@@ -74,25 +83,31 @@ command /technique3:
 command /technique4:
     trigger:
         if {%player%.technique4.cooldown} is not set:
-            if {%player%.cursedtechnique.technique4.active} is not set:
-                if {cursedtechniques.%{%player%.cursedtechnique}%.numberoftechniques} >= 4:
-                    send title "" to player
-                    send subtitle {cursedtechniques.%{%player%.cursedtechnique}%.technique4.displayname} to player
+            if {%player%.cursedtechnique.technique4.waiting} is not set:
+                {%player%.cursedtechnique.technique1.waiting} is not set
+                {%player%.cursedtechnique.technique2.waiting} is not set
+                {%player%.cursedtechnique.technique3.waiting} is not set
+                if {%player%.cursedtechnique.technique4.active} is not set:
+                    if {cursedtechniques.%{%player%.cursedtechnique}%.numberoftechniques} >= 4:
+                        send title "" to player
+                        send subtitle {cursedtechniques.%{%player%.cursedtechnique}%.technique4.displayname} to player
 
-                    if {%player%.cursedtechnique} is {cursedtechniques.shrine}:
-                        WorldCuttingSlash(player)
-                    if {%player%.cursedtechnique} is {cursedtechniques.limitless}:
-                        set {%player%.cursedtechnique.technique4.active} to true
+                        if {%player%.cursedtechnique} is {cursedtechniques.shrine}:
+                            WorldCuttingSlash(player)
+                        if {%player%.cursedtechnique} is {cursedtechniques.limitless}:
+                            set {%player%.cursedtechnique.technique4.active} to true
+                            
+                    DebugMsg("technique4")
                         
-                DebugMsg("technique4")
-                    
-            else if {%player%.cursedtechnique.technique4.active} is set:
-                delete {%player%.cursedtechnique.technique4.active}
-                if {%player%.cursedtechnique} is {cursedtechniques.limitless}:
-                    set {%player%.technique4.cooldown} to {better.techniques.cooldown}
-                else:
-                    set {%player%.technique4.cooldown} to {techniques.cooldown}
-                DebugMsg("deactivating technique4")
+                else if {%player%.cursedtechnique.technique4.active} is set:
+                    delete {%player%.cursedtechnique.technique4.active}
+                    if {%player%.cursedtechnique} is {cursedtechniques.limitless}:
+                        set {%player%.technique4.cooldown} to {better.techniques.cooldown}
+                    else:
+                        set {%player%.technique4.cooldown} to {techniques.cooldown}
+                    DebugMsg("deactivating technique4")
+            else:
+                delete {%player%.cursedtechnique.technique4.waiting}
 
         else: 
             send "&cYou are on a cooldown for this technique (%{%player%.technique4.cooldown}%s)" to player

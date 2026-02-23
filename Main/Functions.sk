@@ -29,3 +29,70 @@ function ResetEverything():
         delete {%loop-player%.inAnimation}
         delete {%loop-player%.ultimate.animation.playing}
         delete {%loop-player%.rct.active}
+        set {%loop-player%.ultimate.hit.charge} to 0
+
+        create bossbar titled "<##003B53>&l&k- <##007C89>&lᴜ<##009DA4>&lʟ<##00BEBF>&lᴛ<##00DEDA>&lɪ<##00FFF5>&lᴍ<##00D8D5>&lᴀ<##00B1B4>&lᴛ<##008994>&lᴇ <##003B53>&l&k-" and id "ultimate.hit.charge.%loop-player%" for loop-player with progress ({%loop-player%.ultimate.hit.charge} * 2)
+        edit bossbar "ultimate.hit.charge.%loop-player%" color to blue
+    loop {cursedtechniques::*}:
+        delete {cursedtechniques.%loop-value%}
+        delete {cursedtechniques.%loop-value%.displayname}
+        delete {cursedtechniques.%loop-value%.ultimate}
+        delete {cursedtechniques.%loop-value%.ultimate.displayname}
+        delete {cursedtechniques.%loop-value%.ultimate.type}
+        set {_number} to 0
+        loop {cursedtechniques.%loop-value%.numberoftechniques} times:
+            set {_number} to {_number} + 1
+            delete {cursedtechniques.%loop-value-1%.technique%{_number}%}
+            delete {cursedtechniques.%loop-value-1%.technique%{_number}%.displayname}
+    delete {cursedtechniques::*}
+    delete {menu.cursedtechnique.item::*}
+
+# ----------------- CURSED TECHNIQUES ----------------- #
+function createCT(name: text, displayName: text):
+    set {cursedtechniques.%{_name}%} to {_name}
+    set {cursedtechniques.%{_name}%.displayname} to {_displayName}
+    set {cursedtechniques.%{_name}%.numberoftechniques} to 0
+    add {cursedtechniques.%{_name}%} to {cursedtechniques::*}
+
+function addTechnique2CT(ct: text, name: text, displayName: text):
+    set {cursedtechniques.%{_ct}%.numberoftechniques} to {cursedtechniques.%{_ct}%.numberoftechniques} + 1
+    set {cursedtechniques.%{_ct}%.technique%{cursedtechniques.%{_ct}%.numberoftechniques}%} to {_name}
+    set {cursedtechniques.%{_ct}%.technique%{cursedtechniques.%{_ct}%.numberoftechniques}%.displayname} to {_displayName}
+
+function addUlt2CT(ct: text, name: text, displayName: text, type: text):
+    set {cursedtechniques.%{_ct}%.ultimate} to {_name}
+    set {cursedtechniques.%{_ct}%.ultimate.displayname} to {_displayName}
+    set {cursedtechniques.%{_ct}%.ultimate.type} to {_type}
+    set {cursedtechniques.%{_ct}%.ultimate.handsign.item} to command block named {cursedtechniques.%{_ct}%.ultimate.displayname}
+    set item model of {cursedtechniques.%{_ct}%.ultimate.handsign.item} to "jjk:%{_ct}%_handsign"
+
+function addNumSetting2CT(ct: text, technique: text, setting: text, defaultValue: number):
+    set {cursedtechniques.%{_ct}%.%{_technique}%.%{_setting}%} to {_defaultValue}
+
+function addTextSetting2CT(ct: text, technique: text, setting: text, defaultValue: text):
+    set {cursedtechniques.%{_ct}%.%{_technique}%.%{_setting}%} to {_defaultValue}
+
+function addBooleanSetting2CT(ct: text, technique: text, setting: text, defaultValue: boolean):
+    set {cursedtechniques.%{_ct}%.%{_technique}%.%{_setting}%} to {_defaultValue}
+
+# ------ ITEMS ------ #
+function createCTitem(ct: text):
+    set {cursedtechniques.item.%{_ct}%} to command block named {cursedtechniques.%{_ct}%.displayname}
+    set item model of {cursedtechniques.item.%{_ct}%} to "jjk:%{_ct}%" 
+    set {cursedtechniques.item.%{_ct}%.amountOfLores} to 0
+    add {cursedtechniques.item.%{_ct}%} to {cursedtechnique.items::*}
+
+function addCTitemLore(ct: text, lore: text):
+    set {cursedtechniques.item.%{_ct}%.amountOfLores} to {cursedtechniques.item.%{_ct}%.amountOfLores} + 1
+    set line {cursedtechniques.item.%{_ct}%.amountOfLores} of lore of {cursedtechnique.item.%{_ct}%} to {_lore}
+
+function addCTitemLoreSpacer(ct: text):
+    set {cursedtechniques.item.%{_ct}%.amountLores} to {cursedtechniques.item.%{_ct}%.amountOfLores} + 1
+    set line {cursedtechniques.item.%{_ct}%.amountOfLores} of lore of {cursedtechnique.item.%{_ct}%} to "&8|"
+
+# ----------------- PLAYER ----------------- #
+function setCT(p: player, ct: text):
+    if {cursedtechniques::*} contains {_ct}:
+        set {%{_p}%.cursedtechnique} to {_ct}
+    else:
+        DebugMsg("CT not found", "-")

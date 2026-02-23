@@ -10,14 +10,12 @@ every 1 second:
                                 AddCE(loop-player, 10)
 
         if {%Loop-player%.cursedtechnique.technique1.active} is set:
-            if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless}:
-                if {%loop-player%.limitless.red.move} is set:
-                    RemoveCE(loop-player, 20)
+            RemoveCE(loop-player, {cursedtechniques.%{%player%.cursedtechnique}%.technique1.ceCost})
 
-            if {%loop-player%.cursedenergy} <= 20:
+            if {%loop-player%.cursedenergy} <= {cursedtechniques.%{%player%.cursedtechnique}%.technique1.ceCost}:
                 delete {%loop-player%.cursedtechnique.technique1.active}
 
-                set {%loop-player%.technique1.cooldown} to {techniques.cooldown}
+                set {%loop-player%.technique1.cooldown} to {cursedtechniques.}
 
         if {%Loop-player%.cursedtechnique.technique2.active} is set:
             if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless}:

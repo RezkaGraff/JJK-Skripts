@@ -3,9 +3,9 @@ command /cursedtechniques [<text>] [<text>] [<player>]:
         if arg-1 is not set:
             createInventory(player, {menu.cursedtechniques}, 6)
 
-            set slot 10 of player's current inventory to {menu.cursedtechnique.item.shrine}
-            set slot 11 of player's current inventory to {menu.cursedtechnique.item.limitless}
-            set slot 12 of player's current inventory to {menu.cursedtechnique.item.ten_shadows}
+            set slot 10 of player's current inventory to {cursedtechnique.item.shrine}
+            set slot 11 of player's current inventory to {cursedtechnique.item.limitless}
+            set slot 12 of player's current inventory to {cursedtechnique.item.ten_shadows}
         else:
             if arg-1 is "set":
                 if {cursedtechniques::*} contains arg-2:
@@ -24,16 +24,16 @@ on inventory click:
         cancel event
         DebugMsg("Clicked in %event-inventory's name% %event-slot%")
 
-        if {menu.cursedtechnique.items::*} contains event-item:
+        if {cursedtechnique.items::*} contains event-item:
             setDefaultSettings(player)
 
-            if event-slot contains {menu.cursedtechnique.item.shrine}:
+            if event-slot contains {cursedtechnique.item.shrine}:
                 setShrineSettings(player)
 
-            if event-slot contains {menu.cursedtechnique.item.limitless}:
+            if event-slot contains {cursedtechnique.item.limitless}:
                 setLimitlessSettings(player)
             
-            if event-slot contains {menu.cursedtechnique.item.ten_shadows}:
+            if event-slot contains {cursedtechnique.item.ten_shadows}:
                 setTenShadowsSettings(player)
             
             send "Set your cursed technique to %{cursedtechniques.%{%event-player%.cursedtechnique}%.displayname}%"

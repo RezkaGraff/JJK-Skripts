@@ -20,7 +20,7 @@ function DivineFurnaceArrow(start: location):
     show orange dust at arrow({_start}, 0.4, 0.9, 2)
 
 function DivineFurnace(p: player):
-    if {%{_p}%.cursedenergy} >= 250:
+    if {%{_p}%.cursedenergy} >= {cursedtechniques.shrine.technique3.ceCost}:
         if {%{_p}%.divinefurnace.useOnlyinUlt} is set:
             if {%{_p}%.ultimate.active} is set:
                 set {_dist} to distance between {_p} and {%{_p}%.ultimate.startingpoint}
@@ -57,7 +57,7 @@ on left click:
         if {%player%.cursedtechnique} is {cursedtechniques.shrine}:
             if {%player%.shrine.divinefurnace.move} is not set:
                 if {%player%.shrine.divinefurnace.animation.playing} is not set:
-                    if {%player%.cursedenergy} >= 250:
+                    if {%player%.cursedenergy} >= {cursedtechniques.shrine.technique3.ceCost}:
 
                         set {%player%.shrine.divinefurnace.move} to true
                         set {%player%.shrine.divinefurnace.center} to location 1 meter in front of player's head
@@ -91,13 +91,25 @@ every 1 tick:
 
                         DivineFurnaceArrow({_center})
 
-                        loop all entities in radius 3 around {_center}:
+                        loop all entities in radius 1 around {_center}:
                             loop-entity-2 is not loop-player
                             loop-value-2 is not a dropped item
                             if {%loop-player%.divinefurnace.useOnlyinUlt} is set:
-                                create an explosion of force 50 at the loop-entity-2
-                            else:
                                 create an explosion of force 10 at the loop-entity-2
+                            else:
+                                create an explosion of force 5 at the loop-entity-2
+                            delete {%loop-player%.shrine.divinefurnace.move}
+                            delete {%loop-player%.shrine.divinefurnace.center}
+                            delete {%loop-player%.shrine.divinefurnace.direction}
+                            delete {%loop-player%.cursedtechnique.technique3.active}
+                            
+                            set {%loop-player%.technique3.cooldown} to {better.techniques.cooldown}
+
+                        loop all blocks in radius 1 around {_center}:
+                            if {%loop-player%.divinefurnace.useOnlyinUlt} is set:
+                                create an explosion of force 10 at the loop-block
+                            else:
+                                create an explosion of force 5 at the loop-block
                             delete {%loop-player%.shrine.divinefurnace.move}
                             delete {%loop-player%.shrine.divinefurnace.center}
                             delete {%loop-player%.shrine.divinefurnace.direction}

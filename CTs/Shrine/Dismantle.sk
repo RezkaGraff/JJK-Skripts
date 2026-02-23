@@ -1,6 +1,6 @@
 function Dismantle(p: player, maxDistance: number = 10):
     set {%{_p}%.technique1.cooldown} to {techniques.cooldown}
-    set {%{_p}%.cursedenergy} to {%{_p}%.cursedenergy} - 30
+    set {%{_p}%.cursedenergy} to {%{_p}%.cursedenergy} - {cursedtechniques.shrine.technique1.ceCost}
     set {_maxDistance} to 20
 
     # Create circle
