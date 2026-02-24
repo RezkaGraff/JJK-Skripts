@@ -8,111 +8,106 @@ function DivineFurnaceArrowAnimation(start: location):
         set {_range3} to {_range3} + 0.1
         wait 3 tick
 
-        show red dust at arrow({_start}, {_range3}, {_range2}, {_range})
-        show flame at arrow({_start}, {_range3}, {_range2}, {_range})
-        show yellow dust at arrow({_start}, {_range3}, {_range2}, {_range})
-        show orange dust at arrow({_start}, {_range3}, {_range2}, {_range})
+        show red dust particle at arrow({_start}, {_range3}, {_range2}, {_range})
+        show flame particle at arrow({_start}, {_range3}, {_range2}, {_range})
+        show yellow dust particle at arrow({_start}, {_range3}, {_range2}, {_range})
+        show orange dust particle at arrow({_start}, {_range3}, {_range2}, {_range})
 
 function DivineFurnaceArrow(start: location):
-    show red dust at arrow({_start}, 0.4, 0.9, 2)
-    show flame at arrow({_start}, 0.4, 0.9, 2)
-    show yellow dust at arrow({_start}, 0.4, 0.9, 2)
-    show orange dust at arrow({_start}, 0.4, 0.9, 2)
+    show red dust particle at arrow({_start}, 0.4, 0.9, 2)
+    show flame particle at arrow({_start}, 0.4, 0.9, 2)
+    show yellow dust particle at arrow({_start}, 0.4, 0.9, 2)
+    show orange dust particle at arrow({_start}, 0.4, 0.9, 2)
 
 function DivineFurnace(p: player):
-    if {%{_p}%.cursedenergy} >= {cursedtechniques.shrine.technique3.ceCost}:
-        if {%{_p}%.divinefurnace.useOnlyinUlt} is set:
-            if {%{_p}%.ultimate.active} is set:
-                set {_dist} to distance between {_p} and {%{_p}%.ultimate.startingpoint}
-                if {_dist} <= {%{_p}%.ultimate.size}:
-                    if {%{_p}%.cursedtechnique.technique3.waiting} is not set:
-                        set {%{_p}%.shrine.divinefurnace.animation.playing} to true
+    if getPlayerBoolTechniqueSetting({_p}, "technique3", "useOnlyinUlt") is true:
+        isPlayerTechniqueActive({_p}, "ultimate") is true
+        getPlayerBoolTechniqueSetting({_p}, "technique3", "waiting") is false
+        set {_dist} to distance between {_p} and getPlayerLocTechniqueSetting({_p}, "ultimate", "startingpoint")
+        if {_dist} <= getPlayerNumTechniqueSetting({_p}, "ultimate", "size"):
+            setAnimationStatus({_p}, "technique3", true)
                         
-                        delete {%{_p}%.shrine.divinefurnace.move}
-                        set {%{_p}%.cursedtechnique.technique3.waiting} to true
+            deletePlayerTechniqueSetting({_p}, "technique3", "move")
+            setPlayerBoolTechniqueSetting({_p}, "technique3", "waiting", true)
+            send title "" to {_p}
+            send subtitle getTechniqueTextSetting(getPlayerCT({_p}), "technique3", "displayname") to {_p}
 
-                        send title "" to {_p}
-                        send subtitle {cursedtechniques.%{%{_p}%.cursedtechnique}%.technique3.displayname} to {_p}
+            DivineFurnaceArrowAnimation(location 1 meter infront of {_p}'s head)
+            wait 12 ticks
+            setAnimationStatus({_p}, "technique3", false)
+    else:
+        getPlayerBoolTechniqueSetting({_p}, "technique3", "waiting") is false
+        set {_dist} to distance between {_p} and getPlayerLocTechniqueSetting({_p}, "ultimate", "startingpoint")
+        if {_dist} <= getPlayerNumTechniqueSetting({_p}, "ultimate", "size"):
+            setAnimationStatus({_p}, "technique3", true)
+                            
+            deletePlayerTechniqueSetting({_p}, "technique3", "move")
+            setPlayerBoolTechniqueSetting({_p}, "technique3", "waiting", true)
+            send title "" to {_p}
+            send subtitle getTechniqueTextSetting(getPlayerCT({_p}), "technique3", "displayname") to {_p}
 
-                        DivineFurnaceArrowAnimation(location 1 meter infront of {_p}'s head)
-                        wait 12 ticks
-                        delete {%{_p}%.shrine.divinefurnace.animation.playing}
-        else:
-            if {%{_p}%.cursedtechnique.technique3.waiting} is not set:
-                set {%{_p}%.shrine.divinefurnace.animation.playing} to true
-                    
-                delete {%{_p}%.shrine.divinefurnace.move}
-                set {%{_p}%.cursedtechnique.technique3.waiting} to true
-
-                send title "" to {_p}
-                send subtitle {cursedtechniques.%{%{_p}%.cursedtechnique}%.technique3.displayname} to {_p}
-
-                DivineFurnaceArrowAnimation(location 1 meter infront of {_p}'s head)
-                wait 12 ticks
-                delete {%{_p}%.shrine.divinefurnace.animation.playing}
-
+            DivineFurnaceArrowAnimation(location 1 meter infront of {_p}'s head)
+            wait 12 ticks
+            setAnimationStatus({_p}, "technique3", false)
 
 on left click:
-    if {%player%.cursedtechnique.technique3.waiting} is set:
-        if {%player%.cursedtechnique} is {cursedtechniques.shrine}:
-            if {%player%.shrine.divinefurnace.move} is not set:
-                if {%player%.shrine.divinefurnace.animation.playing} is not set:
-                    if {%player%.cursedenergy} >= {cursedtechniques.shrine.technique3.ceCost}:
+    if isPlayerCT(player, "shrine") is true:
+        if getPlayerBoolTechniqueSetting(player, "technique3", "waiting") is false:
+            getPlayerBoolTechniqueSetting(player, "technique3", "move") is false
+            getAnimationStatus(player, "technique3") is false
+            getCE(player) >= getTechniqueNumSetting(getPlayerCT(player), "technique3", "ceCost")
 
-                        set {%player%.shrine.divinefurnace.move} to true
-                        set {%player%.shrine.divinefurnace.center} to location 1 meter in front of player's head
-                        set {%player%.shrine.divinefurnace.direction} to vector from yaw player's yaw and pitch player's pitch
-                        set {%player%.shrine.divinefurnace.direction} to normalize {%player%.shrine.divinefurnace.direction}
-                        set vector length of {%player%.shrine.divinefurnace.direction} to 0.3
-                        set {%player%.cursedtechnique.technique3.active} to true
-                        delete {%player%.cursedtechnique.technique3.waiting}
+            setPlayerBoolTechniqueSetting(player, "technique3", "move", true)
+            setPlayerLocTechniqueSetting(player, "technique3", "center", location 1 meter in front of player's head)
+            set {_vector} to vector from yaw player's yaw and pitch player's pitch
+            set {_vector} to normalize {_vector}
+            set {%player%.technique3.direction} to {_vector} 
+            set vector length of {%player%.technique3.direction} to 0.5
+            setPlayerTechniqueActive(player, "technique3", true) 
+            deletePlayerTechniqueSetting(player, "technique3", "waiting")
 
 every 1 tick:
     loop all players:
-        if {%loop-player%.cursedtechnique} is {cursedtechniques.shrine}:
-            if {%loop-player%.shrine.divinefurnace.animation.playing} is not set:
-                if {%loop-player%.cursedtechnique.technique3.waiting} is set:
-                    if {%loop-player%.shrine.divinefurnace.move} is not set:
-                        if {%loop-player%.divinefurnace.useOnlyinUlt} is set:
-                            set {_dist} to distance between loop-player and {%loop-player%.ultimate.startingpoint}
-                            if {_dist} <= {%loop-player%.ultimate.size}:
-                                DivineFurnaceArrow(location 1 meter infront of loop-player's head)
-                            else:
-                                delete {%loop-player%.cursedtechnique.technique3.waiting}
-                        else:
-                            DivineFurnaceArrow(location 1 meter infront of loop-player's head)                     
+        if isPlayerCT(loop-player, "shrine") is true:
+            getAnimationStatus(loop-player, "technique3") is false
+            if getPlayerBoolTechniqueSetting(loop-player, "technique3", "waiting") is true:
+                getPlayerBoolTechniqueSetting(loop-player, "technique3", "move") is false
+                if getPlayerBoolTechniqueSetting(loop-player, "technique3", "useOnlyinUlt") is true:
+                    set {_dist} to distance between loop-player and {%loop-player%.ultimate.startingpoint}
+                    if {_dist} <= {%loop-player%.ultimate.size}:
+                        DivineFurnaceArrow(location 1 meter infront of loop-player's head)
+                    else:
+                        deletePlayerTechniqueSetting(loop-player, "technique3", "waiting")
+                else:
+                    DivineFurnaceArrow(location 1 meter infront of loop-player's head)                     
                         
-                if {%loop-player%.cursedtechnique.technique3.active} is set:
-                    if {%loop-player%.shrine.divinefurnace.move} is set:
+            if isPlayerTechniqueActive(loop-player, "technique3") is true:
+                getPlayerBoolTechniqueSetting(loop-player, "technique3", "move") is true
                         
-                        set {_center} to {%loop-player%.shrine.divinefurnace.center}
-                        set {_center} to {_center} ~ {%loop-player%.shrine.divinefurnace.direction}
-                        set {%loop-player%.shrine.divinefurnace.center} to {_center}
+                set {_center} to getPlayerLocTechniqueSetting(loop-player, "technique3", "center")
+                set {_center} to {_center} ~ {%loop-player%.technique3.direction}
+                setPlayerLocTechniqueSetting(loop-player, "technique3", "center", {_center})
 
-                        DivineFurnaceArrow({_center})
+                DivineFurnaceArrow({_center})
 
-                        loop all entities in radius 1 around {_center}:
-                            loop-entity-2 is not loop-player
-                            loop-value-2 is not a dropped item
-                            if {%loop-player%.divinefurnace.useOnlyinUlt} is set:
-                                create an explosion of force 10 at the loop-entity-2
-                            else:
-                                create an explosion of force 5 at the loop-entity-2
-                            delete {%loop-player%.shrine.divinefurnace.move}
-                            delete {%loop-player%.shrine.divinefurnace.center}
-                            delete {%loop-player%.shrine.divinefurnace.direction}
-                            delete {%loop-player%.cursedtechnique.technique3.active}
-                            
-                            set {%loop-player%.technique3.cooldown} to {better.techniques.cooldown}
+                loop all entities in radius 0.5 around {_center}:
+                    loop-entity-2 is not loop-player
+                    loop-value-2 is not a dropped item
+                    if getPlayerBoolTechniqueSetting(loop-player, "technique3", "useOnlyinUlt") is true:
+                        create an explosion of force 10 at the loop-entity-2
+                    else:
+                        create an explosion of force 5 at the loop-entity-2
+                    deletePlayerTechniqueSetting(loop-player, "technique3", "move")
+                    deletePlayerTechniqueSetting(loop-player, "technique3", "center")
+                    delete {%loop-player%.technique3.direction}
+                    setPlayerTechniqueActive(loop-player, "technique3", false)
 
-                        loop all blocks in radius 1 around {_center}:
-                            if {%loop-player%.divinefurnace.useOnlyinUlt} is set:
-                                create an explosion of force 10 at the loop-block
-                            else:
-                                create an explosion of force 5 at the loop-block
-                            delete {%loop-player%.shrine.divinefurnace.move}
-                            delete {%loop-player%.shrine.divinefurnace.center}
-                            delete {%loop-player%.shrine.divinefurnace.direction}
-                            delete {%loop-player%.cursedtechnique.technique3.active}
-                            
-                            set {%loop-player%.technique3.cooldown} to {better.techniques.cooldown}
+                loop all blocks in radius 0.5 around {_center}:
+                    if getPlayerBoolTechniqueSetting(loop-player, "technique3", "useOnlyinUlt") is true:
+                        create an explosion of force 10 at the loop-block
+                    else:
+                        create an explosion of force 5 at the loop-block
+                    deletePlayerTechniqueSetting(loop-player, "technique3", "move")
+                    deletePlayerTechniqueSetting(loop-player, "technique3", "center")
+                    delete {%loop-player%.technique3.direction}
+                    setPlayerTechniqueActive(loop-player, "technique3", false)

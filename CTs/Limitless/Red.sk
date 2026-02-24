@@ -1,55 +1,53 @@
 function Red(p: player):
-    if {%{_p}%.cursedtechnique.technique1.active} is not set:
-        if {%{_p}%.cursedtechnique.technique1.waiting} is not set:
-            delete {_forward}
-            delete {%{_p}%.limitless.red.move}
-            set {%{_p}%.cursedtechnique.technique1.waiting} to true
-        
-    DebugMsg("Red")
+    deletePlayerTechniqueSetting({_p}, "technique1", "move")
+    delete {_forward}
+    setPlayerBoolTechniqueSetting({_p}, "technique1", "waiting", true)
 
 on left click:
-    if {%player%.cursedtechnique.technique1.waiting} is set:
-        if {%player%.cursedtechnique} is {cursedtechniques.limitless}:
-            if {%player%.limitless.red.move} is not set:
-                if {%player%.cursedenergy} >= 20:
+    if isPlayerCT(player, "limitless") is true:
+        if getPlayerBoolTechniqueSetting(player, "technique1", "waiting") is true:
+            getPlayerBoolTechniqueSetting(player, "technique1", "move") is false
+            getCE(player) >= getTechniqueNumSetting(getPlayerCT(player), "technique1", "ceCost")
 
-                    set {%player%.limitless.red.move} to true
-                    set {%player%.limitless.red.center} to location 1 meter in front of player's head
-                    set {%player%.limitless.red.direction} to vector from yaw player's yaw and pitch player's pitch
-                    set {%player%.limitless.red.direction} to normalize {%player%.limitless.red.direction}
-                    set vector length of {%player%.limitless.red.direction} to 0.2
-                    set {%player%.cursedtechnique.technique1.active} to true
-                    delete {%player%.cursedtechnique.technique1.waiting}
+            setPlayerBoolTechniqueSetting(player, "technique1", "move", true)
+            setPlayerLocTechniqueSetting(player, "technique1", "center", location 1 meter in front of player's head)
+            set {_vector} to vector from yaw player's yaw and pitch player's pitch
+            set {_vector} to normalize {_vector}
+            set {%player%.technique1.direction} to {_vector} 
+            set vector length of {%player%.technique1.direction} to 0.2
+            setPlayerTechniqueActive(player, "technique1", true) 
+            deletePlayerTechniqueSetting(player, "technique1", "waiting")
 
 every 1 tick:
     loop all players:
-        if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless}:
-            if {%loop-player%.cursedtechnique.technique1.waiting} is set:
-                if {%loop-player%.limitless.red.move} is not set:
-                    show red dust at fibonacciSphere(location 1 meter in front of loop-player's head, 0.2, 0.2 * 100)
+        if isPlayerCT(loop-player, "limitless") is true:
+            if getPlayerBoolTechniqueSetting(loop-player, "technique1", "waiting") is true:
+                getPlayerBoolTechniqueSetting(loop-player, "technique1", "move") is false
+                show red dust particle at fibonacciSphere(location 1 meter in front of loop-player's head, 0.2, 0.2 * 100)
 
-            if {%loop-player%.cursedtechnique.technique1.active} is set:
-                if {%loop-player%.limitless.red.move} is set:
+            if isPlayerTechniqueActive(loop-player, "technique1") is true:
+                getPlayerBoolTechniqueSetting(loop-player, "technique1", "move") is true
                     
-                    set {_center} to {%loop-player%.limitless.red.center}
-                    set {_center} to {_center} ~ {%loop-player%.limitless.red.direction}
-                    set {%loop-player%.limitless.red.center} to {_center}
+                set {_center} to getPlayerLocTechniqueSetting(loop-player, "technique1", "center")
+                set {_center} to {_center} ~ {%loop-player%.technique1.direction}
+                setPlayerLocTechniqueSetting(loop-player, "technique1", "center", {_center})
+                DebugMsg("%{_center}%")
 
-                    show red dust at fibonacciSphere({_center}, 0.2, 0.2 * 100)
+                show red dust particle at fibonacciSphere({_center}, 0.2, 0.2 * 100)
 
-                    loop all entities in radius 3 around {_center}:
-                        loop-entity-2 is not loop-player
-                        set {_push} to vector from {_center} to loop-value-2's location  
-                        set {_distance} to distance between {_center} and loop-value-2
+                loop all entities in radius 3 around {_center}:
+                    loop-entity-2 is not loop-player
+                    set {_push} to vector from {_center} to loop-value-2's location  
+                    set {_distance} to distance between {_center} and loop-value-2
 
-                        if {_distance} < 0.1:
-                            set {_distance} to 0.1
+                    if {_distance} < 0.1:
+                        set {_distance} to 0.1
 
-                        set {_push} to normalize {_push}
-                        set {_strength} to (4 - {_distance})
+                    set {_push} to normalize {_push}
+                    set {_strength} to (4 - {_distance})
 
-                        if {_strength} < 0:
-                            set {_strength} to 0
+                    if {_strength} < 0:
+                        set {_strength} to 0
 
-                        set {_push} to {_push} * ({_strength} * 5)
-                        set velocity of loop-value-2 to {_push}
+                    set {_push} to {_push} * ({_strength} * 5)
+                    set velocity of loop-value-2 to {_push}

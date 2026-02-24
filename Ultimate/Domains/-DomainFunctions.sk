@@ -1,29 +1,16 @@
 # --------- DOMAIN FUNCTIONS --------- #
 function DomainAnimation(p: player, size: number):
-    if {%{_p}%.cursedtechnique} is {cursedtechniques.shrine}:
+    if isPlayerCT({_p}, "shrine") is true:
         show red dust at fibonacciSphere({%{_p}%.ultimate.startingpoint}, {_size}, {_size} * 100)
         DebugMsg("drawing sphere for animation malevolent shrine")
 
-    if {%{_p}%.cursedtechnique} is {cursedtechniques.limitless}:
+    if isPlayerCT({_p}, "limitless") is true:
         show black dust at fibonacciSphere({%{_p}%.ultimate.startingpoint}, {_size}, {_size} * 1000)
 
 # ------ SPECIFIC DOMAINS ------ #
-# ---- LIMITLESS ---- #
-function LimitlessDomain(p: player):
-    {%{_p}%.cursedtechnique} is {cursedtechniques.limitless}
-    loop all entities in radius {%{_p}%.ultimate.size} around {%{_p}%.ultimate.startingpoint}:
-        if {%{_p}%.ultimate.entitiesInside::*} contains loop-entity:
-            loop-entity is not {_p}
-            loop-entity is not dropped item
-            apply blindness to loop-entity
-            apply slowness 4 to loop-entity
-            send action bar "&k&likjgfwnbakjdcbnwqajkdwa" to loop-entity
-            send title "&k&likjgfwnbakjdcbnwqajkdwa" to loop-entity
-            send subtitle "&k&likjgfwnbakjdcbnwqajkdwa" to loop-entity
-
 # ---- SHRINE ---- #
 function ShrineDomain(p: player):
-    {%{_p}%.cursedtechnique} is {cursedtechniques.shrine}
+    isPlayerCT({_p}, "shrine") is true
 
     loop all entities in radius {%{_p}%.ultimate.size} around {%{_p}%.ultimate.startingpoint}:
         loop-value is not {_p}
@@ -55,4 +42,16 @@ function ShrineDomain(p: player):
                                     
         show red dust at line({_ambient1}, {_ambient2})
 
-#
+# ---- LIMITLESS ---- #
+function LimitlessDomain(p: player):
+    isPlayerCT({_p}, "limitless") is true
+    loop all entities in radius {%{_p}%.ultimate.size} around {%{_p}%.ultimate.startingpoint}:
+        if {%{_p}%.ultimate.entitiesInside::*} contains loop-entity:
+            loop-entity is not {_p}
+            loop-entity is not dropped item
+            apply blindness to loop-entity
+            apply slowness 4 to loop-entity
+            send action bar "&k&likjgfwnbakjdcbnwqajkdwa" to loop-entity
+            send title "&k&likjgfwnbakjdcbnwqajkdwa" to loop-entity
+            send subtitle "&k&likjgfwnbakjdcbnwqajkdwa" to loop-entity
+

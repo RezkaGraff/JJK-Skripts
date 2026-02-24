@@ -23,7 +23,7 @@ on tab complete of "/admin":
 every 1 tick:
     if {infinitece} is set:
         loop all players:
-            AddCE(loop-player, {cursedenergy.max})
+            setCE(loop-player, {cursedenergy.max})
     
     if {nocooldowns} is set:
         loop all players:

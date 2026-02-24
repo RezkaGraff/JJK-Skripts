@@ -4,6 +4,6 @@ on damage of entity:
             if damage >= 1:
                 add2HitCharge(attacker, 1)
 
-    DebugMsg("dmg %damage%")
-    DebugMsg("Hit Charge %{%attacker%.ultimate.hit.charge}%")
-    DebugMsg("%attacker%")
+    #DebugMsg("dmg %damage%")
+    #DebugMsg("Hit Charge %{%attacker%.ultimate.hit.charge}%")
+    #DebugMsg("%attacker%")

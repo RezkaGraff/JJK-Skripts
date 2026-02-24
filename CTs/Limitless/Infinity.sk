@@ -1,11 +1,14 @@
+function Infinity(p: player):
+    setPlayerTechniqueActive({_p}, "technique4", true)
+
 on damage:
-    if {%victim%.cursedtechnique} = {cursedtechniques.limitless}:
-        if {%victim%.cursedtechnique.technique4.active} is set:
-            if {%attacker%.ultimate.active} is true:
-                if {%attacker%.cursedtechnique} is {cursedtechniques.ten_shadows}:
-                    if isAdapted(attacker, "%{cursedtechniques.limitless.technique4}%") is false:
+    if isPlayerCT(victim, "limitless") is true:
+        if isPlayerTechniqueActive(victim, "technique4") is true:
+            if isPlayerTechniqueActive(attacker, "ultimate") is true:
+                if isPlayerCT(attacker, "ten_shadows") is true:
+                    if isAdapted(attacker, "%getTechnique(getPlayerCT(victim), "technique4")%") is false:
                         cancel event
-                        Adapt(attacker, "%{cursedtechniques.limitless.technique4}%")
+                        Adapt(attacker, "%getTechnique(getPlayerCT(victim), "technique4")%")
 
             else if {damaged.by.WCS.%victim%} is not set:
                 cancel event

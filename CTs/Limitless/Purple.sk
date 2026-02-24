@@ -1,122 +1,115 @@
 function Purple(p: player):
-    delete {%{_p}%.limitless.purple.animation}
-    delete {%{_p}%.limitless.purple.move}
+    deletePlayerTechniqueSetting({_p}, "technique3", "animation")
+    deletePlayerTechniqueSetting({_p}, "technique3", "move")
     delete {_forward}
 
-    if {%{_p}%.cursedtechnique.technique3.active} is not set:
-        if {%{_p}%.cursedtechnique.technique3.waiting} is not set:
-            set {%{_p}%.limitless.purple.animation.playing} to true
-            set {_loc} to (3 * ({%{_p}%.purples.output} / 100))
+    if isPlayerTechniqueActive({_p}, "technique3") is false:
+        setAnimationStatus({_p}, "technique3", true)
+        set {_loc} to (3 * ({%{_p}%.purples.output} / 100))
+        if {_loc} < 2:
+            set {_loc} to 2
+
+        setPlayerNumTechniqueSetting({_p}, "technique3", "animation.size", 0)
+
+        set {_yaw} to yaw of {_p}
+        set {_blue} to location {_loc} meters infront and 3 meters left of {_p}'s head
+        set {_red} to location {_loc} meters infront and 3 meters right of {_p}'s head
+
+        # Left & Right directions
+        set {_leftYaw} to {_yaw} + 90
+        set {_rightYaw} to {_yaw} - 90
+
+        # Convert yaw to vectors
+        set {_leftVector} to vector from yaw {_leftYaw} and pitch 0
+        set {_rightVector} to vector from yaw {_rightYaw} and pitch 0
+
+        # Normalize and multiply for distance
+        set {_leftVector} to normalize {_leftVector}
+        set {_rightVector} to normalize {_rightVector}
+
+        set {_leftVector} to {_leftVector} * 3
+        set {_rightVector} to {_rightVector} * 3
+
+        add {_leftVector} to {_blue}
+
+        add {_rightVector} to {_red}
+
+        # === GROW PHASE ===
+        while getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size") < 2:
+            setPlayerNumTechniqueSetting({_p}, "technique3", "animation.size", getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size") + 0.2)
+
+            show blue dust particle at fibonacciSphere({_blue}, getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size"), getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size") * 1000)
+            show red dust particle at fibonacciSphere({_red}, 0.2, 0.2 * 100)
+
+            wait 2 ticks
+
+        # === COLLISION PHASE ===
+        # Move toward each other (reverse vectors)
+        set {_leftVector} to {_leftVector} * -0.2
+        set {_rightVector} to {_rightVector} * -0.2
+
+        loop 5 times:
+            set {_blue} to {_blue} ~ {_rightVector}
+            set {_red} to {_red} ~ {_leftVector}
+
+            show blue dust particle at fibonacciSphere({_blue}, getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size"),getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size") * 1000)
+            show red dust particle at fibonacciSphere({_red}, 0.2, 0.2 * 100)
+
+            wait 1 tick
+
+        # === IMPACT ===
+        set {_purple} to {_blue} # now both overlap roughly
+
+        show purple dust particle at fibonacciSphere({_purple}, (2 * (getPlayerNumTechniqueSetting({_p}, "technique3", "output") / 100)), (2 * (getPlayerNumTechniqueSetting({_p}, "technique3", "output") / 100) * 1000))
+        setAnimationStatus({_p}, "technique3", false)
+        setPlayerBoolTechniqueSetting({_p}, "technique3", "waiting", true)
+        wait 1 tick
+    DebugMsg("purple")
+
+on left click:
+    if isPlayerCT(player, "limitless") is true:
+        if getPlayerBoolTechniqueSetting(player, "technique3", "waiting") is true:
+            getPlayerBoolTechniqueSetting(player, "technique3", "move") is false
+            getCE(player) >= getTechniqueNumSetting(getPlayerCT(player), "technique3", "ceCost")
+
+            set {_loc} to (3 * (getPlayerNumTechniqueSetting(player, "technique3", "output") / 100))
             if {_loc} < 2:
                 set {_loc} to 2
 
-            set {%{_p}%.limitless.animation.size} to 0
-
-            set {_yaw} to yaw of {_p}
-            set {_blue} to location {_loc} meters infront and 3 meters left of {_p}'s head
-            set {_red} to location {_loc} meters infront and 3 meters right of {_p}'s head
-
-            # Left & Right directions
-            set {_leftYaw} to {_yaw} + 90
-            set {_rightYaw} to {_yaw} - 90
-
-            # Convert yaw to vectors
-            set {_leftVector} to vector from yaw {_leftYaw} and pitch 0
-            set {_rightVector} to vector from yaw {_rightYaw} and pitch 0
-
-            # Normalize and multiply for distance
-            set {_leftVector} to normalize {_leftVector}
-            set {_rightVector} to normalize {_rightVector}
-
-            set {_leftVector} to {_leftVector} * 3
-            set {_rightVector} to {_rightVector} * 3
-
-            add {_leftVector} to {_blue}
-
-            add {_rightVector} to {_red}
-
-            # === GROW PHASE ===
-            while {%{_p}%.limitless.animation.size} < 2:
-                add 0.2 to {%{_p}%.limitless.animation.size}
-
-                show blue dust at fibonacciSphere({_blue}, {%{_p}%.limitless.animation.size}, {%{_p}%.limitless.animation.size} * 1000)
-                show red dust at fibonacciSphere({_red}, 0.2, 0.2 * 100)
-
-                wait 2 ticks
-
-            # === COLLISION PHASE ===
-            # Move toward each other (reverse vectors)
-            set {_leftVector} to {_leftVector} * -0.2
-            set {_rightVector} to {_rightVector} * -0.2
-
-            loop 5 times:
-                set {_blue} to {_blue} ~ {_rightVector}
-                set {_red} to {_red} ~ {_leftVector}
-
-                show blue dust at fibonacciSphere({_blue}, {%{_p}%.limitless.animation.size}, {%{_p}%.limitless.animation.size} * 1000)
-                show red dust at fibonacciSphere({_red}, 0.2, 0.2 * 100)
-
-                wait 1 tick
-
-            # === IMPACT ===
-            set {_purple} to {_blue} # now both overlap roughly
-
-            show purple dust at fibonacciSphere({_purple}, (2 * ({%{_p}%.purples.output} / 100)), (2 * ({%{_p}%.purples.output} / 100)) * 1000)
-            delete {%{_p}%.limitless.purple.animation.playing}
-            set {%{_p}%.cursedtechnique.technique3.waiting} to true
-            wait 1 tick
-    DebugMsg("purple")
-
-on player move:
-    if {%player%.limitless.purple.animation.playing} is set:
-        cancel event
-
-on player rotate:
-    if {%player%.limitless.purple.animation.playing} is set:
-        cancel event
-
-on left click:
-    if {%player%.cursedtechnique.technique3.waiting} is set:
-        if {%player%.cursedtechnique} is {cursedtechniques.limitless}:
-            if {%player%.limitless.purple.move} is not set:
-                if {%player%.cursedenergy} >= 10:
-                    set {_loc} to (3 * ({%player%.purples.output} / 100))
-                    if {_loc} < 2:
-                        set {_loc} to 2
-
-                    set {%player%.limitless.purple.move} to true
-                    set {%player%.limitless.purple.center} to location {_loc} meter in front of player's head
-                    set {%player%.limitless.purple.direction} to vector from yaw player's yaw and pitch player's pitch
-                    set {%player%.limitless.purple.direction} to normalize {%player%.limitless.purple.direction}
-                    set vector length of {%player%.limitless.purple.direction} to (0.7 * (10 / {%player%.purples.output}))
-                    set {%player%.cursedtechnique.technique3.active} to true 
-                    delete {%player%.cursedtechnique.technique3.waiting}
+            setPlayerBoolTechniqueSetting(player, "technique3", "move", true)
+            setPlayerLocTechniqueSetting(player, "technique3", "center", location {_loc} meter in front of player's head)
+            set {_vector} to vector from yaw player's yaw and pitch player's pitch
+            set {_vector} to normalize {_vector}
+            set {%player%.technique3.direction} to {_vector} 
+            set vector length of {%player%.technique3.direction} to (2 * (10 / getPlayerNumTechniqueSetting(player, "technique3", "output")))
+            setPlayerTechniqueActive(player, "technique3", true) 
+            deletePlayerTechniqueSetting(player, "technique3", "waiting")
 
 every 1 tick:
     loop all players:
-        if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless}:
-            if {%loop-player%.cursedtechnique.technique3.waiting} is set:
-                if {%loop-player%.limitless.purple.move} is not set:
-                    set {_loc} to (3 * ({%loop-player%.purples.output} / 100))
-                    if {_loc} < 2:
-                        set {_loc} to 2
-                    show purple dust at fibonacciSphere(location {_loc} meter in front of loop-player's head, (2 * ({%loop-player%.purples.output} / 100)), (2 * ({%loop-player%.purples.output} / 100)) * 1000)
+        if isPlayerCT(loop-player, "limitless") is true:
+            if getPlayerBoolTechniqueSetting(loop-player, "technique3", "waiting") is true:
+                getPlayerBoolTechniqueSetting(loop-player, "technique3", "move") is false
+                set {_loc} to (3 * (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100))
+                if {_loc} < 2:
+                    set {_loc} to 2
+                show purple dust particle at fibonacciSphere(location {_loc} meter in front of loop-player's head, (2 *  (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100)), (2 *  (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100)) * 1000)
             
-            if {%loop-player%.cursedtechnique.technique3.active} is set:
-                if {%loop-player%.limitless.purple.move} is set:
-                    set {_center} to {%loop-player%.limitless.purple.center} 
-                    set {_center} to {_center} ~ {%loop-player%.limitless.purple.direction}
-                    set {%loop-player%.limitless.purple.center} to {_center}
+            if isPlayerTechniqueActive(loop-player, "technique3") is true:
+                getPlayerBoolTechniqueSetting(loop-player, "technique3", "move") is true
+                set {_center} to getPlayerLocTechniqueSetting(loop-player, "technique3", "center")
+                set {_center} to {_center} ~ {%loop-player%.technique3.direction}
+                setPlayerLocTechniqueSetting(loop-player, "technique3", "center", {_center})
 
-                    show purple dust at fibonacciSphere({_center}, (2 * ({%loop-player%.purples.output} / 100)), (2 * ({%loop-player%.purples.output} / 100)) * 1000)
+                show purple dust particle at fibonacciSphere({_center}, (2 * (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100)), (2 * (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100)) * 1000)
 
-                    set {_radius} to (2 * ({%loop-player%.purples.output} / 100))
-                    if {_radius} < 1:
-                        set {_radius} to 1
-                    loop all blocks in radius {_radius} around {_center}:
-                        loop-block is not bedrock
-                        break loop-block
+                set {_radius} to (2 * (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100))
+                if {_radius} < 1:
+                    set {_radius} to 1
+                loop all blocks in radius {_radius} around {_center}:
+                    loop-block is not bedrock
+                    break loop-block
 
-                    loop all entities in radius {_radius} around {_center}:
-                        loop-entity-2 is not loop-player
-                        kill loop-entity-2
+                loop all entities in radius {_radius} around {_center}:
+                    loop-entity-2 is not loop-player
+                    damage loop-entity-2 by 15

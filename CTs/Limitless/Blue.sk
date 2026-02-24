@@ -1,67 +1,58 @@
 function Blue(p: player):
-    delete {%{_p}%.limitless.blue.animation}
-    delete {%{_p}%.limitless.blue.move}
+    deletePlayerTechniqueSetting({_p}, "technique2", "animation")
+    deletePlayerTechniqueSetting({_p}, "technique2", "move")
     delete {_forward}
-    if {%{_p}%.cursedtechnique.technique2.active} is not set:
-        set {%{_p}%.limitless.animation.size} to 0
-        while {%{_p}%.limitless.animation.size} < 2:
-            set {%{_p}%.limitless.animation.size} to {%{_p}%.limitless.animation.size} + 0.2
-            show blue dust at fibonacciSphere(location 3 meter in front of {_p}'s head, {%{_p}%.limitless.animation.size}, {%{_p}%.limitless.animation.size} * 100)
-            if {%{_p}%.limitless.animation.size} = 2:
-                set {%{_p}%.limitless.blue.animation} to true
-                set {%{_p}%.cursedtechnique.technique2.waiting} to true
+    if isPlayerTechniqueActive({_p}, "technique2") is false:
+        setPlayerNumTechniqueSetting({_p}, "technique2", "animation.size", 0)
+        while getPlayerNumTechniqueSetting({_p}, "technique2", "animation.size") < 2:
+            setPlayerNumTechniqueSetting({_p}, "technique2", "animation.size", getPlayerNumTechniqueSetting({_p}, "technique2", "animation.size") + 0.2)
+            show blue dust particle at fibonacciSphere(location 3 meter in front of {_p}'s head, getPlayerNumTechniqueSetting({_p}, "technique2", "animation.size"), getPlayerNumTechniqueSetting({_p}, "technique2", "animation.size") * 100)
+            if getPlayerNumTechniqueSetting({_p}, "technique2", "animation.size") = 2:
+                setPlayerBoolTechniqueSetting({_p}, "technique2", "animation", true)
+                setPlayerBoolTechniqueSetting({_p}, "technique2", "waiting", true)
             wait 2 ticks
-    else:
-        delete {%{_p}%.cursedtechnique.technique2.active}
-        delete {%{_p}%.cursedtechnique.technique2.waiting}
     DebugMsg("Blue")
 
 on left click:
-    if {%player%.cursedtechnique.technique2.waiting} is set:
-        if {%player%.cursedtechnique} is {cursedtechniques.limitless}:
-            if {%player%.limitless.blue.move} is not set:
-                if {%player%.cursedenergy} >= 20:
+    if isPlayerCT(player, "limitless") is true:
+        if getPlayerBoolTechniqueSetting(player, "technique2", "waiting") is true:
+            getPlayerBoolTechniqueSetting(player, "technique2", "move") is false
+            getCE(player) >= getTechniqueNumSetting("limitless", "technique2", "ceCost")
 
-                    set {%player%.limitless.blue.move} to true
-                    set {%player%.limitless.blue.center} to location 3 meter in front of player's head
-                    set {%player%.cursedtechnique.technique2.active} to true
-                    delete {%player%.cursedtechnique.technique2.waiting}
+            setPlayerBoolTechniqueSetting(player, "technique2", "move", true)
+            setPlayerLocTechniqueSetting(player, "technique2", "center", location 3 meter in front of player's head)
+            setPlayerTechniqueActive(player, "technique2", true)
+            deletePlayerTechniqueSetting(player, "technique2", "waiting")
 
 every 1 tick:
     loop all players:
-        if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless}:
+        isPlayerCT(loop-player, "limitless") is true
 
-            if {%loop-player%.cursedtechnique.technique2.waiting} is set:
-                if {%loop-player%.limitless.blue.move} is not set:
-                    if {%loop-player%.limitless.blue.animation} is set:
-                        show blue dust at fibonacciSphere(location 3 meter in front of loop-player's head, 2, 2 * 1000)
+        if getPlayerBoolTechniqueSetting(loop-player, "technique2", "waiting") is true:
+            getPlayerBoolTechniqueSetting(loop-player, "technique2", "move") is false
+            getPlayerBoolTechniqueSetting(loop-player, "technique2", "animation") is true
+            show blue dust particle at fibonacciSphere(location 3 meter in front of loop-player's head, 2, 2 * 1000)
 
-            if {%loop-player%.cursedtechnique.technique2.active} is set:
-                if {%loop-player%.limitless.blue.move} is set:
-                    set {_direction} to vector from yaw loop-player's yaw and pitch loop-player's pitch
-                    set {_direction} to normalize {_direction}
-                    set vector length of {_direction} to 0.2
+        if isPlayerTechniqueActive(loop-player, "technique2") is true:
+            getPlayerBoolTechniqueSetting(loop-player, "technique2", "move") is true
                     
-                    set {_center} to {%loop-player%.limitless.blue.center}
-                    set {_center} to {_center} ~ {_direction}
-                    set {%loop-player%.limitless.blue.center} to {_center}
+            set {_center} to location 5 meters in front of loop-player's head
 
-                    show blue dust at fibonacciSphere({_center}, 2, 2 * 1000)
+            show blue dust particle at fibonacciSphere({_center}, 2, 2 * 1000)
 
-                    loop all entities in radius 10 around {_center}:
-                        loop-entity-2 is not loop-player
-                        set {_push} to vector from {_center} to loop-value-2's location     
-                        set {_distance} to distance between {_center} and loop-value-2
-                        if {_distance} < 0.1:
-                            set {_distance} to 0.1
+            loop all entities in radius 10 around {_center}:
+                loop-entity-2 is not loop-player
+                set {_push} to vector from {_center} to loop-value-2's location     
+                set {_distance} to distance between {_center} and loop-value-2
+                if {_distance} < 0.1:
+                    set {_distance} to 0.1
 
-                        set {_push} to normalize {_push}
-                        set {_strength} to (4 - {_distance})
-                        if {_strength} < 0:
-                            set {_strength} to 0
+                set {_push} to normalize {_push}
+                set {_strength} to (4 - {_distance})
+                if {_strength} < 0:
+                    set {_strength} to 0
 
-                        set {_push} to {_push} * ({_strength} / 5)
-                        set {_push} to {_push} / -1
+                set {_push} to {_push} * ({_strength} / 5)
+                set {_push} to {_push} / -1
 
-                        set velocity of loop-value-2 to {_push}
-            
+                set velocity of loop-value-2 to {_push}

@@ -1,5 +1,3 @@
-# Very basic functions that returns locations to draw particle shapes
-
 # Line from A to B. Can customize the density of the line with the step-size parameter.
 function line(loc1: location, loc2: location, step-size: number=0.25) :: locations:
     # set up step vector

@@ -32,10 +32,10 @@ function WorldCuttingSlash(p: player):
             set {_point2} to {_point2} ~ {_forward} 
 
             # Draw the moving slash
-            show black dust at line({_point1}, {_point2})
-            show red dust at line({_point1}, {_point2})
-            show orange dust at line({_point1}, {_point2})
-            show yellow dust at line({_point1}, {_point2})
+            show black dust particle at line({_point1}, {_point2})
+            show red dust particle at line({_point1}, {_point2})
+            show orange dust particle at line({_point1}, {_point2})
+            show yellow dust particle at line({_point1}, {_point2})
             
             # --- DAMAGE SECTION ---
             set {_linePoints::*} to line({_point1}, {_point2}) # 5 points along the line
@@ -46,7 +46,7 @@ function WorldCuttingSlash(p: player):
                     loop-value-2 is not {_p}
                     loop-value-2 is an entity
                     loop-value-2 is not a dropped item
-                    show crit at circle(loop-value-2, 0.5, 5)
+                    show crit particle at circle(loop-value-2, 0.5, 5)
                     if {damaged.by.WCS.%loop-value-2%} is not set:
                         set {damaged.by.WCS.%loop-value-2%} to true
                         wait 2 ticks

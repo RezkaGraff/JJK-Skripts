@@ -1,112 +1,100 @@
 # ----------------- COOLDOWNS, TIMERS ----------------- #
 every 1 second:
     loop all players:
-        if {%loop-player%.rct.active} is not set:
-            if {%loop-player%.ultimate.active} is not set:
-                if {%loop-player%.cursedtechnique.technique1.active} is not set:
-                    if {%loop-player%.cursedtechnique.technique2.active} is not set:
-                        if {%loop-player%.cursedtechnique.technique3.active} is not set:
-                            if {%loop-player%.cursedtechnique.technique4.active} is not set:
-                                AddCE(loop-player, 10)
+        if {%loop-player%.rct} is not set:
+            if isPlayerTechniqueActive(loop-player, "ultimate") is false:
+                if isPlayerTechniqueActive(loop-player, "technique1") is false:
+                    if isPlayerTechniqueActive(loop-player, "technique2") is false:
+                        if isPlayerTechniqueActive(loop-player, "technique3") is false:
+                            if isPlayerTechniqueActive(loop-player, "technique4") is false:
+                                if isPlayerTechniqueActive(loop-player, "technique5") is false:
+                                    addCE(loop-player, 10)
 
-        if {%Loop-player%.cursedtechnique.technique1.active} is set:
-            RemoveCE(loop-player, {cursedtechniques.%{%player%.cursedtechnique}%.technique1.ceCost})
+        if isPlayerTechniqueActive(loop-player, "technique1") is true:
+            removeCE(loop-player, getTechniqueNumSetting(getPlayerCT(loop-player), "technique1", "ceCost"))
+            if getCE(loop-player) <= getTechniqueNumSetting(getPlayerCT(loop-player), "technique1", "ceCost"):
+                setPlayerTechniqueActive(loop-player, "technique1", false)
 
-            if {%loop-player%.cursedenergy} <= {cursedtechniques.%{%player%.cursedtechnique}%.technique1.ceCost}:
-                delete {%loop-player%.cursedtechnique.technique1.active}
+        if isPlayerTechniqueActive(loop-player, "technique2") is true:
+            removeCE(loop-player, getTechniqueNumSetting(getPlayerCT(loop-player), "technique2", "ceCost"))
+            if getCE(loop-player) <= getTechniqueNumSetting(getPlayerCT(loop-player), "technique2", "ceCost"):
+                setPlayerTechniqueActive(loop-player, "technique2", false)
 
-                set {%loop-player%.technique1.cooldown} to {cursedtechniques.}
+        if isPlayerTechniqueActive(loop-player, "technique3") is true:
+            removeCE(loop-player, getTechniqueNumSetting(getPlayerCT(loop-player), "technique3", "ceCost"))
+            if getCE(loop-player) <= getTechniqueNumSetting(getPlayerCT(loop-player), "technique3", "ceCost"):
+                setPlayerTechniqueActive(loop-player, "technique3", false)
 
-        if {%Loop-player%.cursedtechnique.technique2.active} is set:
-            if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless}:
-                if {%loop-player%.limitless.blue.move} is set:
-                    RemoveCE(loop-player, 20)
+        if isPlayerTechniqueActive(loop-player, "technique4") is true:
+            removeCE(loop-player, getTechniqueNumSetting(getPlayerCT(loop-player), "technique4", "ceCost"))
+            if getCE(loop-player) <= getTechniqueNumSetting(getPlayerCT(loop-player), "technique4", "ceCost"):
+                setPlayerTechniqueActive(loop-player, "technique4", false)
 
-            if {%loop-player%.cursedenergy} <= 20:
-                delete {%loop-player%.cursedtechnique.technique2.active}
+        if isPlayerTechniqueActive(loop-player, "technique5") is true:
+            removeCE(loop-player, getTechniqueNumSetting(getPlayerCT(loop-player), "technique5", "ceCost"))
+            if getCE(loop-player) <= getTechniqueNumSetting(getPlayerCT(loop-player), "technique5", "ceCost"):
+                setPlayerTechniqueActive(loop-player, "technique5", false)
 
-                set {%loop-player%.technique2.cooldown} to {techniques.cooldown}
+        if isPlayerTechniqueActive(loop-player, "ultimate") is true:
+            if getAnimationStatus(loop-player, "ultimate") is false:
+                removeCE(loop-player, getTechniqueNumSetting(getPlayerCT(loop-player), "ultimate", "ceCost"))
 
-        if {%Loop-player%.cursedtechnique.technique3.active} is set:
-            if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless}:
-                if {%loop-player%.limitless.purple.move} is set:
-                    RemoveCE(loop-player, 100)
-
-            if {%loop-player%.cursedenergy} <= 100:
-                delete {%loop-player%.cursedtechnique.technique3.active}
-
-                set {%loop-player%.technique3.cooldown} to {techniques.cooldown}
-
-        if {%Loop-player%.cursedtechnique.technique4.active} is set:
-            if {%loop-player%.cursedtechnique} is {cursedtechniques.limitless}:
-                RemoveCE(loop-player, 100)
-
-                if {%loop-player%.cursedenergy} <= 100:
-                    delete {%loop-player%.cursedtechnique.technique4.active}
-                    set {%loop-player%.technique4.cooldown} to {better.techniques.cooldown}
-
-            if {%loop-player%.cursedenergy} <= 50:
-                delete {%loop-player%.cursedtechnique.technique4.active}
-                set {%loop-player%.technique4.cooldown} to {techniques.cooldown}
-
-        if {%loop-player%.ultimate.active} is set:
-            if {%loop-player%.ultimate.animation.playing} is not set:
-                RemoveCE(loop-player, 100)
-
-                if {%loop-player%.cursedenergy} <= 100:
-                    delete {%loop-player%.ultimate.active}
-                    delete {%loop-player%.ultimate.startingpoint}
-                    loop all entities:
-                        if {%loop-player-1%.ultimate.entitiesInside::*} contains loop-entity-2:
-                            remove blindness from loop-entity-2
-                            remove slowness from loop-entity-2
-                            send title "" to loop-entity-2
-                            send subtitle "" to loop-entity-2
-
-                    delete {%loop-player%.ultimate.entitiesInside::*}
-                    delete {%loop-player%.ultimate.effectby::*}
-
-                    set {%loop-player%.ultimate.cooldown} to {ultimate.cooldown}
+                if getCE(loop-player) <= getTechniqueNumSetting(getPlayerCT(loop-player), "ultimate", "ceCost"):
+                    setPlayerTechniqueActive(loop-player, "ultimate", false)
 
         if {%loop-player%.rct.active} is set:
             if {%loop-player%.chooseToUseRCTon} is not set:
-                RemoveCE(loop-player, 50)
+                removeCE(loop-player, {rct.ceCost})
 
-                if {%loop-player%.cursedenergy} <= 50:
+                if {%loop-player%.cursedenergy} <= {rct.ceCost}:
                     delete {%loop-player%.rct.active}
                     delete {%loop-player%.rct.activeOn}
                     delete {%loop-player%.chooseToUseRCTon}
 
-        if {%loop-player%.technique1.cooldown} is set:
-            if {%loop-player%.technique1.cooldown} > 0:
+        if isPlayerTechniqueOnCooldown(loop-player, "technique1") is true:
+            if getPlayerNumTechniqueSetting(loop-player, "technique1", "cooldown") > 0:
                 set {%loop-player%.technique1.cooldown} to {%loop-player%.technique1.cooldown} - 1
-            if {%loop-player%.technique1.cooldown} = 0:
+            if getPlayerNumTechniqueSetting(loop-player, "technique1", "cooldown") = 0:
                 delete {%loop-player%.technique1.cooldown}
-                send "%{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique1.displayname}% &ais ready" to loop-player
+                send "%getTechniqueTextSetting(getPlayerCT(loop-player), "technique1", "displayname")% &ais ready" to loop-player
 
-        if {%loop-player%.technique2.cooldown} is set:
-            if {%loop-player%.technique2.cooldown} > 0:
+        if isPlayerTechniqueOnCooldown(loop-player, "technique2") is set:
+            if getPlayerNumTechniqueSetting(loop-player, "technique2", "cooldown") > 0:
                 set {%loop-player%.technique2.cooldown} to {%loop-player%.technique2.cooldown} - 1
-            if {%loop-player%.technique2.cooldown} = 0:
+            if getPlayerNumTechniqueSetting(loop-player, "technique2", "cooldown") = 0:
                 delete {%loop-player%.technique2.cooldown}
-                send "%{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique2.displayname}% &ais ready" to loop-player
+                send "%getTechniqueTextSetting(getPlayerCT(loop-player), "technique2", "displayname")% &ais ready" to loop-player
 
-        if {%loop-player%.technique3.cooldown} is set:
-            if {%loop-player%.technique3.cooldown} > 0:
+        if isPlayerTechniqueOnCooldown(loop-player, "technique3") is set:
+            if getPlayerNumTechniqueSetting(loop-player, "technique3", "cooldown") > 0:
                 set {%loop-player%.technique3.cooldown} to {%loop-player%.technique3.cooldown} - 1
-            if {%loop-player%.technique3.cooldown} = 0:
+            if getPlayerNumTechniqueSetting(loop-player, "technique3", "cooldown") = 0:
                 delete {%loop-player%.technique3.cooldown}
-                send "%{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique3.displayname}% &ais ready" to loop-player
+                send "%getTechniqueTextSetting(getPlayerCT(loop-player), "technique3", "displayname")% &ais ready" to loop-player
 
-        if {%loop-player%.technique4.cooldown} is set:
-            if {%loop-player%.technique4.cooldown} > 0:
+        if isPlayerTechniqueOnCooldown(loop-player, "technique4") is set:
+            if getPlayerNumTechniqueSetting(loop-player, "technique4", "cooldown") > 0:
                 set {%loop-player%.technique4.cooldown} to {%loop-player%.technique4.cooldown} - 1
-            if {%loop-player%.technique4.cooldown} = 0:
+            if getPlayerNumTechniqueSetting(loop-player, "technique4", "cooldown") = 0:
                 delete {%loop-player%.technique4.cooldown}
-                send "%{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique4.displayname}% &ais ready" to loop-player
+                send "%getTechniqueTextSetting(getPlayerCT(loop-player), "technique4", "displayname")% &ais ready" to loop-player
+
+        if isPlayerTechniqueOnCooldown(loop-player, "technique5") is set:
+            if getPlayerNumTechniqueSetting(loop-player, "technique5", "cooldown") > 0:
+                set {%loop-player%.technique5.cooldown} to {%loop-player%.technique5.cooldown} - 1
+            if getPlayerNumTechniqueSetting(loop-player, "technique5", "cooldown") = 0:
+                delete {%loop-player%.technique5.cooldown}
+                send "%getTechniqueTextSetting(getPlayerCT(loop-player), "technique5", "displayname")% &ais ready" to loop-player
+
+        if isPlayerTechniqueOnCooldown(loop-player, "technique6") is set:
+            if getPlayerNumTechniqueSetting(loop-player, "technique6", "cooldown") > 0:
+                set {%loop-player%.technique6.cooldown} to {%loop-player%.technique5.cooldown} - 1
+            if getPlayerNumTechniqueSetting(loop-player, "technique6", "cooldown") = 0:
+                delete {%loop-player%.technique6.cooldown}
+                send "%getTechniqueTextSetting(getPlayerCT(loop-player), "technique6", "displayname")% &ais ready" to loop-player
             
-        if {%loop-player%.ultimate.cooldown} is set:
-            if {%loop-player%.ultimate.cooldown} > 0:
+        if isPlayerTechniqueOnCooldown(loop-player, "ultimate") is set:
+            if getPlayerNumTechniqueSetting(loop-player, "ultimate", "cooldown")  > 0:
                 set {%loop-player%.ultimate.cooldown} to {%loop-player%.ultimate.cooldown} - 1
-            if {%loop-player%.ultimate.cooldown} = 0:
+            if getPlayerNumTechniqueSetting(loop-player, "ultimate", "cooldown")  = 0:
                 delete {%loop-player%.ultimate.cooldown}

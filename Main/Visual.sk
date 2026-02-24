@@ -3,38 +3,36 @@ every 10 ticks:
     loop all players:
         if {%loop-player%.rct.active} is not set:
             if {%loop-player%.cursedtechnique} is set:
-                if {%loop-player%.ultimate.active} is set:
-                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.ultimate.displayname}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}% " to loop-player
-                else if {%loop-player%.cursedtechnique.technique1.active} is set:
-                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique1.displayname}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}% " to loop-player
-                else if {%loop-player%.cursedtechnique.technique2.active} is set:
-                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique2.displayname}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}% " to loop-player
-                else if {%loop-player%.cursedtechnique.technique3.active} is set:
-                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique3.displayname}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}% " to loop-player
-                else if {%loop-player%.cursedtechnique.technique4.active} is set:
-                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.technique4.displayname}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}%" to loop-player
+                if isPlayerTechniqueActive(loop-player, "ultimate") is true:
+                    send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}%ᴄᴇ &8| %getTechniqueTextSetting(getPlayerCT(loop-player), "ultimate", "displayname")% &8| %getCTsTextSetting(getPlayerCT(loop-player), "displayname")%" to loop-player
+                else if isPlayerTechniqueActive(loop-player, "technique1") is true:
+                    send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}%ᴄᴇ &8| %getTechniqueTextSetting(getPlayerCT(loop-player), "technique1", "displayname")% &8| %getCTsTextSetting(getPlayerCT(loop-player), "displayname")%" to loop-player
+                else if isPlayerTechniqueActive(loop-player, "technique2") is true:
+                    send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}%ᴄᴇ &8| %getTechniqueTextSetting(getPlayerCT(loop-player), "technique2", "displayname")% &8| %getCTsTextSetting(getPlayerCT(loop-player), "displayname")%" to loop-player
+                else if isPlayerTechniqueActive(loop-player, "technique3") is true:
+                    send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}%ᴄᴇ &8| %getTechniqueTextSetting(getPlayerCT(loop-player), "technique3", "displayname")% &8| %getCTsTextSetting(getPlayerCT(loop-player), "displayname")%" to loop-player
+                else if isPlayerTechniqueActive(loop-player, "technique4") is true:
+                    send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}%ᴄᴇ &8| %getTechniqueTextSetting(getPlayerCT(loop-player), "technique4", "displayname")% &8| %getCTsTextSetting(getPlayerCT(loop-player), "displayname")%" to loop-player
+                else if isPlayerTechniqueActive(loop-player, "technique5") is true:
+                    send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}%ᴄᴇ &8| %getTechniqueTextSetting(getPlayerCT(loop-player), "technique5", "displayname")% &8| &8| %getCTsTextSetting(getPlayerCT(loop-player), "displayname")%" to loop-player
+                else if isPlayerTechniqueActive(loop-player, "technique6") is true:
+                    send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}% &8| %getTechniqueTextSetting(getPlayerCT(loop-player), "technique6", "displayname")% &8| &8| %getCTsTextSetting(getPlayerCT(loop-player), "displayname")%" to loop-player
                 else:
-                    if {cursedtechniques.%{%loop-player%.cursedtechnique}%.ultimate} is set:
-                        if {%loop-player%.ultimate.hit.charge} = {ultimate.hit.charge.required}:
-                            if {%loop-player%.ultimate.cooldown} is set:
-                                send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}% &8| &c%{%loop-player%.ultimate.cooldown}%s" to loop-player
+                    if getPlayerUltCharged(loop-player) is true:
+                        if isPlayerTechniqueOnCooldown(loop-player, "ultimate") is true:
+                            if getPlayerNumTechniqueSetting(loop-player, "ultimate", "cooldown") >= 60:
+                                send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}%ᴄᴇ &8| %getCTsTextSetting(getPlayerCT(loop-player), "displayname")% &8| &c%getPlayerNumTechniqueSetting(loop-player, "ultimate", "cooldown") / 60%ᴍɪɴ" to loop-player
                             else:
-                                send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}% &8| &aReady" to loop-player
+                                send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}%ᴄᴇ &8| %getCTsTextSetting(getPlayerCT(loop-player), "displayname")% &8| &c%getPlayerNumTechniqueSetting(loop-player, "ultimate", "cooldown")%ꜱ" to loop-player
                         else:
-                            send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}%" to loop-player
+                            send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}%ᴄᴇ &8| %getCTsTextSetting(getPlayerCT(loop-player), "displayname")% &8| &aʀᴇᴀᴅʏ" to loop-player
                     else:
-                        send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{cursedtechniques.%{%loop-player%.cursedtechnique}%.displayname}%" to loop-player
+                        send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}%ᴄᴇ &8| %getCTsTextSetting(getPlayerCT(loop-player), "displayname")%" to loop-player
             
             else:
-                send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}%" to loop-player
+                send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}%ᴄᴇ" to loop-player
         else:
             if {%loop-player%.rct.activeOn} is set:
-                if {%loop-player%.cursedtechnique} is set:
-                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{reversedcursetechnique.displayname}% &2> &a%{%loop-player%.rct.activeOn}%" to loop-player
-                else:
-                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}%" to loop-player
+                send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}%ᴄᴇ &8| %{rct.displayname}% &2> &a%{%loop-player%.rct.activeOn}%" to loop-player
             else:
-                if {%loop-player%.cursedtechnique} is set:
-                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}% &8| %{reversedcursetechnique.displayname}%" to loop-player
-                else:
-                    send action bar "&b%{%loop-player%.cursedenergy}%/%{cursedenergy.max}%" to loop-player
+                send action bar "&b%getCE(loop-player)%/%{cursedenergy.max}%ᴄᴇ &8| %{rct.displayname}%" to loop-player

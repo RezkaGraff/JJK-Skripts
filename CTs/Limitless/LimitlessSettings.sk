@@ -1,4 +1,4 @@
 function setLimitlessSettings(p: player):
-    set {%{_p}%.cursedtechnique} to {cursedtechniques.limitless}
+    setPlayerCT({_p}, "limitless")
     changePlayersUltimateSize({_p})
-    set {%{_p}%.purples.output} to 100
+    setPlayerNumTechniqueSetting({_p}, "technique3", "output", 100)

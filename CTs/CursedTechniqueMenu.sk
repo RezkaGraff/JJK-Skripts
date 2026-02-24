@@ -3,16 +3,16 @@ command /cursedtechniques [<text>] [<text>] [<player>]:
         if arg-1 is not set:
             createInventory(player, {menu.cursedtechniques}, 6)
 
-            set slot 10 of player's current inventory to {cursedtechnique.item.shrine}
-            set slot 11 of player's current inventory to {cursedtechnique.item.limitless}
-            set slot 12 of player's current inventory to {cursedtechnique.item.ten_shadows}
+            set slot 10 of player's current inventory to {cursedtechniques.shrine.item}
+            set slot 11 of player's current inventory to {cursedtechniques.limitless.item}
+            set slot 12 of player's current inventory to {cursedtechniques.ten_shadows.item}
         else:
             if arg-1 is "set":
                 if {cursedtechniques::*} contains arg-2:
                     if arg-3 is set:
-                        set {%arg-3%.cursedtechnique} to arg-2
+                        setPlayerCT(arg-3, arg-2)
                     else:
-                        set {%player%.cursedtechnique} to arg-2
+                        setPlayerCT(player, arg-2)
 
 
 on tab complete of "/cursedtechniques":
@@ -24,16 +24,16 @@ on inventory click:
         cancel event
         DebugMsg("Clicked in %event-inventory's name% %event-slot%")
 
-        if {cursedtechnique.items::*} contains event-item:
+        if {cursedtechniques.items::*} contains event-item:
             setDefaultSettings(player)
 
-            if event-slot contains {cursedtechnique.item.shrine}:
+            if event-slot contains {cursedtechniques.shrine.item}:
                 setShrineSettings(player)
 
-            if event-slot contains {cursedtechnique.item.limitless}:
+            if event-slot contains {cursedtechniques.limitless.item}:
                 setLimitlessSettings(player)
             
-            if event-slot contains {cursedtechnique.item.ten_shadows}:
+            if event-slot contains {cursedtechniques.ten_shadows.item}:
                 setTenShadowsSettings(player)
             
             send "Set your cursed technique to %{cursedtechniques.%{%event-player%.cursedtechnique}%.displayname}%"
