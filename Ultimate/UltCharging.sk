@@ -1,0 +1,8 @@
+on damage of entity:
+    isPlayerTechniqueActive(attacker, "ultimate") is false
+    if damage >= 2: 
+        addUltCharge(attacker, 1)
+
+    #DebugMsg("dmg %damage%")
+    #DebugMsg("Hit Charge %{%attacker%.ultimate.hit.charge}%")
+    #DebugMsg("%attacker%")

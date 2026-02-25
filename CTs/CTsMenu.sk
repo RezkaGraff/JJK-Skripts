@@ -1,0 +1,63 @@
+command /cursedtechniques [<text>] [<text>] [<player>]:
+    trigger:
+        if arg-1 is not set:
+            createInventory(player, {menu.cursedtechniques}, 4)
+
+            set slot 10 of player's current inventory to getCTitem("shrine", isPlayerCT(player, "shrine"))
+            set slot 11 of player's current inventory to getCTitem("limitless", isPlayerCT(player, "limitless"))
+            set slot 12 of player's current inventory to getCTitem("ten_shadows", isPlayerCT(player, "ten_shadows"))
+            set slot 13 of player's current inventory to getCTitem("mythical_amber_beast", isPlayerCT(player, "mythical_amber_beast"))
+            set slot 14 of player's current inventory to getCTitem("cursed_speech", isPlayerCT(player, "cursed_speech"))
+            set slot 15 of player's current inventory to getCTitem("star_rage", isPlayerCT(player, "star_rage"))
+            set slot 16 of player's current inventory to getCTitem("private_pure_love_train", isPlayerCT(player, "private_pure_love_train"))
+            set slot 19 of player's current inventory to getCTitem("blood_manipulation", isPlayerCT(player, "blood_manipulation"))
+            set slot 20 of player's current inventory to getCTitem("copy", isPlayerCT(player, "copy"))
+            set slot 21 of player's current inventory to getCTitem("boogie_woogie", isPlayerCT(player, "boogie_woogie"))
+            set slot 22 of player's current inventory to getCTitem("technique_extinguishment", isPlayerCT(player, "technique_extinguishment"))
+        else:
+            if arg-1 is "set":
+                if {cursedtechniques::*} contains arg-2:
+                    if arg-3 is set:
+                        setPlayerCT(arg-3, arg-2)
+                    else:
+                        setPlayerCT(player, arg-2)
+
+
+on tab complete of "/cursedtechniques":
+    set tab completion for position 1 to "set", "delete"
+    set tab completion for position 2 to {cursedtechniques::*}
+
+on inventory click:
+    if event-inventory's name is {menu.cursedtechniques}:
+        cancel event
+        #DebugMsg("Clicked in %event-inventory's name% %event-slot%")
+
+        if {cursedtechniques.items::*} contains event-item:
+            setDefaultSettings(player)
+
+            if event-slot contains getCTitem("shrine", isPlayerCT(player, "shrine")):
+                setShrineSettings(player)
+
+            if event-slot contains getCTitem("limitless", isPlayerCT(player, "limitless")):
+                setLimitlessSettings(player)
+            
+            if event-slot contains getCTitem("ten_shadows", isPlayerCT(player, "ten_shadows")):
+                setTenShadowsSettings(player)
+
+            #if event-slot contains getCTitem("mythical_amber_beast", isPlayerCT(player, "mythical_amber_beast")):
+                #setTenShadowsSettings(player)
+
+            #if event-slot contains getCTitem("ten_shadows", isPlayerCT(player, "ten_shadows")):
+                #setTenShadowsSettings(player)
+
+            #if event-slot contains getCTitem("ten_shadows", isPlayerCT(player, "ten_shadows")):
+                #setTenShadowsSettings(player)
+
+            #if event-slot contains getCTitem("ten_shadows", isPlayerCT(player, "ten_shadows")):
+                #setTenShadowsSettings(player)
+            
+            send "Set your cursed technique to %getCTsTextSetting(getPlayerCT(player), "displayname")%"
+            close player's inventory
+
+            #DebugMsg("Set cursedtechnique for %event-player% to %{cursedtechniques.%{%event-player%.cursedtechnique}%.displayname}%")
+        

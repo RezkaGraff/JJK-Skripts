@@ -1,4 +1,4 @@
 function setShrineSettings(p: player):
-    set {%{_p}%.cursedtechnique} to {cursedtechniques.shrine}
-    changePlayersUltimateSize({_p})
-    set {%{_p}%.divinefurnace.useOnlyinUlt} to true
+    setPlayerCT({_p}, "shrine")
+    setPlayerUltSize({_p}, getTechniqueNumSetting(getPlayerCT({_p}), "ultimate", "maxsize"))
+    setPlayerBoolTechniqueSetting({_p}, "technique3", "useOnlyinUlt", false)

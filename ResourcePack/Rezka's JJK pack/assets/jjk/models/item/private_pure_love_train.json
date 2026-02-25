@@ -1,0 +1,6 @@
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "jjk:item/private_pure_love_train"
+    }
+}

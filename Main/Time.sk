@@ -2,13 +2,14 @@
 every 1 second:
     loop all players:
         if {%loop-player%.rct} is not set:
-            if isPlayerTechniqueActive(loop-player, "ultimate") is false:
-                if isPlayerTechniqueActive(loop-player, "technique1") is false:
-                    if isPlayerTechniqueActive(loop-player, "technique2") is false:
-                        if isPlayerTechniqueActive(loop-player, "technique3") is false:
-                            if isPlayerTechniqueActive(loop-player, "technique4") is false:
-                                if isPlayerTechniqueActive(loop-player, "technique5") is false:
-                                    addCE(loop-player, 10)
+            isPlayerTechniqueActive(loop-player, "ultimate") is false
+            isPlayerTechniqueActive(loop-player, "technique1") is false
+            isPlayerTechniqueActive(loop-player, "technique2") is false
+            isPlayerTechniqueActive(loop-player, "technique3") is false
+            isPlayerTechniqueActive(loop-player, "technique4") is false
+            isPlayerTechniqueActive(loop-player, "technique5") is false
+            isPlayerTechniqueActive(loop-player, "technique6") is false
+            addCE(loop-player, 10)
 
         if isPlayerTechniqueActive(loop-player, "technique1") is true:
             removeCE(loop-player, getTechniqueNumSetting(getPlayerCT(loop-player), "technique1", "ceCost"))
@@ -34,6 +35,11 @@ every 1 second:
             removeCE(loop-player, getTechniqueNumSetting(getPlayerCT(loop-player), "technique5", "ceCost"))
             if getCE(loop-player) <= getTechniqueNumSetting(getPlayerCT(loop-player), "technique5", "ceCost"):
                 setPlayerTechniqueActive(loop-player, "technique5", false)
+
+        if isPlayerTechniqueActive(loop-player, "technique6") is true:
+            removeCE(loop-player, getTechniqueNumSetting(getPlayerCT(loop-player), "technique6", "ceCost"))
+            if getCE(loop-player) <= getTechniqueNumSetting(getPlayerCT(loop-player), "technique6", "ceCost"):
+                setPlayerTechniqueActive(loop-player, "technique6", false)
 
         if isPlayerTechniqueActive(loop-player, "ultimate") is true:
             if getAnimationStatus(loop-player, "ultimate") is false:
@@ -88,7 +94,7 @@ every 1 second:
 
         if isPlayerTechniqueOnCooldown(loop-player, "technique6") is set:
             if getPlayerNumTechniqueSetting(loop-player, "technique6", "cooldown") > 0:
-                set {%loop-player%.technique6.cooldown} to {%loop-player%.technique5.cooldown} - 1
+                set {%loop-player%.technique6.cooldown} to {%loop-player%.technique6.cooldown} - 1
             if getPlayerNumTechniqueSetting(loop-player, "technique6", "cooldown") = 0:
                 delete {%loop-player%.technique6.cooldown}
                 send "%getTechniqueTextSetting(getPlayerCT(loop-player), "technique6", "displayname")% &ais ready" to loop-player

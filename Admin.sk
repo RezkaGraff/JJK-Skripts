@@ -17,8 +17,16 @@ command /admin <text>:
                 delete {infinitece}
                 send "&cInfinite CE off" to player
 
+        if arg-1 is "ultcharge":
+            if {ultcharge} is not set:
+                set {ultcharge} to true
+                send "&aUlt Charge on" to player
+            else:
+                delete {ultcharge}
+                send "&cUlt Charge off" to player 
+
 on tab complete of "/admin":
-    set tab completion for position 1 to "cooldowns", "infinitece"
+    set tab completion for position 1 to "cooldowns", "infinitece", "ultcharge"
 
 every 1 tick:
     if {infinitece} is set:
@@ -28,3 +36,7 @@ every 1 tick:
     if {nocooldowns} is set:
         loop all players:
             ResetCooldown(loop-player)
+
+    if {ultcharge} is set:
+        loop all players:
+            setUltCharge(loop-player, {ult.hitsCharged.required}, false)

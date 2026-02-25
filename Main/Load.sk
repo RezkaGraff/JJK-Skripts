@@ -28,11 +28,10 @@ on load:
     addTechnique("shrine", "cleave", "<##860000>&lᴄ<##AE0003>&lʟ<##D70007>&lᴇ<##FF000A>&lᴀ<##C30005>&lᴠ<##860000>&lᴇ")
     addTechnique("shrine", "divine_furnace", "<##D70000>&lᴅ<##E42D00>&lɪ<##F25900>&lᴠ<##FF8600>&lɪ<##FFA300>&lɴ<##FFBF00>&lᴇ <##FFF800>&lꜰ<##FFD200>&lᴜ<##FFAC00>&lʀ<##FF8600>&lɴ<##F25900>&lᴀ<##E42D00>&lᴄ<##D70000>&lᴇ")
     addTechnique("shrine", "world_cutting_slash", "<##53002F>&lᴡ<##66002A>&lᴏ<##790025>&lʀ<##8C001F>&lʟ<##9F001A>&lᴅ <##C60010>&lᴄ<##D9000A>&lᴜ<##EC0005>&lᴛ<##FF0000>&lᴛ<##EC0005>&lɪ<##D9000A>&lɴ<##C60010>&lɢ <##9F001A>&lꜱ<##8C001F>&lʟ<##790025>&lᴀ<##66002A>&lꜱ<##53002F>&lʜ")
-    addUlt2CT("shrine", "malevolent_shrine", "<##8D0000>&lᴍ<##9B0000>&lᴀ<##A90000>&lʟ<##B80000>&lᴇ<##C60000>&lᴠ<##D40000>&lᴏ<##E20000>&lʟ<##F10000>&lᴇ<##FF0000>&lɴ<##F10000>&lᴛ <##D40000>&lꜱ<##C60000>&lʜ<##B80000>&lʀ<##A90000>&lɪ<##9B0000>&lɴ<##8D0000>&lᴇ", "%{ultimate.type.domainexpansion}%")
+    addUlt2CT("shrine", "malevolent_shrine", "<##8D0000>&lᴍ<##9B0000>&lᴀ<##A90000>&lʟ<##B80000>&lᴇ<##C60000>&lᴠ<##D40000>&lᴏ<##E20000>&lʟ<##F10000>&lᴇ<##FF0000>&lɴ<##F10000>&lᴛ <##D40000>&lꜱ<##C60000>&lʜ<##B80000>&lʀ<##A90000>&lɪ<##9B0000>&lɴ<##8D0000>&lᴇ", {ult.type.domainexpansion})
     
     # Settings
     addTechniqueNumSetting("shrine", "ultimate", "maxsize", 30)
-    addTechniqueBoolSetting("shrine", "technique3", "useOnlyinUlt", false)
 
     addTechniqueNumSetting("shrine", "technique1", "ceCost", 30)
     addTechniqueNumSetting("shrine", "technique2", "ceCost", 60)
@@ -53,7 +52,7 @@ on load:
     addTechnique("limitless", "blue", "<##005373>&lᴀ<##005B7F>&lᴍ<##00648A>&lᴘ<##006C96>&lʟ<##0074A2>&lɪ<##007DAD>&lꜰ<##0085B9>&lɪ<##008DC5>&lᴇ<##0096D0>&lᴅ <##00A6E8>&lᴛ<##00AFF3>&lᴇ<##00B7FF>&lᴄ<##00AEF2>&lʜ<##00A5E6>&lɴ<##009CD9>&lɪ<##0093CC>&lǫ<##008ABF>&lᴜ<##0080B3>&lᴇ <##006E99>&lʙ<##00658C>&lʟ<##005C80>&lᴜ<##005373>&lᴇ")
     addTechnique("limitless", "purple", "<##450077>&lʜ<##4D0084>&lᴏ<##540091>&lʟ<##5C009F>&lʟ<##6400AC>&lᴏ<##6B00B9>&lᴡ <##6B00B9>&lᴘ<##6400AC>&lᴜ<##5C009F>&lʀ<##540091>&lᴘ<##4D0084>&lʟ<##450077>&lᴇ")
     addTechnique("limitless", "infinity", "<##FFFFFF>&lɪ<##DADADA>&lɴ<##B5B5B5>&lꜰ<##909090>&lɪ<##6B6B6B>&lɴ<##9C9C9C>&lɪ<##CECECE>&lᴛ<##FFFFFF>&lʏ")
-    addUlt2CT("limitless", "infinite_void", "<##222222>&lɪ<##474747>&lɴ<##6C6C6C>&lꜰ<##919191>&lɪ<##B5B5B5>&lɴ<##DADADA>&lɪ<##FFFFFF>&lᴛ<##DADADA>&lᴇ <##919191>&lᴠ<##6C6C6C>&lᴏ<##474747>&lɪ<##222222>&lᴅ", "%{ultimate.type.domainexpansion}%")
+    addUlt2CT("limitless", "infinite_void", "<##222222>&lɪ<##474747>&lɴ<##6C6C6C>&lꜰ<##919191>&lɪ<##B5B5B5>&lɴ<##DADADA>&lɪ<##FFFFFF>&lᴛ<##DADADA>&lᴇ <##919191>&lᴠ<##6C6C6C>&lᴏ<##474747>&lɪ<##222222>&lᴅ", {ult.type.domainexpansion})
 
     # Settings
     addTechniqueNumSetting("limitless", "ultimate", "maxsize", 20)
@@ -83,7 +82,7 @@ on load:
     addUlt2CT("ten_shadows", "mahoraga_adaptation", "<##868686>&lᴍ<##939393>&lᴀ<##A1A1A1>&lʜ<##AEAEAE>&lᴏ<##BCBCBC>&lʀ<##C9C9C9>&lᴀ<##D7D7D7>&lɢ<##E4E4E4>&lᴀ <##FFFFFF>&lᴀ<##F2F2F2>&lᴅ<##E4E4E4>&lᴀ<##D7D7D7>&lᴘ<##C9C9C9>&lᴛ<##BCBCBC>&lᴀ<##AEAEAE>&lᴛ<##A1A1A1>&lɪ<##939393>&lᴏ<##868686>&lɴ", "%{ultimate.type.technique}%")
 
     # Settings
-    addTechniqueNumSetting("ten_shadows", "technique5", "shadowInventoryRows", 6)
+    addTechniqueNumSetting("ten_shadows", "technique6", "shadowInventoryRows", 6)
 
     addTechniqueNumSetting("ten_shadows", "technique1", "ceCost", 100)
     addTechniqueNumSetting("ten_shadows", "technique2", "ceCost", 150)
@@ -102,28 +101,28 @@ on load:
     addTechniqueNumSetting("ten_shadows", "ultimate", "cooldown", {ult.cooldown})
 
     # ---- MYTHICAL AMBER BEAST ---- #
-    #createCT("mythical_amber_beast", "")
+    createCT("mythical_amber_beast", "<##00F8FF>&lᴍ<##31CDFF>&lʏ<##63A2FF>&lᴛ<##9477FF>&lʜ<##C64CFF>&lɪ<##F721FF>&lᴄ<##F837FF>&lᴀ<##F94EFF>&lʟ <##FA7BFF>&lᴀ<##FB91FF>&lᴍ<##FA75FF>&lʙ<##F959FF>&lᴇ<##F83DFF>&lʀ <##C64CFF>&lʙ<##9477FF>&lᴇ<##63A2FF>&lᴀ<##31CDFF>&lꜱ<##00F8FF>&lᴛ")
 
     # ---- CURESED SPEACH ---- #
-    #createCT("cursed_speach", "")
+    createCT("cursed_speech", "<##9C7E7E>&lᴄ<##AA9090>&lᴜ<##B8A3A3>&lʀ<##C6B5B5>&lꜱ<##D5C8C8>&lᴇ<##E3DADA>&lᴅ <##FFFFFF>&lꜱ<##EFEAEA>&lᴘ<##DED4D4>&lᴇ<##CEBFBF>&lᴇ<##BDA9A9>&lᴄ<##AD9494>&lʜ")
 
     # ---- STAR RAGE ---- #
-    #createCT("star_rage", "")
+    createCT("star_rage", "<##FFF3AC>&lꜱ<##FFF281>&lᴛ<##FFF256>&lᴀ<##FFF12B>&lʀ <##FFF12B>&lʀ<##FFF256>&lᴀ<##FFF281>&lɢ<##FFF3AC>&lᴇ")
 
     # ---- PRIVATE PURE LOVE TRAIN ---- #
-    #createCT("private_pure_love_train", "")
+    createCT("private_pure_love_train", "<##760075>&lᴘ<##810E82>&lʀ<##8D1C8E>&lɪ<##98299B>&lᴠ<##A337A7>&lᴀ<##AF45B4>&lᴛ<##BA53C0>&lᴇ <##D16FD9>&lᴘ<##DC7CE6>&lᴜ<##E88AF2>&lʀ<##F398FF>&lᴇ <##DC7CE6>&lʟ<##D16FD9>&lᴏ<##C661CD>&lᴠ<##BA53C0>&lᴇ <##A337A7>&lᴛ<##98299B>&lʀ<##8D1C8E>&lᴀ<##810E82>&lɪ<##760075>&lɴ")
 
     # --- BLOOD MANIPULATION ---- #
-    #createCT("blood_manipulation", "")
+    createCT("blood_manipulation", "<##820000>&lʙ<##900000>&lʟ<##9E0000>&lᴏ<##AC0000>&lᴏ<##BA0000>&lᴅ <##D50000>&lᴍ<##E30000>&lᴀ<##F10000>&lɴ<##FF0000>&lɪ<##EF0000>&lᴘ<##E00000>&lᴜ<##D00000>&lʟ<##C10000>&lᴀ<##B10000>&lᴛ<##A10000>&lɪ<##920000>&lᴏ<##820000>&lɴ")
 
     # --- COPY ---- #
-    #createCT("copy", "")
+    createCT("copy", "<##FFFFFF>&lᴄ<##B9B8B8>&lᴏ<##B9B8B8>&lᴘ<##FFFFFF>&lʏ")
 
     # ---- BOOGIE WOOGIE ---- #
-    #createCT("boogie_woogie", "")
+    createCT("boogie_woogie", "<##36385C>&lʙ<##464975>&lᴏ<##56598D>&lᴏ<##676AA6>&lɢ<##777BBE>&lɪ<##878BD7>&lᴇ <##878BD7>&lᴡ<##777BBE>&lᴏ<##676AA6>&lᴏ<##56598D>&lɢ<##464975>&lɪ<##36385C>&lᴇ")
 
     # ---- TECHNIQUE EXTINGUISHMENT ---- #
-    #createCT("technique_extinguishment", "")
+    createCT("technique_extinguishment", "<##FFE64E>&lᴛ<##FFE85D>&lᴇ<##FFEA6C>&lᴄ<##FFEC7A>&lʜ<##FFEE89>&lɴ<##FFF098>&lɪ<##FFF3A7>&lǫ<##FFF5B5>&lᴜ<##FFF7C4>&lᴇ <##FFFBE2>&lᴇ<##FFFDF0>&lx<##FFFFFF>&lᴛ<##FFFDEF>&lɪ<##FFFADF>&lɴ<##FFF8CF>&lɢ<##FFF6BF>&lᴜ<##FFF4AF>&lɪ<##FFF19E>&lꜱ<##FFEF8E>&lʜ<##FFED7E>&lᴍ<##FFEB6E>&lᴇ<##FFE85E>&lɴ<##FFE64E>&lᴛ")
 
     # --------- MENU --------- #
     set {menu.cursedtechniques} to "<##4F0070>&l- <##720081>&lᴄ<##840089>&lᴜ<##950092>&lʀ<##A7009A>&lꜱ<##B900A2>&lᴇ<##CA00AB>&lᴅ <##ED00BC>&lᴛ<##FF00C4>&lᴇ<##ED00BC>&lᴄ<##DC00B3>&lʜ<##CA00AB>&lɴ<##B900A2>&lɪ<##A7009A>&lǫ<##950092>&lᴜ<##840089>&lᴇ<##720081>&lꜱ <##4F0070>&l-" 

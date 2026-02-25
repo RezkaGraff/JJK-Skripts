@@ -38,8 +38,8 @@ function Purple(p: player):
         while getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size") < 2:
             setPlayerNumTechniqueSetting({_p}, "technique3", "animation.size", getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size") + 0.2)
 
-            show blue dust particle at fibonacciSphere({_blue}, getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size"), getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size") * 1000)
-            show red dust particle at fibonacciSphere({_red}, 0.2, 0.2 * 100)
+            show blue dust at fibonacciSphere({_blue}, getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size"), getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size") * 1000)
+            show red dust at fibonacciSphere({_red}, 0.2, 0.2 * 100)
 
             wait 2 ticks
 
@@ -52,15 +52,15 @@ function Purple(p: player):
             set {_blue} to {_blue} ~ {_rightVector}
             set {_red} to {_red} ~ {_leftVector}
 
-            show blue dust particle at fibonacciSphere({_blue}, getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size"),getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size") * 1000)
-            show red dust particle at fibonacciSphere({_red}, 0.2, 0.2 * 100)
+            show blue dust at fibonacciSphere({_blue}, getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size"),getPlayerNumTechniqueSetting({_p}, "technique3", "animation.size") * 1000)
+            show red dust at fibonacciSphere({_red}, 0.2, 0.2 * 100)
 
             wait 1 tick
 
         # === IMPACT ===
         set {_purple} to {_blue} # now both overlap roughly
 
-        show purple dust particle at fibonacciSphere({_purple}, (2 * (getPlayerNumTechniqueSetting({_p}, "technique3", "output") / 100)), (2 * (getPlayerNumTechniqueSetting({_p}, "technique3", "output") / 100) * 1000))
+        show purple dust at fibonacciSphere({_purple}, (2 * (getPlayerNumTechniqueSetting({_p}, "technique3", "output") / 100)), (2 * (getPlayerNumTechniqueSetting({_p}, "technique3", "output") / 100) * 1000))
         setAnimationStatus({_p}, "technique3", false)
         setPlayerBoolTechniqueSetting({_p}, "technique3", "waiting", true)
         wait 1 tick
@@ -93,7 +93,7 @@ every 1 tick:
                 set {_loc} to (3 * (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100))
                 if {_loc} < 2:
                     set {_loc} to 2
-                show purple dust particle at fibonacciSphere(location {_loc} meter in front of loop-player's head, (2 *  (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100)), (2 *  (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100)) * 1000)
+                show purple dust at fibonacciSphere(location {_loc} meter in front of loop-player's head, (2 *  (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100)), (2 *  (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100)) * 1000)
             
             if isPlayerTechniqueActive(loop-player, "technique3") is true:
                 getPlayerBoolTechniqueSetting(loop-player, "technique3", "move") is true
@@ -101,7 +101,7 @@ every 1 tick:
                 set {_center} to {_center} ~ {%loop-player%.technique3.direction}
                 setPlayerLocTechniqueSetting(loop-player, "technique3", "center", {_center})
 
-                show purple dust particle at fibonacciSphere({_center}, (2 * (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100)), (2 * (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100)) * 1000)
+                show purple dust at fibonacciSphere({_center}, (2 * (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100)), (2 * (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100)) * 1000)
 
                 set {_radius} to (2 * (getPlayerNumTechniqueSetting(loop-player, "technique3", "output") / 100))
                 if {_radius} < 1:

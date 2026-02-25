@@ -1,4 +1,4 @@
 function setLimitlessSettings(p: player):
     setPlayerCT({_p}, "limitless")
-    changePlayersUltimateSize({_p})
+    setPlayerUltSize({_p}, getTechniqueNumSetting(getPlayerCT({_p}), "ultimate", "maxsize"))
     setPlayerNumTechniqueSetting({_p}, "technique3", "output", 100)

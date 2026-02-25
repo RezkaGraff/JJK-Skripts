@@ -6,7 +6,7 @@ function Blue(p: player):
         setPlayerNumTechniqueSetting({_p}, "technique2", "animation.size", 0)
         while getPlayerNumTechniqueSetting({_p}, "technique2", "animation.size") < 2:
             setPlayerNumTechniqueSetting({_p}, "technique2", "animation.size", getPlayerNumTechniqueSetting({_p}, "technique2", "animation.size") + 0.2)
-            show blue dust particle at fibonacciSphere(location 3 meter in front of {_p}'s head, getPlayerNumTechniqueSetting({_p}, "technique2", "animation.size"), getPlayerNumTechniqueSetting({_p}, "technique2", "animation.size") * 100)
+            show blue dust at fibonacciSphere(location 3 meter in front of {_p}'s head, getPlayerNumTechniqueSetting({_p}, "technique2", "animation.size"), getPlayerNumTechniqueSetting({_p}, "technique2", "animation.size") * 100)
             if getPlayerNumTechniqueSetting({_p}, "technique2", "animation.size") = 2:
                 setPlayerBoolTechniqueSetting({_p}, "technique2", "animation", true)
                 setPlayerBoolTechniqueSetting({_p}, "technique2", "waiting", true)
@@ -31,14 +31,14 @@ every 1 tick:
         if getPlayerBoolTechniqueSetting(loop-player, "technique2", "waiting") is true:
             getPlayerBoolTechniqueSetting(loop-player, "technique2", "move") is false
             getPlayerBoolTechniqueSetting(loop-player, "technique2", "animation") is true
-            show blue dust particle at fibonacciSphere(location 3 meter in front of loop-player's head, 2, 2 * 1000)
+            show blue dust at fibonacciSphere(location 3 meter in front of loop-player's head, 2, 2 * 1000)
 
         if isPlayerTechniqueActive(loop-player, "technique2") is true:
             getPlayerBoolTechniqueSetting(loop-player, "technique2", "move") is true
                     
             set {_center} to location 5 meters in front of loop-player's head
 
-            show blue dust particle at fibonacciSphere({_center}, 2, 2 * 1000)
+            show blue dust at fibonacciSphere({_center}, 2, 2 * 1000)
 
             loop all entities in radius 10 around {_center}:
                 loop-entity-2 is not loop-player

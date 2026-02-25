@@ -4,10 +4,10 @@ command /rct:
             if health of player < max health of player:
                 set {%player%.rct.active} to true
             else:
-                send "&aYou have max health you can't use %{reversedcursetechnique.displayname}%"
+                send "&aYou have max health you can't use %{rct.displayname}%"
         else:
             delete {%player%.rct.active}
-            send "%{reversedcursetechnique.displayname}% &coff"
+            send "%{rct.displayname}% &coff"
 
 command /rctplayer:
     trigger:
@@ -22,7 +22,7 @@ command /rctplayer:
 on damage:
     if {%attacker%.chooseToUseRCTon} is true:
         set {%attacker%.rct.activeOn} to victim
-        send "%{reversedcursetechnique.displayname}% &aset to %victim%" to attacker
+        send "%{rct.displayname}% &aset to %victim%" to attacker
         delete {%attacker%.chooseToUseRCTon}
         cancel event
         

@@ -10,9 +10,16 @@ on damage:
                         cancel event
                         Adapt(attacker, "%getTechnique(getPlayerCT(victim), "technique4")%")
 
-            else if {damaged.by.WCS.%victim%} is not set:
+            else if getPlayerBoolTechniqueSetting(victim, "technique4", "damagedByWCS") is false:
                 cancel event
 
+            #cancel event
+
+every 8 ticks:
+    loop all players:
+        isPlayerCT(loop-player, "limitless") is true
+        isPlayerTechniqueActive(loop-player, "technique4") is true
+        show effect at circle(loop-player, 0.5, 20, 0, 0)
             
 
 

@@ -21,18 +21,24 @@ function getCE(p: player) :: number:
 
 # ------------- RESETS ------------- #
 function ResetCooldown(p: player):
-    delete {%{_p}%.ultimate.cooldown}
-    delete {%{_p}%.technique1.cooldown}
-    delete {%{_p}%.technique2.cooldown}
-    delete {%{_p}%.technique3.cooldown}
-    delete {%{_p}%.technique4.cooldown}
-    delete {%{_p}%.technique5.cooldown}
+    deletePlayerTechniqueSetting({_p}, "ultimate", "cooldown")
+    deletePlayerTechniqueSetting({_p}, "technique1", "cooldown")
+    deletePlayerTechniqueSetting({_p}, "technique2", "cooldown")
+    deletePlayerTechniqueSetting({_p}, "technique3", "cooldown")
+    deletePlayerTechniqueSetting({_p}, "technique4", "cooldown")
+    deletePlayerTechniqueSetting({_p}, "technique5", "cooldown")
+    deletePlayerTechniqueSetting({_p}, "technique6", "cooldown")
 
 function ResetEverything():
     loop all players:
         ResetCooldown(loop-player)
-        delete {%loop-player%.inAnimation}
-        delete {%loop-player%.ultimate.animation.playing}
+        setAnimationStatus(loop-player, "ultimate", false)
+        setAnimationStatus(loop-player, "technique1", false)
+        setAnimationStatus(loop-player, "technique2", false)
+        setAnimationStatus(loop-player, "technique3", false)
+        setAnimationStatus(loop-player, "technique4", false)
+        setAnimationStatus(loop-player, "technique5", false)
+        setAnimationStatus(loop-player, "technique6", false)
         delete {%loop-player%.rct.active}
         create bossbar titled "<##007C89>&lᴜ<##009DA4>&lʟ<##00BEBF>&lᴛ<##00DEDA>&lɪ<##00FFF5>&lᴍ<##00D8D5>&lᴀ<##00B1B4>&lᴛ<##008994>&lᴇ" and id "ultimateCharged.%loop-player%" for loop-player with progress 0
         edit bossbar "ultimateCharged.%loop-player%" color to blue
@@ -90,6 +96,9 @@ function addUlt2CT(ct: text, name: text, displayName: text, type: text):
     addTechniqueTextSetting({_ct}, "ultimate", "type", {_type}) 
     set {cursedtechniques.%{_ct}%.ultimate.handsign.item} to command block named getTechniqueTextSetting({_ct}, "ultimate", "displayname")
     set item model of {cursedtechniques.%{_ct}%.ultimate.handsign.item} to "jjk:%{_ct}%_handsign"
+
+function getUltHandSignItem(ct: text) :: item:
+    return {cursedtechniques.%{_ct}%.ultimate.handsign.item}
 # ---- SETTINGS ---- #
 # ADD SETTINGS #
 function addTechniqueNumSetting(ct: text, technique: text, setting: text, defaultValue: number):
@@ -108,27 +117,42 @@ function getTechniqueNumSetting(ct: text, technique: text, setting: text) :: num
 function getTechniqueTextSetting(ct: text, technique: text, setting: text) :: text:
     return {cursedtechniques.%{_ct}%.%{_technique}%.%{_setting}%}
 
-function getTechniqueBoolSetting(ct: text, technique: text,setting: text) :: boolean:
+function getTechniqueBoolSetting(ct: text, technique: text, setting: text) :: boolean:
     return {cursedtechniques.%{_ct}%.%{_technique}%.%{_setting}%}
+
+function doesExistTechniqueSetting(ct: text, technique: text, setting: text) :: boolean:
+    if {cursedtechniques.%{_ct}%.%{_technique}%.%{_setting}%} is set:
+        return true
+    else:
+        return false
 
 # ------ ITEMS ------ #
 # ---- CREATING AN ITEM FOR CT ---- #
 function createCTitem(ct: text):
     set {cursedtechniques.%{_ct}%.item} to command block named {cursedtechniques.%{_ct}%.displayname}
     set item model of {cursedtechniques.%{_ct}%.item} to "jjk:%{_ct}%" 
+    set {cursedtechniques.%{_ct}%.item.selected} to command block named {cursedtechniques.%{_ct}%.displayname}
+    set item model of {cursedtechniques.%{_ct}%.item.selected} to "jjk:selected_%{_ct}%" 
     set {cursedtechniques.%{_ct}%.item.amountOfLores} to 0
     add {cursedtechniques.%{_ct}%.item} to {cursedtechniques.items::*}
 
 function addCTitemLore(ct: text, lore: text):
     set {cursedtechniques.%{_ct}%.item.amountOfLores} to {cursedtechniques.%{_ct}%.item.amountOfLores} + 1
     set line {cursedtechniques.%{_ct}%.item.amountOfLores} of {cursedtechniques.%{_ct}%.item}'s lore to "&8| %{_lore}%"
+    set line {cursedtechniques.%{_ct}%.item.amountOfLores} of {cursedtechniques.%{_ct}%.item.selected}'s lore to "&8| %{_lore}%"
     #DebugMsg("Creating a lore %{cursedtechniques.%{_ct}%.item.amountOfLores}% %{_lore}% for %{_ct}% item")
 
 function addCTitemLoreSpacer(ct: text):
     set {cursedtechniques.%{_ct}%.item.amountOfLores} to {cursedtechniques.%{_ct}%.item.amountOfLores} + 1
     set line {cursedtechniques.%{_ct}%.item.amountOfLores} of {cursedtechniques.%{_ct}%.item}'s lore to "&8| "
+    set line {cursedtechniques.%{_ct}%.item.amountOfLores} of {cursedtechniques.%{_ct}%.item.selected}'s lore to "&8| "
     #DebugMsg("Creating a spacer for %{_ct}% &8| item")
 
+function getCTitem(ct: text, selected: boolean = false) :: item:
+    if {_selected} is true:
+        return {cursedtechniques.%{_ct}%.item.selected}
+    else:
+        return {cursedtechniques.%{_ct}%.item}
 # ------------- PLAYER ------------- #
 # ------ CURSED TECHNIQUE ------ #
 function setPlayerCT(p: player, ct: text):
@@ -151,11 +175,12 @@ function setPlayerTechniqueActive(p: player, technique: text, status: boolean):
     if {_status} is true:
         set {%{_p}%.%{_technique}%.active} to {_status}
     else:
-        delete {%{_p}%.%{_technique}%.active}
+        deletePlayerTechniqueSetting({_p}, {_technique}, "active")
         setPlayerNumTechniqueSetting({_p}, {_technique}, "cooldown", getTechniqueNumSetting(getPlayerCT({_p}), {_technique}, "cooldown"))
+        DebugMsg("%getTechniqueNumSetting(getPlayerCT({_p}), {_technique}, "cooldown")%")
         if {_technique} is "ultimate":
-            if getTechniqueTextSetting(getPlayerCT({_p}), "ultimate", "type") is {ultimate.type.domainexpansion}:
-                delete {%{_p}%.ultimate.startingpoint}
+            if getTechniqueTextSetting(getPlayerCT({_p}), "ultimate", "type") is {ult.type.domainexpansion}:
+                deletePlayerTechniqueSetting({_p}, "ultimate", "center")
                 loop all entities:
                     if {%{_p}%.ultimate.entitiesInside::*} contains loop-entity:
                         remove blindness from loop-entity
@@ -179,22 +204,25 @@ function isPlayerTechniqueOnCooldown(p: player, technique: text) :: boolean:
         return false
 
 function setPlayerNumTechniqueSetting(p: player, technique: text, setting: text, value: number):
+    deletePlayerTechniqueSetting({_p}, {_technique}, {_setting})
     set {%{_p}%.%{_technique}%.%{_setting}%} to {_value}
+    DebugMsg("%{%{_p}%.%{_technique}%.%{_setting}%}% set to %{_value}%")
 
 function setPlayerBoolTechniqueSetting(p: player, technique: text, setting: text, value: boolean):
+    deletePlayerTechniqueSetting({_p}, {_technique}, {_setting})
     set {%{_p}%.%{_technique}%.%{_setting}%} to {_value}
+    DebugMsg("%{%{_p}%.%{_technique}%.%{_setting}%}% set to %{_value}%")
 
 function setPlayerLocTechniqueSetting(p: player, technique: text, setting: text, value: location):
+    deletePlayerTechniqueSetting({_p}, {_technique}, {_setting})
     set {%{_p}%.%{_technique}%.%{_setting}%} to {_value}
-
-function deletePlayerTechniqueSetting(p: player, technique: text, setting: text):
-    delete {%{_p}%.%{_technique}%.%{_setting}%}
+    DebugMsg("%{%{_p}%.%{_technique}%.%{_setting}%}% set to %{_value}%")
 
 function getPlayerNumTechniqueSetting(p: player, technique: text, setting: text) :: number:
     return {%{_p}%.%{_technique}%.%{_setting}%}
 
 function getPlayerBoolTechniqueSetting(p: player, technique: text, setting: text) :: boolean:
-    if {%{_p}%.%{_technique}%.%{_setting}%} is set:
+    if {%{_p}%.%{_technique}%.%{_setting}%} is true:
         return true
         DebugMsg("true")
     else:
@@ -204,6 +232,9 @@ function getPlayerBoolTechniqueSetting(p: player, technique: text, setting: text
 function getPlayerLocTechniqueSetting(p: player, technique: text, setting: text) :: location:
     if {%{_p}%.%{_technique}%.%{_setting}%} is set:
         return {%{_p}%.%{_technique}%.%{_setting}%}
+
+function deletePlayerTechniqueSetting(p: player, technique: text, setting: text):
+    delete {%{_p}%.%{_technique}%.%{_setting}%}
         
 # ------ ULTIMATE ------ #
 function getPlayerUltCharged(p: player) :: boolean:
@@ -211,6 +242,59 @@ function getPlayerUltCharged(p: player) :: boolean:
         return true
     else:
         return false
+
+function setPlayerUltSize(p: player, size: number):
+    if doesExistTechniqueSetting(getPlayerCT({_p}), "ultimate", "maxsize") is true:
+        if {_size} > getTechniqueNumSetting(getPlayerCT({_p}), "ultimate", "maxsize"):
+            setPlayerNumTechniqueSetting({_p}, "ultimate", "size", getTechniqueNumSetting(getPlayerCT({_p}), "ultimate", "maxsize"))
+        else:
+            setPlayerNumTechniqueSetting({_p}, "ultimate", "size", {_size})
+    else:
+        deletePlayerTechniqueSetting({_p}, "ultimate", "size")
+
+function addUltCharge(p: player, num: number):
+    if {%{_p}%.ult.charged} + {_num} > {ult.hitsCharged.required}:
+        set {%{_p}%.ult.charged} to {ult.hitsCharged.required}
+    else:
+        set {%{_p}%.ult.charged} to {%{_p}%.ult.charged} + {_num}
+    DebugMsg("%{%{_p}%.ult.charged} + {_num}%")
+    DebugMsg("%{_p}%")
+
+    wait 1 tick
+    if {%{_p}%.ult.charged} = {ult.hitsCharged.required}:
+        send title "" to {_p}
+        send subtitle "<##003B53>&lᴜ<##00576A>&lʟ<##007381>&lᴛ<##008F98>&lɪ<##00ABB0>&lᴍ<##00C7C7>&lᴀ<##00E3DE>&lᴛ<##00FFF5>&lᴇ <##00BEBF>&lʀ<##009DA4>&lᴇ<##007C89>&lᴀ<##005C6E>&lᴅ<##003B53>&lʏ" to {_p}
+
+    set bossbar "ultimateCharged.%{_p}%" value to ({%{_p}%.ult.charged} * (100 / {ult.hitsCharged.required}))
+
+function removeUltCharge(p: player, num: number):
+    if {%{_p}%.ult.charged} - {_num} < 0:
+        set {%{_p}%.ult.charged} to 0
+    else:
+        set {%{_p}%.ult.charged} to {%{_p}%.ult.charged} - {_num}
+    DebugMsg("%{%{_p}%.ult.charged} - {_num}%")
+    DebugMsg("%{_p}%")
+
+    wait 1 tick
+    set bossbar "ultimateCharged.%{_p}%" value to ({%{_p}%.ult.charged} * (100 / {ult.hitsCharged.required}))
+
+function setUltCharge(p: player, num: number, bossbar: boolean = true):
+    if {_num} > {ult.hitsCharged.required}:
+        set {%{_p}%.ult.charged} to {ult.hitsCharged.required}
+    else if {_num} < 0:
+        set {%{_p}%.ult.charged} to 0
+    else:
+        set {%{_p}%.ult.charged} to {_num}
+    DebugMsg("%{_num}%")
+    DebugMsg("%{_p}%")
+    
+    wait 1 tick
+    if {_bossbar} is true:
+        if {%{_p}%.ult.charged} = {ult.hitsCharged.required}:
+            send title "" to {_p}
+            send subtitle "<##003B53>&lᴜ<##00576A>&lʟ<##007381>&lᴛ<##008F98>&lɪ<##00ABB0>&lᴍ<##00C7C7>&lᴀ<##00E3DE>&lᴛ<##00FFF5>&lᴇ <##00BEBF>&lʀ<##009DA4>&lᴇ<##007C89>&lᴀ<##005C6E>&lᴅ<##003B53>&lʏ" to {_p}
+
+    set bossbar "ultimateCharged.%{_p}%" value to ({%{_p}%.ult.charged} * (100 / {ult.hitsCharged.required}))
 
 # ------ ANIMATION ------ #
 function setAnimationStatus(p: player, technique: text, status: boolean):
@@ -241,7 +325,7 @@ on player move:
     if getAnimationStatus(player, "ultimate") is true:
         cancel event
 
-on player rotate:
+on player rotate: 
     if getAnimationStatus(player, "technique1") is true:
         cancel event
     if getAnimationStatus(player, "technique2") is true:
@@ -257,47 +341,3 @@ on player rotate:
     if getAnimationStatus(player, "ultimate") is true:
         cancel event
 
-
-# ------ ULTIMATE CHARGING ------ #
-function addUltCharge(p: player, num: number):
-    if {%{_p}%.ult.charged} + {_num} > {ult.hitsCharged.required}:
-        set {%{_p}%.ult.charged} to {ult.hitsCharged.required}
-    else:
-        set {%{_p}%.ult.charged} to {%{_p}%.ult.charged} + {_num}
-    DebugMsg("%{%{_p}%.ult.charged} + {_num}%")
-    DebugMsg("%{_p}%")
-
-    wait 1 tick
-    if {%{_p}%.ult.charged} = {ult.hitsCharged.required}:
-        send title "" to {_p}
-        send subtitle "<##003B53>&lᴜ<##00576A>&lʟ<##007381>&lᴛ<##008F98>&lɪ<##00ABB0>&lᴍ<##00C7C7>&lᴀ<##00E3DE>&lᴛ<##00FFF5>&lᴇ <##00BEBF>&lʀ<##009DA4>&lᴇ<##007C89>&lᴀ<##005C6E>&lᴅ<##003B53>&lʏ" to {_p}
-
-    set bossbar "ultimateCharged.%{_p}%" value to ({%{_p}%.ult.charged} * (100 / {ult.hitsCharged.required}))
-
-function removeUltCharge(p: player, num: number):
-    if {%{_p}%.ult.charged} - {_num} < 0:
-        set {%{_p}%.ult.charged} to 0
-    else:
-        set {%{_p}%.ult.charged} to {%{_p}%.ult.charged} - {_num}
-    DebugMsg("%{%{_p}%.ult.charged} - {_num}%")
-    DebugMsg("%{_p}%")
-
-    wait 1 tick
-    set bossbar "ultimateCharged.%{_p}%" value to ({%{_p}%.ult.charged} * (100 / {ult.hitsCharged.required}))
-
-function setUltCharge(p: player, num: number):
-    if {_num} > {ult.hitsCharged.required}:
-        set {%{_p}%.ult.charged} to {ult.hitsCharged.required}
-    else if {_num} < 0:
-        set {%{_p}%.ult.charged} to 0
-    else:
-        set {%{_p}%.ult.charged} to {_num}
-    DebugMsg("%{_num}%")
-    DebugMsg("%{_p}%")
-    
-    wait 1 tick
-    if {%{_p}%.ult.charged} = {ult.hitsCharged.required}:
-        send title "" to {_p}
-        send subtitle "<##003B53>&lᴜ<##00576A>&lʟ<##007381>&lᴛ<##008F98>&lɪ<##00ABB0>&lᴍ<##00C7C7>&lᴀ<##00E3DE>&lᴛ<##00FFF5>&lᴇ <##00BEBF>&lʀ<##009DA4>&lᴇ<##007C89>&lᴀ<##005C6E>&lᴅ<##003B53>&lʏ" to {_p}
-
-    set bossbar "ultimateCharged.%{_p}%" value to ({%{_p}%.ult.charged} * (100 / {ult.hitsCharged.required}))

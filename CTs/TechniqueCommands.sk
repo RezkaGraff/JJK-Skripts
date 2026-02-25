@@ -65,7 +65,7 @@ command /technique3:
                 getPlayerBoolTechniqueSetting(player, "technique6", "waiting") is false
                 if isPlayerTechniqueActive(player, "technique3") is false:
                     if isPlayerCT(player, "shrine") is true:
-                        DivineFurnace(player)
+                        DivineFlames(player)
                     if isPlayerCT(player, "limitless") is true:
                         Purple(player)
 
@@ -103,3 +103,55 @@ command /technique4:
             
         else: 
             send "&cYou are on a cooldown for this technique (%getPlayerNumTechniqueSetting(player, "technique4", "cooldown")%s)" to player
+
+command /technique5:
+    trigger:
+        getCTsNumSetting(getPlayerCT(player), "numberoftechniques" ) >= 5
+        if isPlayerTechniqueOnCooldown(player, "technique5") is false:
+            if getPlayerBoolTechniqueSetting(player, "technique5", "waiting") is true:
+                deletePlayerTechniqueSetting(player, "technique5", "waiting")
+
+            else if getPlayerBoolTechniqueSetting(player, "technique5", "waiting") is false:
+                getPlayerBoolTechniqueSetting(player, "technique1", "waiting") is false
+                getPlayerBoolTechniqueSetting(player, "technique2", "waiting") is false
+                getPlayerBoolTechniqueSetting(player, "technique3", "waiting") is false
+                getPlayerBoolTechniqueSetting(player, "technique4", "waiting") is false
+                getPlayerBoolTechniqueSetting(player, "technique6", "waiting") is false
+                if isPlayerTechniqueActive(player, "technique5") is false:
+                    if isPlayerCT(player, "ten_shadows") is true:
+
+                    send title "" to player
+                    send subtitle getTechniqueTextSetting(getPlayerCT(player), "technique5", "displayname") to player
+                else:
+                    setPlayerTechniqueActive(player, "technique5", false)
+
+            
+        else: 
+            send "&cYou are on a cooldown for this technique (%getPlayerNumTechniqueSetting(player, "technique5", "cooldown")%s)" to player
+
+command /technique6:
+    trigger:
+        getCTsNumSetting(getPlayerCT(player), "numberoftechniques" ) >= 6
+        if isPlayerTechniqueOnCooldown(player, "technique6") is false:
+            if getPlayerBoolTechniqueSetting(player, "technique6", "waiting") is true:
+                deletePlayerTechniqueSetting(player, "technique6", "waiting")
+
+            else if getPlayerBoolTechniqueSetting(player, "technique6", "waiting") is false:
+                getPlayerBoolTechniqueSetting(player, "technique1", "waiting") is false
+                getPlayerBoolTechniqueSetting(player, "technique2", "waiting") is false
+                getPlayerBoolTechniqueSetting(player, "technique3", "waiting") is false
+                getPlayerBoolTechniqueSetting(player, "technique4", "waiting") is false
+                getPlayerBoolTechniqueSetting(player, "technique5", "waiting") is false
+                if isPlayerTechniqueActive(player, "technique6") is false:
+                    if isPlayerCT(player, "ten_shadows") is true:
+                        ShadowInventory(player)
+
+                    send title "" to player
+                    send subtitle getTechniqueTextSetting(getPlayerCT(player), "technique6", "displayname") to player
+                else:
+                    setPlayerTechniqueActive(player, "technique6", false)
+
+            
+        else: 
+            send "&cYou are on a cooldown for this technique (%getPlayerNumTechniqueSetting(player, "technique6", "cooldown")%s)" to player
+

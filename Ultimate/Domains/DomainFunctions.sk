@@ -1,0 +1,78 @@
+# --------- DOMAIN FUNCTIONS --------- #
+function DomainAnimation(p: player, size: number):
+    if isPlayerCT({_p}, "shrine") is true:
+        show red dust at fibonacciSphere(getPlayerLocTechniqueSetting({_p}, "ultimate", "center"), {_size}, {_size} * 100)
+        DebugMsg("drawing sphere for animation malevolent shrine")
+
+    if isPlayerCT({_p}, "limitless") is true:
+        show black dust at fibonacciSphere(getPlayerLocTechniqueSetting({_p}, "ultimate", "center"), {_size}, {_size} * 100)
+
+function CloseDomain(p: player):
+    doesExistTechniqueSetting(getPlayerCT({_p}), "ultimate", "closed") is true
+    loop all entities in radius (getPlayerNumTechniqueSetting({_p}, "ultimate", "size") + 1) around getPlayerLocTechniqueSetting({_p}, "ultimate", "center"):
+        set {_distance} to distance between loop-value and getPlayerLocTechniqueSetting({_p}, "ultimate", "center")
+
+        set {_vector} to vector from getPlayerLocTechniqueSetting({_p}, "ultimate", "center") to location of loop-value
+        set {_vector} to normalize {_vector}
+
+        if {_distance} >= getPlayerNumTechniqueSetting({_p}, "ultimate", "size"):
+            if {%{_p}%.ultimate.entitiesInside::*} contains loop-value:
+                set {_vector} to {_vector} * -1
+                push loop-value upwards with speed 0.2
+                push loop-value {_vector} with speed 0.5
+
+        # If entity is INSIDE trying to go OUTSIDE
+            if {_distance} <= getPlayerNumTechniqueSetting({_p}, "ultimate", "size"):
+                if {%{_p}%.ultimate.entitiesInside::*} does not contain loop-value:
+                    push loop-value upwards with speed 0.2
+                    push loop-value {_vector} with speed 0.5
+
+
+# ------ SPECIFIC DOMAINS ------ #
+# ---- SHRINE ---- #
+function ShrineDomain(p: player):
+    isPlayerCT({_p}, "shrine") is true
+
+    loop all entities in radius getPlayerNumTechniqueSetting({_p}, "ultimate", "size") around getPlayerLocTechniqueSetting({_p}, "ultimate", "center"):
+        loop-value is not {_p}
+        loop-entity is not dropped item
+        damage loop-value by round(1 * ((getTechniqueNumSetting(getPlayerCT({_p}), "ultimate", "maxsize") / getPlayerNumTechniqueSetting({_p}, "ultimate", "size")) * 0.7))
+        show crit at loop-value
+                            
+    # Also draw ambient slicing effect (small random lines)
+    loop random integer between 1 and getPlayerNumTechniqueSetting({_p}, "ultimate", "size") * 3 times:
+        set {_randAngle1} to random integer between 0 and 360
+        set {_randAngle2} to random integer between 0 and 360
+        set {_randY} to random number between (getPlayerNumTechniqueSetting({_p}, "ultimate", "size") * (-1)) and getPlayerNumTechniqueSetting({_p}, "ultimate", "size")
+                                
+        # Calculate points but ensure they stay within the barrier
+        set {_ambient1} to getPlayerLocTechniqueSetting({_p}, "ultimate", "center") ~ vector(getPlayerNumTechniqueSetting({_p}, "ultimate", "size") * random number between 0.1 and 1 * cos({_randAngle1}), {_randY}, ((-1) * getPlayerNumTechniqueSetting({_p}, "ultimate", "size")) * random number between 0.1 and 1 * sin({_randAngle1}))
+        set {_ambient2} to getPlayerLocTechniqueSetting({_p}, "ultimate", "center") ~ vector(((-1) * getPlayerNumTechniqueSetting({_p}, "ultimate", "size")) * random number between 0.1 and 1 * cos({_randAngle2}), {_randY}, getPlayerNumTechniqueSetting({_p}, "ultimate", "size") * random number between 0.1 and 1 * sin({_randAngle2}))
+                                
+        # Clamp points to stay within the barrier radius
+        set {_dist1} to distance between getPlayerLocTechniqueSetting({_p}, "ultimate", "center") and {_ambient1}
+        if {_dist1} > getPlayerNumTechniqueSetting({_p}, "ultimate", "size"):
+            set {_direction1} to vector from getPlayerLocTechniqueSetting({_p}, "ultimate", "center") to {_ambient1}
+            set {_ambient1} to getPlayerLocTechniqueSetting({_p}, "ultimate", "center") ~ (getPlayerNumTechniqueSetting({_p}, "ultimate", "size") * ({_direction1} / {_dist1}))
+                                
+        set {_dist2} to distance between getPlayerLocTechniqueSetting({_p}, "ultimate", "center") and {_ambient2}
+        if {_dist2} > getPlayerNumTechniqueSetting({_p}, "ultimate", "size"):
+            set {_direction2} to vector from getPlayerLocTechniqueSetting({_p}, "ultimate", "center") to {_ambient2}
+            set {_ambient2} to getPlayerLocTechniqueSetting({_p}, "ultimate", "center") ~ (getPlayerNumTechniqueSetting({_p}, "ultimate", "size") * ({_direction2} / {_dist2}))
+                                
+                                    
+        show red dust at line({_ambient1}, {_ambient2})
+
+# ---- LIMITLESS ---- #
+function LimitlessDomain(p: player):
+    isPlayerCT({_p}, "limitless") is true
+    loop all entities in radius getPlayerNumTechniqueSetting({_p}, "ultimate", "size") around getPlayerLocTechniqueSetting({_p}, "ultimate", "center"):
+        if {%{_p}%.ultimate.entitiesInside::*} contains loop-entity:
+            loop-entity is not {_p}
+            loop-entity is not dropped item
+            apply blindness to loop-entity
+            apply slowness 4 to loop-entity
+            send action bar "&k&likjgfwnbakjdcbnwqajkdwa" to loop-entity
+            send title "&k&likjgfwnbakjdcbnwqajkdwa" to loop-entity
+            send subtitle "&k&likjgfwnbakjdcbnwqajkdwa" to loop-entity
+

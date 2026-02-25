@@ -1,4 +1,4 @@
-function DivineFurnaceArrowAnimation(start: location):
+function DivineFlamesArrowAnimation(start: location):
     set {_range} to 0
     set {_range2} to 0
     set {_range3} to 0
@@ -8,18 +8,19 @@ function DivineFurnaceArrowAnimation(start: location):
         set {_range3} to {_range3} + 0.1
         wait 3 tick
 
-        show red dust particle at arrow({_start}, {_range3}, {_range2}, {_range})
-        show flame particle at arrow({_start}, {_range3}, {_range2}, {_range})
-        show yellow dust particle at arrow({_start}, {_range3}, {_range2}, {_range})
-        show orange dust particle at arrow({_start}, {_range3}, {_range2}, {_range})
+        show red dust at arrow({_start}, {_range3}, {_range2}, {_range})
+        show flame at arrow({_start}, {_range3}, {_range2}, {_range})
+        show yellow dust at arrow({_start}, {_range3}, {_range2}, {_range})
+        show orange dust at arrow({_start}, {_range3}, {_range2}, {_range})
 
-function DivineFurnaceArrow(start: location):
-    show red dust particle at arrow({_start}, 0.4, 0.9, 2)
-    show flame particle at arrow({_start}, 0.4, 0.9, 2)
-    show yellow dust particle at arrow({_start}, 0.4, 0.9, 2)
-    show orange dust particle at arrow({_start}, 0.4, 0.9, 2)
+function DivineFlamesArrow(start: location):
+    show red dust at arrow({_start}, 0.4, 0.9, 2)
+    show flame at arrow({_start}, 0.4, 0.9, 2)
+    show yellow dust at arrow({_start}, 0.4, 0.9, 2)
+    show orange dust at arrow({_start}, 0.4, 0.9, 2)
 
-function DivineFurnace(p: player):
+function DivineFlames(p: player):
+    send getPlayerBoolTechniqueSetting({_p}, "technique3", "useOnlyinUlt") to {_p}
     if getPlayerBoolTechniqueSetting({_p}, "technique3", "useOnlyinUlt") is true:
         isPlayerTechniqueActive({_p}, "ultimate") is true
         getPlayerBoolTechniqueSetting({_p}, "technique3", "waiting") is false
@@ -32,27 +33,25 @@ function DivineFurnace(p: player):
             send title "" to {_p}
             send subtitle getTechniqueTextSetting(getPlayerCT({_p}), "technique3", "displayname") to {_p}
 
-            DivineFurnaceArrowAnimation(location 1 meter infront of {_p}'s head)
+            DivineFlamesArrowAnimation(location 1 meter infront of {_p}'s head)
             wait 12 ticks
             setAnimationStatus({_p}, "technique3", false)
     else:
         getPlayerBoolTechniqueSetting({_p}, "technique3", "waiting") is false
-        set {_dist} to distance between {_p} and getPlayerLocTechniqueSetting({_p}, "ultimate", "startingpoint")
-        if {_dist} <= getPlayerNumTechniqueSetting({_p}, "ultimate", "size"):
-            setAnimationStatus({_p}, "technique3", true)
+        setAnimationStatus({_p}, "technique3", true)
                             
-            deletePlayerTechniqueSetting({_p}, "technique3", "move")
-            setPlayerBoolTechniqueSetting({_p}, "technique3", "waiting", true)
-            send title "" to {_p}
-            send subtitle getTechniqueTextSetting(getPlayerCT({_p}), "technique3", "displayname") to {_p}
+        deletePlayerTechniqueSetting({_p}, "technique3", "move")
+        setPlayerBoolTechniqueSetting({_p}, "technique3", "waiting", true)
+        send title "" to {_p}
+        send subtitle getTechniqueTextSetting(getPlayerCT({_p}), "technique3", "displayname") to {_p}
 
-            DivineFurnaceArrowAnimation(location 1 meter infront of {_p}'s head)
-            wait 12 ticks
-            setAnimationStatus({_p}, "technique3", false)
+        DivineFlamesArrowAnimation(location 1 meter infront of {_p}'s head)
+        wait 12 ticks
+        setAnimationStatus({_p}, "technique3", false)
 
 on left click:
     if isPlayerCT(player, "shrine") is true:
-        if getPlayerBoolTechniqueSetting(player, "technique3", "waiting") is false:
+        if getPlayerBoolTechniqueSetting(player, "technique3", "waiting") is true:
             getPlayerBoolTechniqueSetting(player, "technique3", "move") is false
             getAnimationStatus(player, "technique3") is false
             getCE(player) >= getTechniqueNumSetting(getPlayerCT(player), "technique3", "ceCost")
@@ -75,11 +74,11 @@ every 1 tick:
                 if getPlayerBoolTechniqueSetting(loop-player, "technique3", "useOnlyinUlt") is true:
                     set {_dist} to distance between loop-player and {%loop-player%.ultimate.startingpoint}
                     if {_dist} <= {%loop-player%.ultimate.size}:
-                        DivineFurnaceArrow(location 1 meter infront of loop-player's head)
+                        DivineFlamesArrow(location 1 meter infront of loop-player's head)
                     else:
                         deletePlayerTechniqueSetting(loop-player, "technique3", "waiting")
                 else:
-                    DivineFurnaceArrow(location 1 meter infront of loop-player's head)                     
+                    DivineFlamesArrow(location 1 meter infront of loop-player's head)                     
                         
             if isPlayerTechniqueActive(loop-player, "technique3") is true:
                 getPlayerBoolTechniqueSetting(loop-player, "technique3", "move") is true
@@ -87,22 +86,24 @@ every 1 tick:
                 set {_center} to getPlayerLocTechniqueSetting(loop-player, "technique3", "center")
                 set {_center} to {_center} ~ {%loop-player%.technique3.direction}
                 setPlayerLocTechniqueSetting(loop-player, "technique3", "center", {_center})
+                set {_tip} to location 2 meters infront {_center}
 
-                DivineFurnaceArrow({_center})
+                DivineFlamesArrow({_center})
 
-                loop all entities in radius 0.5 around {_center}:
-                    loop-entity-2 is not loop-player
+                loop all entities in radius 1 around {_tip}:
+                    loop-value-2 is not loop-value-1
                     loop-value-2 is not a dropped item
                     if getPlayerBoolTechniqueSetting(loop-player, "technique3", "useOnlyinUlt") is true:
                         create an explosion of force 10 at the loop-entity-2
                     else:
                         create an explosion of force 5 at the loop-entity-2
+                    send loop-entity-2 to loop-player
                     deletePlayerTechniqueSetting(loop-player, "technique3", "move")
                     deletePlayerTechniqueSetting(loop-player, "technique3", "center")
                     delete {%loop-player%.technique3.direction}
                     setPlayerTechniqueActive(loop-player, "technique3", false)
 
-                loop all blocks in radius 0.5 around {_center}:
+                loop all blocks in radius 0.2 around {_tip}:
                     if getPlayerBoolTechniqueSetting(loop-player, "technique3", "useOnlyinUlt") is true:
                         create an explosion of force 10 at the loop-block
                     else:

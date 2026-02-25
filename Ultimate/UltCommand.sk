@@ -1,0 +1,144 @@
+
+# ---------- COMMAND ---------- # 
+command /ultimate:
+    trigger:
+        #{%player%.cursedtechnique} is set
+        #send isPlayerTechniqueActive(player, "ultimate") to player
+        #send isPlayerTechniqueOnCooldown(player, "ultimate") to player
+        #send getAnimationStatus(player, "ultimate") to player
+        #send getPlayerUltCharged(player) to player
+        #send getTechniqueNumSetting(getPlayerCT(player), "ultimate", "ceCost") to player
+        if isPlayerTechniqueActive(player, "ultimate") is false:
+            isPlayerTechniqueOnCooldown(player, "ultimate") is false 
+            getAnimationStatus(player, "ultimate") is false
+            getPlayerUltCharged(player) is true
+            getCE(player) >= getTechniqueNumSetting(getPlayerCT(player), "ultimate", "ceCost")
+            setUltCharge(player, 0, false)
+            # -- HAND SIGNS --#
+            if isPlayerCT(player, "limitless") is true:
+                if player is left handed:
+                    set {original.item.%player%} to player's off hand
+                    set player's off hand to getUltHandSignItem(getPlayerCT(player))
+                else:
+                    set {original.item.%player%} to player's tool
+                    set player's tool to getUltHandSignItem(getPlayerCT(player))
+            else:
+                set {original.item.%player%} to player's tool
+                set player's tool to getUltHandSignItem(getPlayerCT(player))
+
+            loop all players in radius getPlayerNumTechniqueSetting(player, "ultimate", "size") around player's location:
+                setAnimationStatus(loop-player, "ultimate", true)
+                apply blindness to loop-player for 5 seconds
+
+                if getTechniqueTextSetting(getPlayerCT(player), "ultimate", "type") = {ult.type.domainexpansion}:  
+                    send title "&l&k-- &r&lᴅᴏᴍᴀɪɴ &l&k--" to loop-player
+                    wait 1 second
+                    send subtitle "&l&k-- &r&lᴇxᴘᴀɴꜱɪᴏɴ &l&k--" to loop-player
+                    wait 2 second
+                send subtitle "" to loop-player
+                send title getTechniqueTextSetting(getPlayerCT(player), "ultimate", "displayname") to loop-player
+                UltSound("%getPlayerCT(player)%", loop-player)
+        
+            # ------- ULTS ------- #
+            # ---- DOMAINS ---- #
+            if getTechniqueTextSetting(getPlayerCT(player), "ultimate", "type") = {ult.type.domainexpansion}:  
+                setPlayerLocTechniqueSetting(player, "ultimate", "center", player's location)
+                
+                loop all players in radius getPlayerNumTechniqueSetting(player, "ultimate", "size") around getPlayerLocTechniqueSetting(player, "ultimate", "center"):
+                    if loop-player is not player:
+                        add loop-entity to {%player%.ultimate.effectby::*}
+                    add loop-player to {%player%.ultimate.entitiesInside::*}                 
+                    
+                set {_range} to 0
+                loop getPlayerNumTechniqueSetting(player, "ultimate", "size") times:
+                    DebugMsg("range > %{_range}%")
+                    set {_range} to {_range} + 1
+                    DomainAnimation(player, {_range})
+                    wait 1 ticks
+                    if {_range} = getPlayerNumTechniqueSetting(player, "ultimate", "size"):
+                        setAnimationStatus(player, "ultimate", false)
+                        setPlayerTechniqueActive(player, "ultimate", true)
+                        if isPlayerCT(player, "limitless") is true:
+                            if player is left handed:
+                                set player's off hand to {original.item.%player%}
+                            else:
+                                set player's tool to {original.item.%player%}
+                        else:
+                            set player's tool to {original.item.%player%}
+                        delete {original.item.%player%}
+                        loop all players in radius getPlayerNumTechniqueSetting(player, "ultimate", "size") around player's location:
+                            loop-player is not dropped item
+                            setAnimationStatus(loop-player, "ultimate", false)                       
+        else:
+            setPlayerTechniqueActive(player, "ultimate", false)
+            if isPlayerCT(player, "limitless") is true:
+                if player is left handed:
+                    set player's off hand to {original.item.%player%}
+                else:
+                    set player's tool to {original.item.%player%}
+            else:
+                set player's tool to {original.item.%player%}
+            delete {original.item.%player%}
+
+# ---------- PARTICLES, AND FUNCTIONS ---------- # 
+every 1 tick:
+    loop all players:
+        {%loop-player%.cursedtechnique} is set
+        if getTechniqueTextSetting(getPlayerCT(loop-player), "ultimate", "type") = {ult.type.domainexpansion}:
+            isPlayerTechniqueActive(loop-player, "ultimate") is true
+            getAnimationStatus(loop-player, "ultimate") is false
+            DomainAnimation(loop-player, getPlayerNumTechniqueSetting(loop-player, "ultimate", "size"))
+
+            CloseDomain(loop-player)
+
+            LimitlessDomain(loop-player)
+            ShrineDomain(loop-player)
+
+#on damage:
+#    if {%victim%.ultimate.active} is set:
+#        if {%victim%.cursedtechnique} is {cursedtechniques.ten_shadows}:
+#            if isAdapted(victim, "%damage cause%") is false:
+#                Adapt(victim, "%damage cause%")
+#            else:
+#                set the damage to (the damage / 2)
+
+# ---------- ANIMATION ---------- # 
+on damage:
+    if {%victim%.ultimate.animation.playing} is set:
+        cancel event
+
+    if {%victim%.inAnimation} is set:
+        cancel event
+
+on entity rotate:
+    if {%entity%.ultimate.animation.playing} is set:
+        cancel event
+
+    if {%entity%.inAnimation} is set:
+        cancel event                             
+
+on entity move:
+    if {%entity%.ultimate.animation.playing} is set:
+        cancel event
+
+    if {%entity%.inAnimation} is set:
+        cancel event
+
+on swap hand item:
+    if player is holding {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item}:
+        cancel event
+
+    if player is holding {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item} in off hand:
+        cancel event
+
+on inventory click:
+    if event-item is {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item}:
+        cancel event
+
+on player's held item change:
+    if player is holding {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item}:
+        cancel event
+
+    if player is holding {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item} in off hand:
+        cancel event
+

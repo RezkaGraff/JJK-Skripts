@@ -1,5 +1,5 @@
 function Dismantle(p: player, maxDistance: number = 10):
-    setPlayerNumTechniqueSetting({_p}, "technique1", "cooldown", getTechniqueNumSetting(getPlayerCT({_p}), "technique1", "ceCost"))
+    setPlayerNumTechniqueSetting({_p}, "technique1", "cooldown", getTechniqueNumSetting(getPlayerCT({_p}), "technique1", "cooldown"))
     removeCE({_p}, getTechniqueNumSetting(getPlayerCT({_p}), "technique1", "ceCost"))
     set {_maxDistance} to 20
 
@@ -32,8 +32,8 @@ function Dismantle(p: player, maxDistance: number = 10):
         set {_point2} to {_point2} ~ {_forward} 
 
         # Draw the moving slash
-        show red dust particle at line({_point1}, {_point2}, 0.1)
-        show yellow dust particle at line({_point1}, {_point2}, 0.1)
+        show red dust at line({_point1}, {_point2}, 0.1)
+        show yellow dust at line({_point1}, {_point2}, 0.1)
         
          # --- DAMAGE SECTION ---
         set {_linePoints::*} to line({_point1}, {_point2}, 5) # 5 points along the line
@@ -45,7 +45,7 @@ function Dismantle(p: player, maxDistance: number = 10):
                     loop-value-2 is an entity
                     loop-value-2 is not a dropped item
                     damage loop-value-2 by 2
-                    show crit particle at circle(loop-value-2, 0.5, 5, 0, 0)
+                    show crit at circle(loop-value-2, 0.5, 5, 0, 0)
         # Increase distance traveled
         add 0.5 to {_traveled}
 

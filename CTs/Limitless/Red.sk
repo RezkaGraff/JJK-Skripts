@@ -23,7 +23,7 @@ every 1 tick:
         if isPlayerCT(loop-player, "limitless") is true:
             if getPlayerBoolTechniqueSetting(loop-player, "technique1", "waiting") is true:
                 getPlayerBoolTechniqueSetting(loop-player, "technique1", "move") is false
-                show red dust particle at fibonacciSphere(location 1 meter in front of loop-player's head, 0.2, 0.2 * 100)
+                show red dust at fibonacciSphere(location 1 meter in front of loop-player's head, 0.2, 0.2 * 100)
 
             if isPlayerTechniqueActive(loop-player, "technique1") is true:
                 getPlayerBoolTechniqueSetting(loop-player, "technique1", "move") is true
@@ -33,7 +33,7 @@ every 1 tick:
                 setPlayerLocTechniqueSetting(loop-player, "technique1", "center", {_center})
                 DebugMsg("%{_center}%")
 
-                show red dust particle at fibonacciSphere({_center}, 0.2, 0.2 * 100)
+                show red dust at fibonacciSphere({_center}, 0.2, 0.2 * 100)
 
                 loop all entities in radius 3 around {_center}:
                     loop-entity-2 is not loop-player

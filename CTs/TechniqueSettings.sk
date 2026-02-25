@@ -1,0 +1,65 @@
+command /ctsettings:
+    trigger:
+        if {%player%.cursedtechnique} is set:
+            createInventory(player, "%{menu.cursedtechniques}% &rSettings")
+                
+            # SHRINE #
+            if isPlayerCT(player, "shrine") is true:
+                set slot 10 of player's current inventory to red stained glass named "%getTechniqueTextSetting(getPlayerCT(player), "ultimate", "displayname")% &7| &rSize > %getPlayerNumTechniqueSetting(player, "ultimate", "size")%" with lore "&8|" and "&8| <##FF000A>The smaller the domain the stronger the attacks inside it"
+            
+                if getPlayerBoolTechniqueSetting(player, "technique3", "useOnlyinUlt") is true:
+                    set slot 11 of player's current inventory to blaze powder named "%getTechniqueTextSetting(getPlayerCT(player), "technique3", "displayname")% &7| &rUse Only in ULT > &aON" with lore "&8|" and "&8| <##FF000A>If u can use it only in ult then u the power of it increases"
+                else if getPlayerBoolTechniqueSetting(player, "technique3", "useOnlyinUlt") is false:
+                    set slot 11 of player's current inventory to blaze powder named "%getTechniqueTextSetting(getPlayerCT(player), "technique3", "displayname")% &7| &rUse Only in ULT > &cOFF" with lore "&8|" and "&8| <##FF000A>If u can use it only in ult then u the power of it increases"
+            # LIMITLESS #   
+            if isPlayerCT(player, "limitless") is true:
+                set slot 10 of player's current inventory to purple dye named "%getTechniqueTextSetting(getPlayerCT(player), "technique3", "displayname")% &7| &rOutput > %getPlayerNumTechniqueSetting(player, "technique3", "output")%"
+on inventory click:
+    if event-inventory's name is "%{menu.cursedtechniques}% &rSettings":
+        cancel event
+        if isPlayerCT(player, "shrine") is true:
+            if event-slot is 10:
+                if isPlayerTechniqueActive(player, "ultimate") is false:
+                    if click action is left mouse button:
+                        if getPlayerNumTechniqueSetting(player, "ultimate", "size") = getTechniqueNumSetting(getPlayerCT(player), "ultimate", "maxsize"):
+                            setPlayerNumTechniqueSetting(player, "ultimate", "size", 1)
+                        else:
+                            setPlayerNumTechniqueSetting(player, "ultimate", "size", getPlayerNumTechniqueSetting(player, "ultimate", "size") + 1)
+
+                    else if click action is right mouse button:
+                        if getPlayerNumTechniqueSetting(player, "ultimate", "size") = 1:
+                            setPlayerNumTechniqueSetting(player, "ultimate", "size", getTechniqueNumSetting(getPlayerCT(player), "ultimate", "maxsize"))
+                        else:
+                            setPlayerNumTechniqueSetting(player, "ultimate", "size", getPlayerNumTechniqueSetting(player, "ultimate", "size") - 1)
+                    set slot 10 of player's current inventory to red stained glass named "%getTechniqueTextSetting(getPlayerCT(player), "ultimate", "displayname")% &7| &rSize > %getPlayerNumTechniqueSetting(player, "ultimate", "size")%" with lore "&8|" and "&8| <##FF000A>The smaller the domain the stronger the attacks inside it"
+
+            if event-slot is 11:
+                if isPlayerTechniqueActive(player, "technique3") is false:
+                    getPlayerBoolTechniqueSetting(player, "technique3", "waiting") is false
+                    isPlayerTechniqueActive(player, "ultimate") is false
+                    if getPlayerBoolTechniqueSetting(player, "technique3", "useOnlyinUlt") is true:
+                        set slot 11 of player's current inventory to blaze powder named "%getTechniqueTextSetting(getPlayerCT(player), "technique3", "displayname")% &7| &rUse Only in ULT > &cOFF" with lore "&8|" and "&8| <##FF000A>If u can use it only in ult then u the power of it increases"
+                        setPlayerBoolTechniqueSetting(player, "technique3", "useOnlyinUlt", false)
+                    else if getPlayerBoolTechniqueSetting(player, "technique3", "useOnlyinUlt") is false:
+                        set slot 11 of player's current inventory to blaze powder named "%getTechniqueTextSetting(getPlayerCT(player), "technique3", "displayname")% &7| &rUse Only in ULT > &aON" with lore "&8|" and "&8| <##FF000A>If u can use it only in ult then u the power of it increases"
+                        setPlayerBoolTechniqueSetting(player, "technique3", "useOnlyinUlt", true)
+
+        #if {%player%.cursedtechnique} is {cursedtechniques.limitless}:
+        #    if event-slot is 10:
+        #        if {%player%.cursedtechnique.technique3.active} is not set:
+        #            if click action is left mouse button:
+        #                if {%player%.purples.output} = {cursedtechniques.limitless.technique3.maxoutput}:
+        #                    set {%player%.purples.output} to 20
+        #                else if {%player%.purples.output} = 100:
+        #                    set {%player%.purples.output} to {cursedtechniques.limitless.technique3.maxoutput}
+        #                else:
+        #                    set {%player%.purples.output} to 100
+        #            else if click action is right mouse button:
+        #                if {%player%.purples.output} = {cursedtechniques.limitless.technique3.maxoutput}:
+        #                    set {%player%.purples.output} to 100
+        #                else if {%player%.purples.output} = 100:
+        #                    set {%player%.purples.output} to 20
+        #                else:
+        #                    set {%player%.purples.output} to {cursedtechniques.limitless.technique3.maxoutput}
+        #            
+        #            set slot 10 of player's current inventory to purple dye named "%{cursedtechniques.%{%player%.cursedtechnique}%.technique3.displayname}% &7| &rOutput > %{%player%.purples.output}%"

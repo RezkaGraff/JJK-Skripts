@@ -1,0 +1,11 @@
+function ShadowInventory(p: player):
+    if {%{_p}%.shadowInventory} is not set:
+        set {%{_p}%.shadowInventory} to a new chest inventory named getTechniqueTextSetting("ten_shadows", "technique6", "displayname") with getTechniqueNumSetting("ten_shadows", "technique6", "shadowInventoryRows") rows 
+
+    open {%{_p}%.shadowInventory} to {_p}
+    setPlayerTechniqueActive({_p}, "technique6", true)
+
+on inventory close:
+    isPlayerCT(player, "ten_shadows") is true
+    if event-inventory's name is getTechniqueTextSetting("ten_shadows", "technique6", "displayname"):
+        setPlayerTechniqueActive(player, "technique6", false)

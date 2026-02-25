@@ -1,9 +1,9 @@
 # --------- ULT FUNCTIONS --------- #
 function UltSound(ct: text, p: player):
-    if {_ct} is {cursedtechniques.shrine}:
+    if {_ct} is "shrine":
         play sound "minecraft:entity.wither.death" with pitch 0.6 to {_p} 
 
-    if {_ct} is {cursedtechniques.limitless}:
+    if {_ct} is "limitless":
         
 
     if {_ct} is {cursedtechniques.ten_shadows}:
