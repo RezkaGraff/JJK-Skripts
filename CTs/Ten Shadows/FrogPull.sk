@@ -1,0 +1,11 @@
+function FrogPull(p: player):
+    setPlayerBoolTechniqueSetting({_p}, "technique4", "waiting", true)
+    set {%{_p}%.frog} to frog named
+    spawn {%{_p}%.frog} at location 1 meter infront of {_p}'s head
+    
+every 1 tick:
+    loop all players:
+        if isPlayerCT(loop-player, "ten_shadows") is true:
+            if getPlayerBoolTechniqueSetting(loop-player, "technique4", "waiting") is true:
+                teleport {%loop-player%.frog} to location 1 meter infront of loop-player's head
+

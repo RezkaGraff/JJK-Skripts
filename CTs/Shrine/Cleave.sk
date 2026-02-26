@@ -29,7 +29,7 @@ function Cleave(p: player, maxDistance: number = 3):
         set {_point1} to {_point1} ~ {_forward}
         set {_point2} to {_point2} ~ {_forward} 
 
-        # Draw the moving slash
+        # Draw the moving slashfg
         show red dust at line({_point1}, {_point2})
         show black dust at line({_point1}, {_point2})
         

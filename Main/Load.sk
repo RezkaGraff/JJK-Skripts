@@ -26,7 +26,7 @@ on load:
 
     addTechnique("shrine", "dismantle", "<##860000>&lᴅ<##A40003>&lɪ<##C30005>&lꜱ<##E10008>&lᴍ<##FF000A>&lᴀ<##E10008>&lɴ<##C30005>&lᴛ<##A40003>&lʟ<##860000>&lᴇ")
     addTechnique("shrine", "cleave", "<##860000>&lᴄ<##AE0003>&lʟ<##D70007>&lᴇ<##FF000A>&lᴀ<##C30005>&lᴠ<##860000>&lᴇ")
-    addTechnique("shrine", "divine_furnace", "<##D70000>&lᴅ<##E42D00>&lɪ<##F25900>&lᴠ<##FF8600>&lɪ<##FFA300>&lɴ<##FFBF00>&lᴇ <##FFF800>&lꜰ<##FFD200>&lᴜ<##FFAC00>&lʀ<##FF8600>&lɴ<##F25900>&lᴀ<##E42D00>&lᴄ<##D70000>&lᴇ")
+    addTechnique("shrine", "divine_flames", "<##FF5500>&lᴅ<##FF7400>&lɪ<##FF9300>&lᴠ<##FFB200>&lɪ<##FACC00>&lɴ<##F4E500>&lᴇ <##F4E500>&lꜰ<##FACC00>&lʟ<##FFB200>&lᴀ<##FF9300>&lᴍ<##FF7400>&lᴇ<##FF5500>&lꜱ")
     addTechnique("shrine", "world_cutting_slash", "<##53002F>&lᴡ<##66002A>&lᴏ<##790025>&lʀ<##8C001F>&lʟ<##9F001A>&lᴅ <##C60010>&lᴄ<##D9000A>&lᴜ<##EC0005>&lᴛ<##FF0000>&lᴛ<##EC0005>&lɪ<##D9000A>&lɴ<##C60010>&lɢ <##9F001A>&lꜱ<##8C001F>&lʟ<##790025>&lᴀ<##66002A>&lꜱ<##53002F>&lʜ")
     addUlt2CT("shrine", "malevolent_shrine", "<##8D0000>&lᴍ<##9B0000>&lᴀ<##A90000>&lʟ<##B80000>&lᴇ<##C60000>&lᴠ<##D40000>&lᴏ<##E20000>&lʟ<##F10000>&lᴇ<##FF0000>&lɴ<##F10000>&lᴛ <##D40000>&lꜱ<##C60000>&lʜ<##B80000>&lʀ<##A90000>&lɪ<##9B0000>&lɴ<##8D0000>&lᴇ", {ult.type.domainexpansion})
     
@@ -79,7 +79,7 @@ on load:
     addTechnique("ten_shadows", "frog_pull", "<##008645>&lꜰ<##00A443>&lʀ<##00C340>&lᴏ<##00E13E>&lɢ <##00E13E>&lᴘ<##00C340>&lᴜ<##00A443>&lʟ<##008645>&lʟ")
     addTechnique("ten_shadows", "jaw_strike", "<##9F9F9F>&lᴊ<##8F8F8F>&lᴀ<##7F7F7F>&lᴡ <##5F5F5F>&lꜱ<##4F4F4F>&lᴛ<##636363>&lʀ<##777777>&lɪ<##8B8B8B>&lᴋ<##9F9F9F>&lᴇ")
     addTechnique("ten_shadows", "shadow_inventory", "<##2E1C3E>&lꜱ<##3C234C>&lʜ<##4A2B59>&lᴀ<##583267>&lᴅ<##663A75>&lᴏ<##734182>&lᴡ <##8F509D>&lɪ<##9D57AB>&lɴ<##8D4F9B>&lᴠ<##7D468C>&lᴇ<##6D3E7C>&lɴ<##5E356D>&lᴛ<##4E2D5D>&lᴏ<##3E244E>&lʀ<##2E1C3E>&lʏ")
-    addUlt2CT("ten_shadows", "mahoraga_adaptation", "<##868686>&lᴍ<##939393>&lᴀ<##A1A1A1>&lʜ<##AEAEAE>&lᴏ<##BCBCBC>&lʀ<##C9C9C9>&lᴀ<##D7D7D7>&lɢ<##E4E4E4>&lᴀ <##FFFFFF>&lᴀ<##F2F2F2>&lᴅ<##E4E4E4>&lᴀ<##D7D7D7>&lᴘ<##C9C9C9>&lᴛ<##BCBCBC>&lᴀ<##AEAEAE>&lᴛ<##A1A1A1>&lɪ<##939393>&lᴏ<##868686>&lɴ", "%{ultimate.type.technique}%")
+    addUlt2CT("ten_shadows", "mahoraga_adaptation", "<##868686>&lᴍ<##939393>&lᴀ<##A1A1A1>&lʜ<##AEAEAE>&lᴏ<##BCBCBC>&lʀ<##C9C9C9>&lᴀ<##D7D7D7>&lɢ<##E4E4E4>&lᴀ <##FFFFFF>&lᴀ<##F2F2F2>&lᴅ<##E4E4E4>&lᴀ<##D7D7D7>&lᴘ<##C9C9C9>&lᴛ<##BCBCBC>&lᴀ<##AEAEAE>&lᴛ<##A1A1A1>&lɪ<##939393>&lᴏ<##868686>&lɴ", "%{ult.type.technique}%")
 
     # Settings
     addTechniqueNumSetting("ten_shadows", "technique6", "shadowInventoryRows", 6)
@@ -120,6 +120,9 @@ on load:
 
     # ---- BOOGIE WOOGIE ---- #
     createCT("boogie_woogie", "<##36385C>&lʙ<##464975>&lᴏ<##56598D>&lᴏ<##676AA6>&lɢ<##777BBE>&lɪ<##878BD7>&lᴇ <##878BD7>&lᴡ<##777BBE>&lᴏ<##676AA6>&lᴏ<##56598D>&lɢ<##464975>&lɪ<##36385C>&lᴇ")
+    addTechnique("boogie_woogie", "teleport", "<##53398F>&lᴛ<##712BAB>&lᴇ<##8E1DC7>&lʟ<##AC0EE3>&lᴇ<##C900FF>&lᴘ<##A213DA>&lᴏ<##7A26B4>&lʀ<##53398F>&lᴛ")
+
+    addTechniqueNumSetting("boogie_woogie", "technique1", "cooldown", 0)
 
     # ---- TECHNIQUE EXTINGUISHMENT ---- #
     createCT("technique_extinguishment", "<##FFE64E>&lᴛ<##FFE85D>&lᴇ<##FFEA6C>&lᴄ<##FFEC7A>&lʜ<##FFEE89>&lɴ<##FFF098>&lɪ<##FFF3A7>&lǫ<##FFF5B5>&lᴜ<##FFF7C4>&lᴇ <##FFFBE2>&lᴇ<##FFFDF0>&lx<##FFFFFF>&lᴛ<##FFFDEF>&lɪ<##FFFADF>&lɴ<##FFF8CF>&lɢ<##FFF6BF>&lᴜ<##FFF4AF>&lɪ<##FFF19E>&lꜱ<##FFEF8E>&lʜ<##FFED7E>&lᴍ<##FFEB6E>&lᴇ<##FFE85E>&lɴ<##FFE64E>&lᴛ")

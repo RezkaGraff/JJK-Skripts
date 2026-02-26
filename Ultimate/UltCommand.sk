@@ -26,8 +26,10 @@ command /ultimate:
                 set {original.item.%player%} to player's tool
                 set player's tool to getUltHandSignItem(getPlayerCT(player))
 
+            setAnimationStatus(player, "ultimate", true)
             loop all players in radius getPlayerNumTechniqueSetting(player, "ultimate", "size") around player's location:
-                setAnimationStatus(loop-player, "ultimate", true)
+                loop-player is not player:
+                    setEffectedByAnimation(loop-player, player, "ultimate", true)
                 apply blindness to loop-player for 5 seconds
 
                 if getTechniqueTextSetting(getPlayerCT(player), "ultimate", "type") = {ult.type.domainexpansion}:  
@@ -67,8 +69,8 @@ command /ultimate:
                             set player's tool to {original.item.%player%}
                         delete {original.item.%player%}
                         loop all players in radius getPlayerNumTechniqueSetting(player, "ultimate", "size") around player's location:
-                            loop-player is not dropped item
-                            setAnimationStatus(loop-player, "ultimate", false)                       
+                            loop-player is not player
+                            setEffectedByAnimation(loop-player, player, "ultimate", false)                 
         else:
             setPlayerTechniqueActive(player, "ultimate", false)
             if isPlayerCT(player, "limitless") is true:
@@ -103,42 +105,21 @@ every 1 tick:
 #                set the damage to (the damage / 2)
 
 # ---------- ANIMATION ---------- # 
-on damage:
-    if {%victim%.ultimate.animation.playing} is set:
-        cancel event
-
-    if {%victim%.inAnimation} is set:
-        cancel event
-
-on entity rotate:
-    if {%entity%.ultimate.animation.playing} is set:
-        cancel event
-
-    if {%entity%.inAnimation} is set:
-        cancel event                             
-
-on entity move:
-    if {%entity%.ultimate.animation.playing} is set:
-        cancel event
-
-    if {%entity%.inAnimation} is set:
-        cancel event
-
 on swap hand item:
-    if player is holding {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item}:
+    if player is holding getUltHandSignItem(getPlayerCT(player)):
         cancel event
 
-    if player is holding {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item} in off hand:
+    if player is holding getUltHandSignItem(getPlayerCT(player)) in off hand:
         cancel event
 
 on inventory click:
-    if event-item is {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item}:
+    if event-item is getUltHandSignItem(getPlayerCT(player)):
         cancel event
 
 on player's held item change:
-    if player is holding {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item}:
+    if player is holding getUltHandSignItem(getPlayerCT(player)):
         cancel event
 
-    if player is holding {cursedtechniques.%{%player%.cursedtechnique}%.ultimate.handsign.item} in off hand:
+    if player is holding getUltHandSignItem(getPlayerCT(player)) in off hand:
         cancel event
 

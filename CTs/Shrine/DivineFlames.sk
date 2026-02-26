@@ -72,8 +72,8 @@ every 1 tick:
             if getPlayerBoolTechniqueSetting(loop-player, "technique3", "waiting") is true:
                 getPlayerBoolTechniqueSetting(loop-player, "technique3", "move") is false
                 if getPlayerBoolTechniqueSetting(loop-player, "technique3", "useOnlyinUlt") is true:
-                    set {_dist} to distance between loop-player and {%loop-player%.ultimate.startingpoint}
-                    if {_dist} <= {%loop-player%.ultimate.size}:
+                    set {_dist} to distance between loop-player and getPlayerLocTechniqueSetting(loop-player, "ultimate", "center")
+                    if {_dist} <= getPlayerNumTechniqueSetting(loop-player, "ultimate", "size"):
                         DivineFlamesArrow(location 1 meter infront of loop-player's head)
                     else:
                         deletePlayerTechniqueSetting(loop-player, "technique3", "waiting")

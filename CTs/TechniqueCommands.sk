@@ -94,6 +94,8 @@ command /technique4:
                         WorldCuttingSlash(player)
                     if isPlayerCT(player, "limitless") is true:
                         Infinity(player)
+                    if isPlayerCT(player, "ten_shadows") is true:
+                        FrogPull(player)
 
                     send title "" to player
                     send subtitle getTechniqueTextSetting(getPlayerCT(player), "technique4", "displayname") to player

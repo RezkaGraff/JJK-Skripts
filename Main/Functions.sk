@@ -309,6 +309,23 @@ function getAnimationStatus(p: player, technique: text) :: boolean:
     else:
         return false
 
+function setEffectedByAnimation(p: player, by: player, technique: text, status: boolean):
+    if {_status} is true:
+        set {%{_p}%.%{_technique}%.inAnimation.%{_by}%} to true
+        set {%{_p}%.%{_technique}%.inAnimation.effectBy} to {_by}
+    else:
+        delete {%{_p}%.%{_technique}%.inAnimation.%{_by}%}
+        delete {%{_p}%.%{_technique}%.inAnimation.effectBy}
+
+function getAnimationEffectedByStatus(p: player, technique: text) :: boolean:
+    if {%{_p}%.%{_technique}%.inAnimation.effectBy} is true:
+        return true
+    else:
+        return false
+
+function getAnimationEffectedBy(p: player, technique: text) :: player:
+    return {%{_p}%.%{_technique}%.inAnimation.effectBy}
+
 on player move:
     if getAnimationStatus(player, "technique1") is true:
         cancel event
@@ -324,6 +341,23 @@ on player move:
         cancel event
     if getAnimationStatus(player, "ultimate") is true:
         cancel event
+
+    if getAnimationEffectedByStatus(player, "technique1") is true:
+        cancel event
+    if getAnimationEffectedByStatus(player, "technique2") is true:
+        cancel event
+    if getAnimationEffectedByStatus(player, "technique3") is true:
+        cancel event
+    if getAnimationEffectedByStatus(player, "technique4") is true:
+        cancel event
+    if getAnimationEffectedByStatus(player, "technique5") is true:
+        cancel event
+    if getAnimationEffectedByStatus(player, "technique6") is true:
+        cancel event
+    if getAnimationEffectedByStatus(player, "ultimate") is true:
+        cancel event
+
+    
 
 on player rotate: 
     if getAnimationStatus(player, "technique1") is true:
@@ -341,3 +375,17 @@ on player rotate:
     if getAnimationStatus(player, "ultimate") is true:
         cancel event
 
+    if getAnimationEffectedByStatus(player, "technique1") is true:
+        cancel event
+    if getAnimationEffectedByStatus(player, "technique2") is true:
+        cancel event
+    if getAnimationEffectedByStatus(player, "technique3") is true:
+        cancel event
+    if getAnimationEffectedByStatus(player, "technique4") is true:
+        cancel event
+    if getAnimationEffectedByStatus(player, "technique5") is true:
+        cancel event
+    if getAnimationEffectedByStatus(player, "technique6") is true:
+        cancel event
+    if getAnimationEffectedByStatus(player, "ultimate") is true:
+        cancel event
