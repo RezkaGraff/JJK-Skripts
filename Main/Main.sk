@@ -39,3 +39,13 @@ command /ultcharge [<text>] [<number>] [<player>]:
             
 on tab complete of "/ultcharge":
     set tab completion for position 1 to "add", "remove", "set"
+
+command /test:
+    trigger:
+        spawn an diamond sword item display at player:
+            
+            set the display scale of the display to vector(10, 10, 10)
+            set the display translation of the display to vector(0.5, 0.5, 0.5)
+            rotate display around its local y axis by 45 degrees
+            set the view range of display to 2
+        set item model of last spawned display to "jjk:shrine"

@@ -68,9 +68,11 @@ command /technique3:
                         DivineFlames(player)
                     if isPlayerCT(player, "limitless") is true:
                         Purple(player)
+                    if isPlayerCT(player, "ten_shadows") is true:
+                        PiercingWater(player)
 
-                        send title "" to player
-                        send subtitle getTechniqueTextSetting(getPlayerCT(player), "technique3", "displayname") to player
+                    send title "" to player
+                    send subtitle getTechniqueTextSetting(getPlayerCT(player), "technique3", "displayname") to player
                 else:
                     setPlayerTechniqueActive(player, "technique3", false)
         else: 

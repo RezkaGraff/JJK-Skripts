@@ -37,6 +37,7 @@ function Cleave(p: player, maxDistance: number = 3):
         set {_linePoints::*} to line({_point1}, {_point2}) # 5 points along the line
         loop {_linePoints::*}:
             loop all blocks in radius 1 around loop-value:
+                loop-block is not bedrock
                 break loop-block
             loop all entities in radius 1 around loop-value:
                 if loop-value-2 is not {_p}:

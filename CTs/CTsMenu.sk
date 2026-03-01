@@ -47,8 +47,8 @@ on inventory click:
             #if event-slot contains getCTitem("mythical_amber_beast", isPlayerCT(player, "mythical_amber_beast")):
                 #setTenShadowsSettings(player)
 
-            #if event-slot contains getCTitem("ten_shadows", isPlayerCT(player, "ten_shadows")):
-                #setTenShadowsSettings(player)
+            if event-slot contains getCTitem("boogie_woogie", isPlayerCT(player, "boogie_woogie")):
+                setBoogieWoogieSettings(player)
 
             #if event-slot contains getCTitem("ten_shadows", isPlayerCT(player, "ten_shadows")):
                 #setTenShadowsSettings(player)

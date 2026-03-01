@@ -177,6 +177,10 @@ function setPlayerTechniqueActive(p: player, technique: text, status: boolean):
     else:
         deletePlayerTechniqueSetting({_p}, {_technique}, "active")
         setPlayerNumTechniqueSetting({_p}, {_technique}, "cooldown", getTechniqueNumSetting(getPlayerCT({_p}), {_technique}, "cooldown"))
+        if {%{_p}%.shikigami} is set:
+            remove {%{_p}%.shikigami} from {shikigamis::*}
+            kill {%{_p}%.shikigami}
+            delete {%{_p}%.shikigami}
         DebugMsg("%getTechniqueNumSetting(getPlayerCT({_p}), {_technique}, "cooldown")%")
         if {_technique} is "ultimate":
             if getTechniqueTextSetting(getPlayerCT({_p}), "ultimate", "type") is {ult.type.domainexpansion}:

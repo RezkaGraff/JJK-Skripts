@@ -86,29 +86,31 @@ every 1 tick:
                 set {_center} to getPlayerLocTechniqueSetting(loop-player, "technique3", "center")
                 set {_center} to {_center} ~ {%loop-player%.technique3.direction}
                 setPlayerLocTechniqueSetting(loop-player, "technique3", "center", {_center})
-                set {_tip} to location 2 meters infront {_center}
 
                 DivineFlamesArrow({_center})
+                set {_points::*} to arrow({_center}, 0.4, 0.9, 2)
 
-                loop all entities in radius 1 around {_tip}:
-                    loop-value-2 is not loop-value-1
-                    loop-value-2 is not a dropped item
-                    if getPlayerBoolTechniqueSetting(loop-player, "technique3", "useOnlyinUlt") is true:
-                        create an explosion of force 10 at the loop-entity-2
-                    else:
-                        create an explosion of force 5 at the loop-entity-2
-                    send loop-entity-2 to loop-player
-                    deletePlayerTechniqueSetting(loop-player, "technique3", "move")
-                    deletePlayerTechniqueSetting(loop-player, "technique3", "center")
-                    delete {%loop-player%.technique3.direction}
-                    setPlayerTechniqueActive(loop-player, "technique3", false)
+                loop {_points::*}:
+                    loop all entities in radius 1 around loop-value-2:
+                        loop-value-3 is not loop-value-1
+                        loop-value-3 is not a dropped item
+                        if getPlayerBoolTechniqueSetting(loop-player, "technique3", "useOnlyinUlt") is true:
+                            create an explosion of force 10 at the loop-value-3
+                        else:
+                            create an explosion of force 5 at the loop-value-3
+                        send loop-value-3 to loop-player
+                        deletePlayerTechniqueSetting(loop-player, "technique3", "move")
+                        deletePlayerTechniqueSetting(loop-player, "technique3", "center")
+                        delete {%loop-player%.technique3.direction}
+                        setPlayerTechniqueActive(loop-player, "technique3", false)
 
-                loop all blocks in radius 0.2 around {_tip}:
-                    if getPlayerBoolTechniqueSetting(loop-player, "technique3", "useOnlyinUlt") is true:
-                        create an explosion of force 10 at the loop-block
-                    else:
-                        create an explosion of force 5 at the loop-block
-                    deletePlayerTechniqueSetting(loop-player, "technique3", "move")
-                    deletePlayerTechniqueSetting(loop-player, "technique3", "center")
-                    delete {%loop-player%.technique3.direction}
-                    setPlayerTechniqueActive(loop-player, "technique3", false)
+                    loop all blocks in radius 0.5 around loop-value-2:
+                        loop-block is solid
+                        if getPlayerBoolTechniqueSetting(loop-player, "technique3", "useOnlyinUlt") is true:
+                            create an explosion of force 10 at the loop-block
+                        else:
+                            create an explosion of force 5 at the loop-block
+                        deletePlayerTechniqueSetting(loop-player, "technique3", "move")
+                        deletePlayerTechniqueSetting(loop-player, "technique3", "center")
+                        delete {%loop-player%.technique3.direction}
+                        setPlayerTechniqueActive(loop-player, "technique3", false)

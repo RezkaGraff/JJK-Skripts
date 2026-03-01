@@ -1,0 +1,64 @@
+function PiercingWater(p: player):
+    setAnimationStatus({_p}, "technique3", true)
+    setPlayerTechniqueActive({_p}, "technique3", true)
+    set {_maxDistance} to getTechniqueNumSetting("ten_shadows", "technique3", "maxDistance")
+    delete {curYaw.%{_p}%}
+
+    set {_range} to 1
+    loop {_maxDistance} times:
+        set {_range} to {_range} + 1
+
+        show blue dust at line(location 0.5 meters infront and 0.5 below {_p}'s head, location {_range} meters infront of {_p}'s head)
+        show light blue dust at line(location 0.5 meters infront and 0.5 below {_p}'s head, location {_range} meters infront of {_p}'s head)
+        show falling water at line(location 0.5 meters infront and 0.5 below {_p}'s head, location {_range} meters infront of {_p}'s head)
+
+        set {_points::*} to line(location 0.5 meters infront and 0.5 below {_p}'s head, location {_range} meters infront of {_p}'s head)
+
+        loop {_points::*}:
+            loop all entities in radius 1 around loop-value-2:
+                if distance between loop-value-2 and location 0.5 meters infront and 0.5 below {_p}'s head < {_range} - 1:
+                    damage loop-value-3 by 1
+                else:
+                    damage loop-value-3 by 4
+
+        if {_range} = {_maxDistance}:
+            setAnimationStatus({_p}, "technique3", false)
+
+        wait 2 ticks
+
+
+every 1 tick:
+    loop all players:
+        isPlayerCT(loop-player, "ten_shadows") is true
+        isPlayerTechniqueActive(loop-player, "technique3") is true
+        getAnimationStatus(loop-player, "technique3") is false
+        remove slowness from loop-player
+        apply slowness 5 to loop-player for 3 seconds
+
+        set {_oldYaw} to {curYaw.%loop-player%}
+        set {curYaw.%loop-player%} to yaw of loop-player
+
+        if {_oldYaw} is not set:
+            set {_oldYaw} to yaw of loop-player
+
+        set {_newYaw} to {_oldYaw} + ({curYaw.%loop-player%} - {_oldYaw}) * 0.1
+
+        set {_distance} to getTechniqueNumSetting("ten_shadows", "technique3", "maxDistance")
+
+        set {curYaw.%loop-player%} to {_newYaw}
+
+        set {_loc} to location 0.8 meters infront and 0.5 below loop-player's head
+        set yaw of {_loc} to {_newYaw}
+        
+        set {_points::*} to line({_loc}, location {_distance} meters infront of {_loc})
+
+        loop {_points::*}:
+            loop all entities in radius 1 around loop-value-2:
+                if distance between loop-value-2 and {_loc} < {_distance} - 1:
+                    damage loop-value-3 by 1
+                else:
+                    damage loop-value-3 by 4
+
+        show blue dust at line({_loc}, location {_distance} meters infront of {_loc})
+        show light blue dust at line({_loc}, location {_distance} meters infront of {_loc})
+        show falling water at line({_loc}, location {_distance} meters infront of {_loc})

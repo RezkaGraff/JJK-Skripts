@@ -1,11 +1,79 @@
 function FrogPull(p: player):
     setPlayerBoolTechniqueSetting({_p}, "technique4", "waiting", true)
-    set {%{_p}%.frog} to frog named
-    spawn {%{_p}%.frog} at location 1 meter infront of {_p}'s head
-    
+
+    spawn frog at location 2 meter in front of {_p}'s head
+    set {%{_p}%.shikigami} to last spawned entity
+    add {%{_p}%.shikigami} to {shikigamis::*}
+    set {%{%{_p}%.shikigami}%.owner} to {_p}
+    set gravity of {%{_p}%.shikigami} to false
+    add nbt from "{variant:""cold""}" to nbt of {%{_p}%.shikigami}
+    add nbt from "{NoAI:1b}" to nbt of {%{_p}%.shikigami}
+
+on damage:
+    if isPlayerCT(attacker, "ten_shadows") is true:
+        if victim is {%attacker%.shikigami}:
+            if getPlayerBoolTechniqueSetting(attacker, "technique4", "waiting") is true:
+                {%attacker%.shikigami} is set
+                if {%attacker%.shikigami} is not on the ground:
+                    set {_loc} to location of {%attacker%.shikigami}
+                    set {_y} to y-coordinate of {_loc}
+                    set {_y} to round({_y})
+
+                    while {_y} > -64:
+                        subtract 1 from {_y}
+                        set {_checkLoc} to location at (x-coordinate of {_loc}), {_y}, (z-coordinate of {_loc})
+                        if block at {_checkLoc} is solid:
+                            add 1 to {_y}
+                            teleport {%attacker%.shikigami} to location at (x-coordinate of {_loc}), {_y}, (z-coordinate of {_loc})
+                            stop loop
+                    DebugMsg("not on the ground")
+
+                deletePlayerTechniqueSetting(attacker, "technique4", "waiting")
+                setPlayerTechniqueActive(attacker, "technique4", true)
+                apply regeneration 255 to {%attacker%.shikigami} for 1 second
+            cancel event
+        
+        else:
+            isPlayerTechniqueActive(attacker, "technique4") is true            
+            set {%attacker%.pulled} to victim
+            set {%victim%.beingPulled} to attacker
+            DebugMsg("%{%attacker%.pulled}% is set to %victim%")
+
+on death:
+    if {%victim%.beingPulled} is set:
+        delete {%{%victim%.beingPulled}%.pulled}
+        delete {%victim%.beingPulled}
+
+    if {shikigamis::*} contains victim:
+        setPlayerTechniqueActive({%victim%.owner}, "technique4", false)
+        remove victim from {shikigamis::*}
+
 every 1 tick:
     loop all players:
         if isPlayerCT(loop-player, "ten_shadows") is true:
-            if getPlayerBoolTechniqueSetting(loop-player, "technique4", "waiting") is true:
-                teleport {%loop-player%.frog} to location 1 meter infront of loop-player's head
+            getPlayerBoolTechniqueSetting(loop-player, "technique4", "waiting") is true:
+                {%loop-player%.shikigami} is set
+                teleport {%loop-player%.shikigami} to location 2 meter infront of loop-player's head
 
+            isPlayerTechniqueActive(loop-player, "technique4") is true:
+                
+                {%loop-player%.pulled} is set
+                set {_distance} to distance between {%loop-player%.shikigami} and {%loop-player%.pulled}
+                {_distance} < 20
+                show pink dust at line({%loop-player%.pulled}, {%loop-player%.shikigami}, 0.1)
+                make {%loop-player%.shikigami} look towards vector from {%loop-player%.shikigami} to location of {%loop-player%.pulled}
+               #force {%loop-player%.shikigami} to face {%loop-player%.pulled}'s head
+                #force {%loop-player%.shikigami} to look towards {%loop-player%.pulled}'s head
+                if {_distance} > 1:
+                    set {_push} to vector from {%loop-player%.shikigami} to {%loop-player%.pulled}'s location     
+
+                    set {_push} to normalize {_push}
+                    set {_strength} to ({_distance} / 7)
+
+                    set {_push} to {_push} * {_strength}
+                    set {_push} to {_push} / -1
+
+                    set velocity of {%loop-player%.pulled} to {_push}
+
+                
+            
